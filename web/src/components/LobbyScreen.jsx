@@ -108,32 +108,33 @@ export default function LobbyScreen({
       margin: '0 auto',
       display: 'flex',
       flexDirection: 'column',
-      gap: '16px',
+      gap: '10px',
+      paddingBottom: '16px',
       animation: 'fadeIn 0.3s ease-out',
       userSelect: 'none'
     }}>
       {/* Tabletop Box Header */}
-      <div style={{ textAlign: 'center', padding: '4px 0 2px' }}>
-        <div className="card-label-sticker" style={{ margin: '0 auto 8px', gap: '6px' }}>
+      <div style={{ textAlign: 'center', padding: '0' }}>
+        <div className="card-label-sticker" style={{ margin: '0 auto 6px', gap: '6px' }}>
           <span>★ Tabletop Edition</span>
         </div>
         <h1 style={{
           fontFamily: 'var(--font-sans)',
-          fontSize: 'clamp(22px, 5.5vw, 28px)',
+          fontSize: 'clamp(21px, 5.2vw, 27px)',
           fontWeight: '800',
           letterSpacing: '-0.02em',
           color: 'var(--color-ink)',
-          lineHeight: '1.25',
-          margin: '0 0 6px'
+          lineHeight: '1.2',
+          margin: '0 0 4px'
         }}>
           A Tabletop Game for Two
         </h1>
         <p style={{
-          fontSize: '13.5px',
+          fontSize: '13px',
           color: 'var(--color-body)',
-          lineHeight: '1.45',
+          lineHeight: '1.4',
           maxWidth: '380px',
-          margin: '0 auto 12px'
+          margin: '0 auto 6px'
         }}>
           Thought-provoking questions, tailored follow-ups, and helpful answering clues.
         </p>
@@ -144,8 +145,10 @@ export default function LobbyScreen({
           alignItems: 'center',
           justifyContent: 'center',
           gap: '10px',
-          margin: '0 auto 4px',
-          padding: '6px 0',
+          margin: '0 auto',
+          padding: '2px 0',
+          transform: 'scale(0.92)',
+          transformOrigin: 'center center',
           userSelect: 'none'
         }}>
           {/* Card 1: Connection (Cozy Coffee Cups) */}
@@ -357,6 +360,35 @@ export default function LobbyScreen({
             {isConnected ? 'Both screens are linked. Tap below to deal the deck!' : 'Share this 5-letter room code with your partner:'}
           </p>
 
+          {/* Live Partner Presence Readout */}
+          <div style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '7px',
+            padding: '5px 12px',
+            borderRadius: '9999px',
+            marginBottom: '12px',
+            background: isConnected ? 'rgba(56, 123, 106, 0.14)' : 'rgba(138, 88, 11, 0.12)',
+            border: `1.5px solid ${isConnected ? '#387B6A' : 'var(--color-gold-text)'}`,
+            color: isConnected ? '#276756' : 'var(--color-gold-text)',
+            fontSize: '12px',
+            fontWeight: '800'
+          }}>
+            <span style={{
+              width: '8px',
+              height: '8px',
+              borderRadius: '50%',
+              background: isConnected ? '#387B6A' : 'var(--color-gold)',
+              animation: isConnected ? 'none' : 'pulseDot 1.4s infinite ease-in-out'
+            }} />
+            <span>
+              {isConnected
+                ? `${peerName || 'Partner'} joined (2/2 Ready)`
+                : 'Waiting for partner (1/2 in room)...'
+              }
+            </span>
+          </div>
+
           {/* Large Room Code Token */}
           <div style={{
             background: 'var(--color-surface-subtle)',
@@ -382,7 +414,7 @@ export default function LobbyScreen({
               type="button"
               onClick={handleCopyInviteLink}
               className="btn-secondary"
-              style={{ minHeight: '36px', padding: '6px 12px', gap: '5px', fontSize: '12px' }}
+              style={{ minHeight: '44px', padding: '0 16px', gap: '6px', fontSize: '12.5px' }}
             >
               {copiedLink ? <Check size={13} strokeWidth={2.6} color="#387B6A" /> : <Copy size={13} strokeWidth={2.2} />}
               <span>{copiedLink ? 'Copied' : 'Copy'}</span>
@@ -391,23 +423,27 @@ export default function LobbyScreen({
 
           {/* QR Code Toggle */}
           {qrDataUrl && (
-            <div style={{ marginBottom: '14px' }}>
+            <div style={{ marginBottom: '12px' }}>
               <button
                 type="button"
                 onClick={() => { playClickSound(); setShowQrCode(!showQrCode); }}
                 style={{
                   background: 'none',
                   border: 'none',
+                  borderRadius: '9999px',
+                  minHeight: '44px',
+                  padding: '0 16px',
                   cursor: 'pointer',
-                  fontSize: '12px',
-                  fontWeight: '700',
-                  color: 'var(--color-ember)',
+                  fontSize: '13px',
+                  fontWeight: '800',
+                  color: 'var(--color-ember-text)',
                   display: 'inline-flex',
                   alignItems: 'center',
-                  gap: '5px'
+                  justifyContent: 'center',
+                  gap: '6px'
                 }}
               >
-                <QrCode size={13} strokeWidth={2.4} />
+                <QrCode size={15} strokeWidth={2.4} />
                 <span>{showQrCode ? 'Hide QR Code' : 'Show Camera QR Code'}</span>
               </button>
               {showQrCode && (
@@ -421,20 +457,27 @@ export default function LobbyScreen({
           {/* Primary Action Button */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
             <button
+              type="button"
               onClick={() => {
                 playClickSound();
                 onStartSession();
               }}
               className="btn-primary"
-              style={{ width: '100%', padding: '14px', minHeight: '46px', fontSize: '14px', fontWeight: '800' }}
+              style={{ width: '100%', padding: '12px 16px', minHeight: '48px', fontSize: '14.5px', fontWeight: '800' }}
             >
               <span>{isConnected ? `Deal Cards with ${peerName}` : 'Deal Deck & Start'}</span>
               <ArrowRight size={16} strokeWidth={2.4} />
             </button>
+            {!isConnected && (
+              <p style={{ fontSize: '11.5px', color: 'var(--color-muted)', margin: '2px 0 4px' }}>
+                You can start dealing now — your partner can join any time using code {roomCode}.
+              </p>
+            )}
             <button
+              type="button"
               onClick={() => onCancelRoom?.()}
               className="btn-secondary"
-              style={{ width: '100%', padding: '10px', minHeight: '44px', fontSize: '12.5px' }}
+              style={{ width: '100%', padding: '10px 16px', minHeight: '44px', fontSize: '13px' }}
             >
               Cancel & Return Home
             </button>
@@ -506,10 +549,10 @@ export default function LobbyScreen({
           </div>
 
           {/* Card Container for Configuration */}
-          <div className="editorial-card" style={{ padding: '20px 18px' }}>
+          <div className="editorial-card" style={{ padding: '16px 16px' }}>
             {/* 1. Player Names */}
             {mode === 'CREATE' ? (
-              <div style={{ marginBottom: '16px' }}>
+              <div style={{ marginBottom: '12px' }}>
                 <label style={{
                   display: 'block',
                   fontSize: '11px',
@@ -517,18 +560,19 @@ export default function LobbyScreen({
                   letterSpacing: '0.06em',
                   textTransform: 'uppercase',
                   color: 'var(--color-muted)',
-                  marginBottom: '8px'
+                  marginBottom: '6px'
                 }}>
-                  Your Name
+                  Your Name (Optional)
                 </label>
                 <input
                   type="text"
                   maxLength={20}
                   value={userNameInput}
                   onChange={(e) => setUserNameInput(e.target.value)}
-                  placeholder="e.g. Alex"
+                  placeholder="Defaults to Partner 1"
                   style={{
                     width: '100%',
+                    minHeight: '46px',
                     padding: '10px 12px',
                     borderRadius: '10px',
                     border: '1.5px solid var(--color-border)',
@@ -542,7 +586,7 @@ export default function LobbyScreen({
               </div>
             ) : (
               /* JOIN TAB INPUTS */
-              <div style={{ marginBottom: '16px' }}>
+              <div style={{ marginBottom: '12px' }}>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
                   <div>
                     <label style={{
@@ -552,18 +596,19 @@ export default function LobbyScreen({
                       letterSpacing: '0.06em',
                       textTransform: 'uppercase',
                       color: 'var(--color-muted)',
-                      marginBottom: '8px'
+                      marginBottom: '6px'
                     }}>
-                      Your Name
+                      Your Name (Optional)
                     </label>
                     <input
                       type="text"
                       maxLength={20}
                       value={userNameInput}
                       onChange={(e) => setUserNameInput(e.target.value)}
-                      placeholder="e.g. Jordan"
+                      placeholder="Partner 2"
                       style={{
                         width: '100%',
+                        minHeight: '46px',
                         padding: '10px 12px',
                         borderRadius: '10px',
                         border: '1.5px solid var(--color-border)',
@@ -583,7 +628,7 @@ export default function LobbyScreen({
                       letterSpacing: '0.06em',
                       textTransform: 'uppercase',
                       color: 'var(--color-muted)',
-                      marginBottom: '8px'
+                      marginBottom: '6px'
                     }}>
                       Room Code
                     </label>
@@ -595,6 +640,7 @@ export default function LobbyScreen({
                       placeholder="5-LETTERS"
                       style={{
                         width: '100%',
+                        minHeight: '46px',
                         padding: '10px 12px',
                         borderRadius: '10px',
                         border: '1.5px solid var(--color-border)',
@@ -642,18 +688,18 @@ export default function LobbyScreen({
                         type="button"
                         onClick={() => { playClickSound(); setSelectedRel(rel.id); }}
                         style={{
-                          padding: '12px 6px',
-                          minHeight: '82px',
+                          padding: '10px 6px',
+                          minHeight: '76px',
                           borderRadius: '12px',
-                          border: isSelected ? '2px solid var(--color-ink)' : '1.5px solid var(--color-border)',
+                          border: isSelected ? '2px solid var(--color-border-strong)' : '1.5px solid var(--color-border)',
                           background: isSelected ? 'var(--color-surface)' : 'var(--color-surface-subtle)',
-                          boxShadow: isSelected ? '2px 3px 0 var(--color-ink)' : 'none',
+                          boxShadow: isSelected ? '2px 3px 0 var(--color-border-strong)' : 'none',
                           cursor: 'pointer',
                           display: 'flex',
                           flexDirection: 'column',
                           alignItems: 'center',
                           justifyContent: 'center',
-                          gap: '6px',
+                          gap: '5px',
                           position: 'relative',
                           transform: isSelected ? 'translateY(-1px)' : 'none',
                           transition: 'transform 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease'
@@ -664,18 +710,18 @@ export default function LobbyScreen({
                             position: 'absolute',
                             top: '5px',
                             left: '5px',
-                            width: '14px',
-                            height: '14px',
+                            width: '16px',
+                            height: '16px',
                             borderRadius: '50%',
                             background: 'var(--color-ink)',
-                            color: 'var(--color-surface)',
-                            fontSize: '8px',
+                            color: 'var(--color-canvas)',
+                            fontSize: '9.5px',
                             fontWeight: '900',
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center'
-                          }}>
-                            ★
+                          }} aria-label="Selected">
+                            ✓
                           </div>
                         )}
                         <div style={{
@@ -719,7 +765,7 @@ export default function LobbyScreen({
                   display: 'grid',
                   gridTemplateColumns: 'repeat(4, 1fr)',
                   gap: '6px',
-                  marginBottom: '18px'
+                  marginBottom: '14px'
                 }}>
                   {Object.values(SESSION_LENGTHS).map((len) => {
                     const isSelected = selectedLength === len.id;
@@ -730,11 +776,11 @@ export default function LobbyScreen({
                         onClick={() => { playClickSound(); setSelectedLength(len.id); }}
                         style={{
                           padding: '8px 4px',
-                          minHeight: '58px',
+                          minHeight: '54px',
                           borderRadius: '10px',
-                          border: isSelected ? '2px solid var(--color-ink)' : '1.5px solid var(--color-border)',
+                          border: isSelected ? '2px solid var(--color-border-strong)' : '1.5px solid var(--color-border)',
                           background: isSelected ? 'var(--color-surface)' : 'var(--color-surface-subtle)',
-                          boxShadow: isSelected ? '2px 3px 0 var(--color-ink)' : 'none',
+                          boxShadow: isSelected ? '2px 3px 0 var(--color-border-strong)' : 'none',
                           cursor: 'pointer',
                           display: 'flex',
                           flexDirection: 'column',
@@ -791,13 +837,20 @@ export default function LobbyScreen({
       )}
 
       {/* Footer Legal & Privacy */}
-      <div style={{ textAlign: 'center', marginTop: '6px' }}>
+      <div style={{ textAlign: 'center', marginTop: '2px' }}>
         <button
+          type="button"
           onClick={() => { playClickSound(); onOpenLegal?.(); }}
           style={{
             background: 'none',
             border: 'none',
-            fontSize: '11px',
+            minHeight: '44px',
+            padding: '0 16px',
+            display: 'inline-flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            fontSize: '12px',
+            fontWeight: '600',
             color: 'var(--color-muted)',
             cursor: 'pointer',
             textDecoration: 'underline'

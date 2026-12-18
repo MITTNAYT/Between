@@ -118,14 +118,14 @@ export default function Header({
       {/* Center: Compact Session Status Pill + Equal-Height Call Control */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '6px', minWidth: 0, justifyContent: 'center', flexWrap: 'wrap' }}>
         {isSessionActive && (
-          <div className="header-status-pill">
+          <div className="header-status-pill" style={{ padding: roomCode ? '0 4px 0 12px' : '0 12px' }}>
             {connectionStatus === 'CONNECTED' && (
               <>
                 <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#387B6A', flexShrink: 0 }} />
-                <span style={{ fontWeight: '700', fontSize: '12px', maxWidth: '108px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                <span className="hide-on-compact" style={{ fontWeight: '700', fontSize: '12px', maxWidth: '108px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                   {isHost ? `${hostName} ↔ ${guestName}` : `${guestName} ↔ ${hostName}`}
                 </span>
-                <span style={{ opacity: 0.25 }}>|</span>
+                <span className="hide-on-compact" style={{ opacity: 0.25 }}>|</span>
               </>
             )}
             <span className="tabular-nums" style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: '800', letterSpacing: '0.03em' }}>
@@ -133,26 +133,29 @@ export default function Header({
             </span>
             {roomCode && (
               <>
-                <span className="room-pill-label" style={{ opacity: 0.25 }}>|</span>
+                <span style={{ opacity: 0.25 }}>|</span>
                 <button
                   type="button"
                   onClick={handleCopyLink}
-                  className="room-pill-label"
                   style={{
                     background: 'none',
                     border: 'none',
-                    padding: '4px 2px',
+                    minHeight: '44px',
+                    minWidth: '44px',
+                    padding: '0 8px',
                     display: 'inline-flex',
                     alignItems: 'center',
-                    gap: '4px',
+                    justifyContent: 'center',
+                    gap: '5px',
                     cursor: 'pointer',
                     color: 'inherit',
                     fontFamily: 'var(--font-mono)',
                     fontSize: '11.5px',
                     fontWeight: '700',
-                    letterSpacing: '0.05em'
+                    letterSpacing: '0.05em',
+                    borderRadius: '9999px'
                   }}
-                  title="Click to copy room code & invite link"
+                  title="Tap to copy room code & invite link"
                 >
                   <span>{roomCode}</span>
                   {copied ? <Check size={12} strokeWidth={2.6} color="#387B6A" /> : <Copy size={12} strokeWidth={2.2} />}
@@ -307,10 +310,10 @@ export default function Header({
           aria-label={theme === 'candlelight' ? 'Switch to Daylight Tabletop Mode' : 'Switch to Candlelight Night Mode'}
           title={theme === 'candlelight' ? 'Candlelight Mode active · Click for Daylight Mode' : 'Daylight Mode active · Click for Candlelight Night Mode'}
           style={{
-            minWidth: '40px',
-            minHeight: '40px',
-            width: '40px',
-            height: '40px',
+            minWidth: '44px',
+            minHeight: '44px',
+            width: '44px',
+            height: '44px',
             padding: 0,
             justifyContent: 'center',
             cursor: 'pointer',

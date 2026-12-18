@@ -866,7 +866,7 @@ export default function App() {
                 textTransform: 'uppercase',
                 color: 'var(--color-muted)'
               }}>
-                <span style={{ color: 'var(--color-gold)', fontWeight: '800' }}>
+                <span style={{ color: 'var(--color-gold-text)', fontWeight: '800' }}>
                   DEPTH {['I', 'II', 'III', 'IV', 'V'][Math.max(0, (currentQuestion.depth || 1) - 1)]}
                 </span>
                 <span>{currentQuestion.phase || 'CONNECTION'}</span>
@@ -926,14 +926,9 @@ export default function App() {
 
             {/* Unified Tabletop Thumb-Zone Console */}
             <div className="tabletop-console">
-              {/* Interactive Full-Width Turn Pass Token */}
-              <button
-                type="button"
-                onClick={handlePassTurn}
-                className="console-turn-btn tabular-nums"
-                title="Tap to pass turn to your partner"
-              >
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', minWidth: 0 }}>
+              {/* Separated Status Readout + Explicit 44px Pass Turn Action */}
+              <div className="console-turn-row tabular-nums">
+                <div className="console-turn-status">
                   <span style={{
                     width: '8px',
                     height: '8px',
@@ -944,19 +939,18 @@ export default function App() {
                   <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                     {turnString}
                   </span>
-                </span>
-                <span style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '4px',
-                  fontSize: '11px',
-                  opacity: 0.78,
-                  flexShrink: 0
-                }}>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handlePassTurn}
+                  className="console-turn-pass-btn"
+                  title="Tap to pass turn to your partner"
+                >
                   <span>Pass Turn</span>
                   <ArrowRightLeft size={12} strokeWidth={2.4} />
-                </span>
-              </button>
+                </button>
+              </div>
 
               {/* Equal 50/50 Primary Navigation Row */}
               <div className="console-nav-row">
@@ -1000,6 +994,13 @@ export default function App() {
               <div className="console-reactions-wrap">
                 <ReactionBar hideLabel onSendReaction={handleSendReaction} />
               </div>
+            </div>
+
+            {/* Desktop Shortcut Legend (Low-Chrome Accelerator) */}
+            <div className="desktop-kbd-hint">
+              <span>← / → Cards</span>
+              <span>·</span>
+              <span>Swipe or Drag</span>
             </div>
           </div>
         )}

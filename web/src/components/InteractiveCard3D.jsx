@@ -139,6 +139,8 @@ export default function InteractiveCard3D({
             {/* FRONT FACE */}
             <div
               className={`tabletop-playing-card ${isWildcard ? 'wildcard-card' : ''}`}
+              inert={isFlipped ? true : undefined}
+              aria-hidden={isFlipped}
               style={{
                 width: '100%',
                 position: isFlipped ? 'absolute' : 'relative',
@@ -148,6 +150,7 @@ export default function InteractiveCard3D({
                 WebkitBackfaceVisibility: 'hidden',
                 transform: 'rotateY(0deg) translateZ(1px)',
                 zIndex: isFlipped ? 1 : 2,
+                visibility: isFlipped ? 'hidden' : 'visible',
                 pointerEvents: isFlipped ? 'none' : 'auto'
               }}
             >
@@ -160,6 +163,8 @@ export default function InteractiveCard3D({
             {/* BACK FACE */}
             <div
               className={`tabletop-playing-card ${isWildcard ? 'wildcard-card' : ''}`}
+              inert={!isFlipped ? true : undefined}
+              aria-hidden={!isFlipped}
               style={{
                 width: '100%',
                 position: isFlipped ? 'relative' : 'absolute',
@@ -169,6 +174,7 @@ export default function InteractiveCard3D({
                 WebkitBackfaceVisibility: 'hidden',
                 transform: 'rotateY(180deg) translateZ(1px)',
                 zIndex: isFlipped ? 2 : 1,
+                visibility: isFlipped ? 'visible' : 'hidden',
                 pointerEvents: isFlipped ? 'auto' : 'none'
               }}
             >

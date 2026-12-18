@@ -182,27 +182,21 @@ export default function CardDeckCarousel({
               <Mascot size={76} />
             </div>
 
-            {/* Sticker Label */}
-            <div className="card-label-sticker" style={{ fontSize: '9.5px', padding: '3px 10px' }}>
+            {/* Sticker Label Only — hides upcoming question text so peek card never leaks cropped spoilers */}
+            <div className="card-label-sticker" style={{ fontSize: '9.5px', padding: '4px 10px' }}>
               {isWildcard ? 'WILDCARD' : (q.isVoteCard || q.category === 'VOTE' ? 'VOTE TOGETHER' : (q.category || 'BETWEEN'))}
             </div>
 
-            {/* Truncated hint prompt */}
-            <p style={{
-              fontSize: '12px',
-              fontWeight: '600',
+            <div style={{
+              fontSize: '10.5px',
+              fontWeight: '800',
+              letterSpacing: '0.08em',
+              textTransform: 'uppercase',
               color: '#1C1917',
-              textAlign: 'center',
-              lineHeight: '1.35',
-              margin: '6px 0 0',
-              opacity: 0.85,
-              display: '-webkit-box',
-              WebkitLineClamp: 2,
-              WebkitBoxOrient: 'vertical',
-              overflow: 'hidden'
+              opacity: 0.72
             }}>
-              {q.text}
-            </p>
+              {isLeft ? '← Previous' : 'Up Next →'}
+            </div>
           </div>
         </div>
       </div>
@@ -227,7 +221,7 @@ export default function CardDeckCarousel({
           perspective: '1400px',
           overflow: 'visible',
           touchAction: 'pan-y',
-          padding: '10px 0 16px'
+          padding: '6px 0 18px'
         }}
       >
         {/* Left Peek Card (Previous) */}

@@ -149,13 +149,27 @@ export default function QuestionCard({
         gap: '8px',
         marginBottom: '4px'
       }}>
-        {/* Left: Tabletop Star Circle Badge matching photo */}
-        <div className="tabletop-star-badge" title="Between Tabletop Deck" aria-hidden="true">
-          ★
+        {/* Left: Non-interactive Deck Monogram Stamp (prevents ambiguity with Bookmark) */}
+        <div
+          style={{
+            fontFamily: 'var(--font-mono)',
+            fontSize: '10.5px',
+            fontWeight: '800',
+            letterSpacing: '0.12em',
+            color: '#1C1917',
+            opacity: 0.72,
+            textTransform: 'uppercase',
+            paddingLeft: '4px',
+            userSelect: 'none'
+          }}
+          aria-hidden="true"
+        >
+          BETWEEN
         </div>
 
-        {/* Right: Tactile White Bookmark Coin Button */}
+        {/* Right: 44x44 Accessible Tactile Bookmark Button */}
         <button
+          type="button"
           onClick={(e) => {
             e.stopPropagation();
             playClickSound();
@@ -163,28 +177,30 @@ export default function QuestionCard({
           }}
           style={{
             background: '#FFFFFF',
-            border: '1px solid rgba(28, 25, 23, 0.12)',
+            border: '1.8px solid #1C1917',
             borderRadius: '50%',
             cursor: 'pointer',
-            width: '32px',
-            height: '32px',
+            width: '44px',
+            height: '44px',
+            minWidth: '44px',
+            minHeight: '44px',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            color: isBookmarked ? 'var(--color-ember)' : '#1C1917',
-            boxShadow: '0 2px 5px rgba(0, 0, 0, 0.06)',
+            color: isBookmarked ? '#CF4328' : '#1C1917',
+            boxShadow: '2px 2px 0 #1C1917',
             transition: 'transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1)'
           }}
-          onMouseDown={(e) => e.currentTarget.style.transform = 'scale(1.15)'}
+          onMouseDown={(e) => e.currentTarget.style.transform = 'scale(1.1)'}
           onMouseUp={(e) => e.currentTarget.style.transform = 'scale(1)'}
           title={isBookmarked ? 'Moment saved to your hand' : 'Save this moment'}
           aria-label={isBookmarked ? 'Remove bookmark' : 'Bookmark this card'}
         >
           <Bookmark
-            size={15}
+            size={17}
             strokeWidth={2.4}
             fill={isBookmarked ? 'currentColor' : 'none'}
-            color={isBookmarked ? 'var(--color-ember)' : '#1C1917'}
+            color={isBookmarked ? '#CF4328' : '#1C1917'}
           />
         </button>
       </div>
@@ -436,20 +452,20 @@ export default function QuestionCard({
         </div>
       )}
 
-      {/* Primary Action: Clear Tactile Flip Button */}
+      {/* Primary Action: Clear 44px Tactile Flip Button */}
       <button
         type="button"
         onClick={toggleFlip}
         className="card-ink-btn"
         style={{
-          minHeight: '40px',
-          padding: '8px 20px',
-          fontSize: '13px',
+          minHeight: '44px',
+          padding: '8px 22px',
+          fontSize: '13.5px',
           marginTop: '6px'
         }}
         title="Flip card for follow-up question & answering hints"
       >
-        <RotateCw size={13} strokeWidth={2.4} color="#C6882C" />
+        <RotateCw size={14} strokeWidth={2.4} color="#8A580B" />
         <span>Follow-up & Hints</span>
       </button>
     </div>
@@ -482,36 +498,18 @@ export default function QuestionCard({
         alignItems: 'center',
         justifyContent: 'space-between',
         gap: '8px',
-        marginBottom: '4px'
+        marginBottom: '2px'
       }}>
-        {/* Left: Tabletop Star Circle Badge + Sticker Title */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <div className="tabletop-star-badge" title="Between Tabletop Deck (Reverse)" aria-hidden="true">
-            ★
-          </div>
-          <div className="card-label-sticker" style={{ fontSize: '11px', padding: '4px 10px', gap: '4px' }}>
-            <Sparkles size={11} color="#C6882C" />
-            <span>THE UNSPOKEN LAYER</span>
-          </div>
+        <div className="card-label-sticker" style={{ fontSize: '11px', padding: '4px 12px', gap: '5px' }}>
+          <Sparkles size={11} color="#8A580B" />
+          <span>THE UNSPOKEN LAYER</span>
         </div>
-
-        <button
-          type="button"
-          onClick={toggleFlip}
-          className="card-ink-btn"
-          style={{
-            minHeight: '34px',
-            padding: '5px 14px',
-            fontSize: '12px'
-          }}
-          title="Flip back to front face"
-        >
-          <RotateCw size={12} strokeWidth={2.4} />
-          <span>Front</span>
-        </button>
+        <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10.5px', fontWeight: '800', color: '#1C1917', opacity: 0.72, letterSpacing: '0.1em' }}>
+          REVERSE
+        </span>
       </div>
 
-      {/* Main Back Content: Tailored Follow-up & Connection Challenge */}
+      {/* Main Back Content: Tailored Follow-up & Answering Clues */}
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '10px', animation: 'fadeIn 0.25s ease-out' }}>
         {/* Section 1: The Tailored Follow-up Questions */}
         <div style={{
@@ -534,17 +532,17 @@ export default function QuestionCard({
               display: 'flex',
               alignItems: 'center',
               gap: '5px',
-              fontSize: '10px',
+              fontSize: '10.5px',
               fontWeight: '800',
               color: '#1C1917',
               letterSpacing: '0.08em',
               textTransform: 'uppercase'
             }}>
-              <Flame size={12} strokeWidth={2.4} color="#D94E34" />
-              <span>Follow-Up · The Unspoken Layer</span>
+              <Flame size={12} strokeWidth={2.4} color="#C03D24" />
+              <span>Follow-Up Prompts</span>
             </div>
             {digDeeperData.followUps && digDeeperData.followUps.length > 1 && (
-              <span style={{ fontSize: '10px', color: '#8C8278', fontWeight: '700' }}>
+              <span style={{ fontSize: '10.5px', color: '#625A52', fontWeight: '700' }}>
                 {digDeeperData.followUps.length} Prompts
               </span>
             )}
@@ -622,15 +620,15 @@ export default function QuestionCard({
               }}
               className="card-ink-btn"
               style={{
-                minHeight: '28px',
-                padding: '3px 10px',
-                fontSize: '11.5px',
+                minHeight: '44px',
+                padding: '6px 14px',
+                fontSize: '12px',
                 background: '#FAF5EB',
                 boxShadow: '1.5px 1.5px 0 #1C1917'
               }}
               title="Show another answering clue"
             >
-              <Shuffle size={11} strokeWidth={2.4} />
+              <Shuffle size={12} strokeWidth={2.4} />
               <span>Next Clue</span>
             </button>
           </div>
@@ -654,7 +652,7 @@ export default function QuestionCard({
               color: '#1C1917',
               lineHeight: '1.35'
             }}>
-              <span style={{ fontWeight: '800', fontSize: '10.5px', letterSpacing: '0.05em', textTransform: 'uppercase', color: '#7C7369', display: 'block', marginBottom: '2px' }}>
+              <span style={{ fontWeight: '800', fontSize: '10.5px', letterSpacing: '0.05em', textTransform: 'uppercase', color: '#625A52', display: 'block', marginBottom: '2px' }}>
                 Try Starting With
               </span>
               <span style={{ fontWeight: '700', fontStyle: 'italic' }}>
@@ -663,6 +661,24 @@ export default function QuestionCard({
             </div>
           )}
         </div>
+      </div>
+
+      {/* Bottom-Centered Mirror Flip Action (Zero Thumb Travel vs Front Button) */}
+      <div style={{ display: 'flex', justifyContent: 'center', marginTop: '2px' }}>
+        <button
+          type="button"
+          onClick={toggleFlip}
+          className="card-ink-btn"
+          style={{
+            minHeight: '44px',
+            padding: '8px 22px',
+            fontSize: '13.5px'
+          }}
+          title="Flip back to question front"
+        >
+          <RotateCw size={14} strokeWidth={2.4} color="#8A580B" />
+          <span>Back to Question</span>
+        </button>
       </div>
     </div>
   );

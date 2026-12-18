@@ -57,19 +57,11 @@ export const PRIMARY_REACTIONS = [
     color: '#EF4444',
     glow: 'rgba(239, 68, 68, 0.28)',
     haptic: 'pop'
-  },
-  {
-    id: 'pleading',
-    symbol: '🥺',
-    label: 'Puppy Eyes',
-    hint: 'Soft, sweet & tender',
-    color: '#EC4899',
-    glow: 'rgba(236, 72, 153, 0.28)',
-    haptic: 'light'
   }
 ];
 
 export const EXTRA_REACTIONS = [
+  { id: 'pleading', symbol: '🥺', label: 'Puppy Eyes', hint: 'Soft, sweet & tender', haptic: 'light' },
   { id: 'kiss', symbol: '💋', label: 'Kiss', hint: 'Sending a kiss', haptic: 'pop' },
   { id: 'heart_hands', symbol: '🫶', label: 'Heart Hands', hint: 'Heart hands of appreciation', haptic: 'medium' },
   { id: 'smiling_hearts', symbol: '🥰', label: 'Smiling Hearts', hint: 'Warmly smiling with love', haptic: 'pop' },
@@ -187,11 +179,9 @@ export default function ReactionBar({ onSendReaction, hideLabel = false }) {
           onClick={() => setShowExtraTray(prev => !prev)}
           className="reaction-btn"
           style={{
-            width: 'clamp(34px, 8vw, 38px)',
-            height: 'clamp(34px, 8vw, 38px)',
-            fontSize: '15px',
             color: showExtraTray ? 'var(--color-ember)' : 'var(--color-body)',
-            background: showExtraTray ? 'rgba(217, 78, 52, 0.12)' : 'transparent'
+            background: showExtraTray ? 'rgba(217, 78, 52, 0.14)' : undefined,
+            borderColor: showExtraTray ? 'var(--color-ember)' : undefined
           }}
           aria-label={showExtraTray ? 'Close extra reactions' : 'Open more intimate reactions'}
           title={showExtraTray ? 'Close reactions tray' : 'More reactions'}
