@@ -190,8 +190,8 @@ export default function ReactionBar({ onSendReaction, hideLabel = false }) {
             width: 'clamp(34px, 8vw, 38px)',
             height: 'clamp(34px, 8vw, 38px)',
             fontSize: '15px',
-            color: showExtraTray ? 'var(--color-accent)' : 'var(--color-muted)',
-            background: showExtraTray ? 'rgba(217, 78, 52, 0.1)' : 'transparent'
+            color: showExtraTray ? 'var(--color-ember)' : 'var(--color-body)',
+            background: showExtraTray ? 'rgba(217, 78, 52, 0.12)' : 'transparent'
           }}
           aria-label={showExtraTray ? 'Close extra reactions' : 'Open more intimate reactions'}
           title={showExtraTray ? 'Close reactions tray' : 'More reactions'}

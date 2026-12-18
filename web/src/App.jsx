@@ -712,34 +712,38 @@ export default function App() {
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
             <button
+              type="button"
               onClick={handleAcceptCall}
               style={{
                 background: '#387B6A',
                 color: '#FFFFFF',
-                border: 'none',
+                border: '1.5px solid #1C1917',
                 borderRadius: '9999px',
+                minHeight: '36px',
                 padding: '6px 14px',
-                fontSize: '12px',
+                fontSize: '12.5px',
                 fontWeight: '800',
                 cursor: 'pointer',
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: '4px',
-                boxShadow: '0 2px 6px rgba(56, 123, 106, 0.3)'
+                gap: '5px',
+                boxShadow: '2px 2px 0 #1C1917'
               }}
             >
               <Phone size={12} strokeWidth={2.6} />
               <span>Accept</span>
             </button>
             <button
+              type="button"
               onClick={handleDeclineCall}
               style={{
-                background: '#F5EFEB',
-                color: '#4A443E',
-                border: '1px solid rgba(0, 0, 0, 0.1)',
+                background: '#FAF5EB',
+                color: '#1C1917',
+                border: '1.5px solid #1C1917',
                 borderRadius: '9999px',
-                padding: '6px 12px',
-                fontSize: '12px',
+                minHeight: '36px',
+                padding: '6px 14px',
+                fontSize: '12.5px',
                 fontWeight: '700',
                 cursor: 'pointer'
               }}
@@ -922,57 +926,17 @@ export default function App() {
 
             {/* Unified Tabletop Thumb-Zone Console */}
             <div className="tabletop-console">
-              <div className="console-nav-row">
-                {/* Previous Card */}
-                <button
-                  type="button"
-                  onClick={handlePrevious}
-                  disabled={currentIndex === 0}
-                  className="btn-secondary"
-                  style={{
-                    minHeight: '42px',
-                    padding: '6px 12px',
-                    opacity: currentIndex === 0 ? 0.35 : 1,
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '4px',
-                    fontSize: '12.5px',
-                    fontWeight: '700',
-                    borderRadius: '14px',
-                    flexShrink: 0
-                  }}
-                  title="Go to previous card"
-                >
-                  <ChevronLeft size={15} strokeWidth={2.5} />
-                  <span>Prev</span>
-                </button>
-
-                {/* Interactive Turn Pass Token */}
-                <button
-                  type="button"
-                  onClick={handlePassTurn}
-                  className="btn-secondary tabular-nums"
-                  style={{
-                    minHeight: '42px',
-                    padding: '6px 12px',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '6px',
-                    fontSize: '12px',
-                    fontWeight: '700',
-                    borderRadius: '14px',
-                    flex: '1 1 auto',
-                    minWidth: 0,
-                    overflow: 'hidden',
-                    textOverflow: 'ellipsis',
-                    whiteSpace: 'nowrap'
-                  }}
-                  title="Tap to pass turn to your partner"
-                >
+              {/* Interactive Full-Width Turn Pass Token */}
+              <button
+                type="button"
+                onClick={handlePassTurn}
+                className="console-turn-btn tabular-nums"
+                title="Tap to pass turn to your partner"
+              >
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', minWidth: 0 }}>
                   <span style={{
-                    width: '7px',
-                    height: '7px',
+                    width: '8px',
+                    height: '8px',
                     borderRadius: '50%',
                     background: 'var(--color-gold)',
                     flexShrink: 0
@@ -980,29 +944,54 @@ export default function App() {
                   <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                     {turnString}
                   </span>
-                  <ArrowRightLeft size={12} strokeWidth={2.4} style={{ opacity: 0.65, flexShrink: 0 }} />
+                </span>
+                <span style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '4px',
+                  fontSize: '11px',
+                  opacity: 0.78,
+                  flexShrink: 0
+                }}>
+                  <span>Pass Turn</span>
+                  <ArrowRightLeft size={12} strokeWidth={2.4} />
+                </span>
+              </button>
+
+              {/* Equal 50/50 Primary Navigation Row */}
+              <div className="console-nav-row">
+                <button
+                  type="button"
+                  onClick={handlePrevious}
+                  disabled={currentIndex === 0}
+                  className="btn-secondary"
+                  style={{
+                    width: '100%',
+                    minHeight: '44px',
+                    padding: '8px 14px',
+                    opacity: currentIndex === 0 ? 0.38 : 1,
+                    borderRadius: '14px'
+                  }}
+                  title="Go to previous card"
+                >
+                  <ChevronLeft size={16} strokeWidth={2.5} />
+                  <span>Previous</span>
                 </button>
 
-                {/* Deal Next Card */}
                 <button
                   type="button"
                   onClick={handleAdvance}
                   className="btn-primary"
                   style={{
-                    minHeight: '42px',
-                    padding: '6px 14px',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '4px',
-                    fontSize: '12.5px',
-                    fontWeight: '800',
-                    borderRadius: '14px',
-                    flexShrink: 0
+                    width: '100%',
+                    minHeight: '44px',
+                    padding: '8px 14px',
+                    borderRadius: '14px'
                   }}
                   title={currentIndex === questions.length - 1 ? 'Finish session and view saved moments' : 'Deal next card'}
                 >
-                  <span>{currentIndex === questions.length - 1 ? 'Finish' : 'Next Card'}</span>
-                  <ChevronRight size={15} strokeWidth={2.5} />
+                  <span>{currentIndex === questions.length - 1 ? 'Finish Session' : 'Next Card'}</span>
+                  <ChevronRight size={16} strokeWidth={2.5} />
                 </button>
               </div>
 

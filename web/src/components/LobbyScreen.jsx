@@ -359,8 +359,8 @@ export default function LobbyScreen({
 
           {/* Large Room Code Token */}
           <div style={{
-            background: '#F6F3EE',
-            border: '2px dashed rgba(28, 25, 23, 0.18)',
+            background: 'var(--color-surface-subtle)',
+            border: '2px dashed var(--color-border)',
             borderRadius: '14px',
             padding: '12px',
             display: 'flex',
@@ -379,11 +379,12 @@ export default function LobbyScreen({
               {roomCode}
             </span>
             <button
+              type="button"
               onClick={handleCopyInviteLink}
-              className="card-label-sticker"
-              style={{ cursor: 'pointer', padding: '6px 12px', gap: '4px', fontSize: '11px' }}
+              className="btn-secondary"
+              style={{ minHeight: '36px', padding: '6px 12px', gap: '5px', fontSize: '12px' }}
             >
-              {copiedLink ? <Check size={12} strokeWidth={2.6} color="#387B6A" /> : <Copy size={12} strokeWidth={2.2} />}
+              {copiedLink ? <Check size={13} strokeWidth={2.6} color="#387B6A" /> : <Copy size={13} strokeWidth={2.2} />}
               <span>{copiedLink ? 'Copied' : 'Copy'}</span>
             </button>
           </div>
@@ -461,8 +462,8 @@ export default function LobbyScreen({
                 borderRadius: 'var(--radius-pill)',
                 border: mode === 'CREATE' ? '1.5px solid var(--color-ink)' : '1.5px solid transparent',
                 background: mode === 'CREATE' ? 'var(--color-surface)' : 'transparent',
-                color: mode === 'CREATE' ? 'var(--color-ink)' : 'var(--color-muted)',
-                fontWeight: mode === 'CREATE' ? '800' : '600',
+                color: mode === 'CREATE' ? 'var(--color-ink)' : 'var(--color-body)',
+                fontWeight: mode === 'CREATE' ? '800' : '700',
                 fontSize: '13.5px',
                 cursor: 'pointer',
                 display: 'flex',
@@ -487,8 +488,8 @@ export default function LobbyScreen({
                 borderRadius: 'var(--radius-pill)',
                 border: mode === 'JOIN' ? '1.5px solid var(--color-ink)' : '1.5px solid transparent',
                 background: mode === 'JOIN' ? 'var(--color-surface)' : 'transparent',
-                color: mode === 'JOIN' ? 'var(--color-ink)' : 'var(--color-muted)',
-                fontWeight: mode === 'JOIN' ? '800' : '600',
+                color: mode === 'JOIN' ? 'var(--color-ink)' : 'var(--color-body)',
+                fontWeight: mode === 'JOIN' ? '800' : '700',
                 fontSize: '13.5px',
                 cursor: 'pointer',
                 display: 'flex',
@@ -729,12 +730,17 @@ export default function LobbyScreen({
                         onClick={() => { playClickSound(); setSelectedLength(len.id); }}
                         style={{
                           padding: '8px 4px',
-                          minHeight: '52px',
+                          minHeight: '58px',
                           borderRadius: '10px',
                           border: isSelected ? '2px solid var(--color-ink)' : '1.5px solid var(--color-border)',
                           background: isSelected ? 'var(--color-surface)' : 'var(--color-surface-subtle)',
                           boxShadow: isSelected ? '2px 3px 0 var(--color-ink)' : 'none',
                           cursor: 'pointer',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          gap: '2px',
                           textAlign: 'center',
                           transition: 'transform 150ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease'
                         }}

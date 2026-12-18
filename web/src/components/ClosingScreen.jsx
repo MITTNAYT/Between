@@ -318,6 +318,8 @@ export default function ClosingScreen({
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
+          flexWrap: 'wrap',
+          gap: '10px',
           marginBottom: '16px'
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -334,22 +336,24 @@ export default function ClosingScreen({
           </div>
 
           {bookmarkedMoments.length > 0 && (
-            <div style={{ display: 'flex', gap: '6px' }}>
+            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
               <button
+                type="button"
                 onClick={handleDownloadAllMiniCards}
                 className="btn-secondary"
-                style={{ padding: '6px 11px', fontSize: '11.5px', gap: '4px' }}
+                style={{ minHeight: '36px', padding: '6px 12px', fontSize: '12px', gap: '5px' }}
                 title="Download all starred moments as physical mini cards PNG"
               >
-                <Download size={12} strokeWidth={2.4} />
+                <Download size={13} strokeWidth={2.4} />
                 <span>Mini Cards</span>
               </button>
               <button
+                type="button"
                 onClick={handleCopyMoments}
                 className="btn-secondary"
-                style={{ padding: '6px 11px', fontSize: '11.5px', gap: '4px' }}
+                style={{ minHeight: '36px', padding: '6px 12px', fontSize: '12px', gap: '5px' }}
               >
-                {copiedMoments ? <Check size={12} strokeWidth={2.4} color="#387B6A" /> : <Copy size={12} strokeWidth={2.2} />}
+                {copiedMoments ? <Check size={13} strokeWidth={2.4} color="#387B6A" /> : <Copy size={13} strokeWidth={2.2} />}
                 <span>{copiedMoments ? 'Copied' : 'Copy All'}</span>
               </button>
             </div>
@@ -384,8 +388,8 @@ export default function ClosingScreen({
                     background: '#FFFFFF',
                     borderRadius: '18px',
                     padding: '8px',
-                    border: '1px solid rgba(0, 0, 0, 0.08)',
-                    boxShadow: '0 6px 16px -4px rgba(28, 25, 23, 0.1)',
+                    border: '1.8px solid #1C1917',
+                    boxShadow: '3px 3px 0 #1C1917',
                     display: 'flex',
                     flexDirection: 'column',
                     transition: 'transform 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
@@ -394,10 +398,10 @@ export default function ClosingScreen({
                   onMouseEnter={(e) => e.currentTarget.style.transform = 'translateY(-3px)'}
                   onMouseLeave={(e) => e.currentTarget.style.transform = 'translateY(0)'}
                 >
-                  {/* Inner Powder Blue Block */}
+                  {/* Inner Card Face */}
                   <div style={{
                     background: themeColor,
-                    borderRadius: '12px',
+                    borderRadius: '11px',
                     padding: '10px 10px 12px',
                     display: 'flex',
                     flexDirection: 'column',
@@ -405,7 +409,7 @@ export default function ClosingScreen({
                     justifyContent: 'space-between',
                     minHeight: '230px',
                     textAlign: 'center',
-                    border: '1px solid rgba(0, 0, 0, 0.05)'
+                    border: '1.5px solid #1C1917'
                   }}>
                     {/* Top Row: Star Badge & Download Button */}
                     <div style={{
@@ -599,14 +603,15 @@ export default function ClosingScreen({
             </div>
           ) : (
             <button
+              type="button"
               onClick={handleSendNote}
               disabled={!appreciationNote.trim()}
               className="btn-primary"
               style={{
                 width: '100%',
-                padding: '11px',
-                fontSize: '13px',
-                opacity: appreciationNote.trim() ? 1 : 0.5
+                minHeight: '46px',
+                fontSize: '14px',
+                opacity: appreciationNote.trim() ? 1 : 0.45
               }}
             >
               Send Note to {peerName}
@@ -617,22 +622,22 @@ export default function ClosingScreen({
 
       {/* Keepsake Generator Button */}
       <button
+        type="button"
         onClick={() => handleDownloadKeepsake()}
         disabled={isGeneratingKeepsake}
         className="btn-secondary"
         style={{
           width: '100%',
-          padding: '13px 16px',
-          gap: '8px',
-          borderColor: 'var(--color-hairline-strong)',
-          boxShadow: 'var(--shadow-sm)'
+          minHeight: '48px',
+          padding: '12px 16px',
+          gap: '8px'
         }}
       >
         <Download size={17} strokeWidth={2.4} color="var(--color-ember)" />
-        <span style={{ fontWeight: '700', fontSize: 'clamp(12px, 3.2vw, 14px)', lineHeight: '1.3' }}>
+        <span style={{ fontWeight: '700', fontSize: '13.5px' }}>
           {isGeneratingKeepsake
             ? 'Rendering Keepsake...'
-            : `Download Keepsake with ${peerName}'s Words (PNG)`
+            : 'Download Keepsake Card (PNG)'
           }
         </span>
       </button>
@@ -647,24 +652,26 @@ export default function ClosingScreen({
       {/* Navigation Actions */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
         <button
+          type="button"
           onClick={() => {
             playClickSound();
             onStartNew();
           }}
           className="btn-primary"
-          style={{ width: '100%', padding: '15px', gap: '8px' }}
+          style={{ width: '100%', minHeight: '48px', gap: '8px' }}
         >
           <span>Start Another Ritual</span>
           <ArrowRight size={18} strokeWidth={2.4} />
         </button>
 
         <button
+          type="button"
           onClick={() => {
             playClickSound();
             onReturnHome();
           }}
           className="btn-secondary"
-          style={{ width: '100%', padding: '12px', gap: '8px' }}
+          style={{ width: '100%', minHeight: '48px', gap: '8px' }}
         >
           <Home size={16} strokeWidth={2.2} />
           <span>Return to Home</span>

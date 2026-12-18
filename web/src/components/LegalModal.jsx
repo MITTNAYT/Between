@@ -81,8 +81,10 @@ export default function LegalModal({ isOpen, onClose }) {
         <div style={{
           display: 'flex',
           background: 'var(--color-surface-subtle)',
+          border: '1.5px solid var(--color-border)',
           padding: '4px',
           borderRadius: 'var(--radius-pill)',
+          gap: '4px',
           marginBottom: '16px'
         }}>
           <button
@@ -93,20 +95,22 @@ export default function LegalModal({ isOpen, onClose }) {
             }}
             style={{
               flex: 1,
+              minHeight: '40px',
               padding: '8px 14px',
               borderRadius: 'var(--radius-pill)',
-              border: 'none',
+              border: activeTab === 'PRIVACY' ? '1.5px solid var(--color-ink)' : '1.5px solid transparent',
               background: activeTab === 'PRIVACY' ? 'var(--color-surface)' : 'transparent',
-              color: activeTab === 'PRIVACY' ? 'var(--color-ink)' : 'var(--color-muted)',
-              fontWeight: activeTab === 'PRIVACY' ? '700' : '500',
+              color: activeTab === 'PRIVACY' ? 'var(--color-ink)' : 'var(--color-body)',
+              fontWeight: activeTab === 'PRIVACY' ? '800' : '600',
               fontSize: '13px',
-              boxShadow: activeTab === 'PRIVACY' ? 'var(--shadow-sm)' : 'none',
+              boxShadow: activeTab === 'PRIVACY' ? '2px 2px 0 var(--color-ink)' : 'none',
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               gap: '6px',
-              transition: 'all 0.15s ease'
+              transitionProperty: 'background-color, color, border-color, box-shadow',
+              transitionDuration: '150ms'
             }}
           >
             <Lock size={13} strokeWidth={2.2} />
@@ -121,20 +125,22 @@ export default function LegalModal({ isOpen, onClose }) {
             }}
             style={{
               flex: 1,
+              minHeight: '40px',
               padding: '8px 14px',
               borderRadius: 'var(--radius-pill)',
-              border: 'none',
+              border: activeTab === 'TERMS' ? '1.5px solid var(--color-ink)' : '1.5px solid transparent',
               background: activeTab === 'TERMS' ? 'var(--color-surface)' : 'transparent',
-              color: activeTab === 'TERMS' ? 'var(--color-ink)' : 'var(--color-muted)',
-              fontWeight: activeTab === 'TERMS' ? '700' : '500',
+              color: activeTab === 'TERMS' ? 'var(--color-ink)' : 'var(--color-body)',
+              fontWeight: activeTab === 'TERMS' ? '800' : '600',
               fontSize: '13px',
-              boxShadow: activeTab === 'TERMS' ? 'var(--shadow-sm)' : 'none',
+              boxShadow: activeTab === 'TERMS' ? '2px 2px 0 var(--color-ink)' : 'none',
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               gap: '6px',
-              transition: 'all 0.15s ease'
+              transitionProperty: 'background-color, color, border-color, box-shadow',
+              transitionDuration: '150ms'
             }}
           >
             <FileText size={13} strokeWidth={2.2} />

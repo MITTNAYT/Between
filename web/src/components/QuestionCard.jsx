@@ -302,10 +302,10 @@ export default function QuestionCard({
                     minHeight: '44px',
                     padding: '8px 10px',
                     borderRadius: '12px',
-                    border: isMyChoice ? '2px solid #1C1917' : '1.5px solid rgba(28, 25, 23, 0.16)',
+                    border: '1.8px solid #1C1917',
                     background: isMyChoice ? '#1C1917' : '#FFFFFF',
                     color: isMyChoice ? '#FFFFFF' : '#1C1917',
-                    fontSize: '13px',
+                    fontSize: '13.5px',
                     fontWeight: '800',
                     cursor: 'pointer',
                     display: 'flex',
@@ -313,11 +313,9 @@ export default function QuestionCard({
                     alignItems: 'center',
                     justifyContent: 'center',
                     gap: '2px',
-                    boxShadow: isMyChoice
-                      ? '0 4px 12px rgba(28, 25, 23, 0.24)'
-                      : '0 2px 6px rgba(28, 25, 23, 0.06)',
-                    transitionProperty: 'transform, background-color, border-color, box-shadow',
-                    transitionDuration: '160ms'
+                    boxShadow: isMyChoice ? '0 3px 0 #000000' : '2px 2px 0 #1C1917',
+                    transitionProperty: 'transform, background-color, box-shadow',
+                    transitionDuration: '150ms'
                   }}
                 >
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
@@ -387,15 +385,11 @@ export default function QuestionCard({
                     playChimeSound();
                     setSoloSimulatedPeerVote(Math.random() < 0.5 ? 'host' : 'guest');
                   }}
+                  className="card-ink-btn"
                   style={{
-                    background: '#FFFFFF',
-                    border: '1px solid rgba(28, 25, 23, 0.2)',
-                    borderRadius: '9999px',
-                    padding: '2px 10px',
-                    fontSize: '10.5px',
-                    fontWeight: '800',
-                    color: '#1C1917',
-                    cursor: 'pointer'
+                    minHeight: '30px',
+                    padding: '3px 11px',
+                    fontSize: '11px'
                   }}
                 >
                   Solo Reveal
@@ -412,52 +406,40 @@ export default function QuestionCard({
                 e.stopPropagation();
                 onShuffleVote();
               }}
+              className="card-ink-btn"
               style={{
-                background: 'rgba(255, 255, 255, 0.72)',
-                border: '1px solid rgba(28, 25, 23, 0.14)',
-                borderRadius: '9999px',
-                padding: '4px 12px',
-                fontSize: '11px',
-                fontWeight: '700',
-                color: '#1C1917',
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '4px'
+                minHeight: '34px',
+                padding: '5px 14px',
+                fontSize: '12px'
               }}
             >
-              <Shuffle size={11} strokeWidth={2.5} />
+              <Shuffle size={12} strokeWidth={2.4} />
               <span>Shuffle Vote Prompt</span>
             </button>
           )}
         </div>
       )}
 
-      {/* Wildcard Tactile Action Pills (Keeps the card face completely clean & physical!) */}
+      {/* Wildcard Tactile Action Pills (Symmetric 50/50 Grid) */}
       {isWildcard && (
         <div style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
+          display: 'grid',
+          gridTemplateColumns: '1fr 1fr',
           gap: '8px',
           width: '100%',
-          margin: '6px 0 4px',
+          maxWidth: '300px',
+          margin: '6px auto 4px',
           userSelect: 'none'
         }}>
           <button
             type="button"
             onClick={handleShuffleWildcard}
-            className="btn-secondary"
+            className="card-ink-btn"
             style={{
-              padding: '6px 14px',
-              fontSize: '11.5px',
-              fontWeight: '700',
-              gap: '5px',
-              background: '#FFFFFF',
-              borderColor: 'rgba(28, 25, 23, 0.15)',
-              color: '#1C1917',
-              boxShadow: '0 2px 5px rgba(0, 0, 0, 0.06)',
-              borderRadius: '9999px'
+              width: '100%',
+              minHeight: '38px',
+              padding: '6px 10px',
+              fontSize: '12px'
             }}
             title="Shuffle to another wildcard question"
           >
@@ -472,17 +454,12 @@ export default function QuestionCard({
               playClickSound();
               setShowCustomModal(true);
             }}
-            className="btn-secondary"
+            className="card-ink-btn"
             style={{
-              padding: '6px 14px',
-              fontSize: '11.5px',
-              fontWeight: '700',
-              gap: '5px',
-              background: '#FFFFFF',
-              borderColor: 'rgba(28, 25, 23, 0.15)',
-              color: '#1C1917',
-              boxShadow: '0 2px 5px rgba(0, 0, 0, 0.06)',
-              borderRadius: '9999px'
+              width: '100%',
+              minHeight: '38px',
+              padding: '6px 10px',
+              fontSize: '12px'
             }}
             title="Type your own custom wildcard question"
           >
@@ -492,27 +469,21 @@ export default function QuestionCard({
         </div>
       )}
 
-      {/* Primary Action: Tactile Flip Button */}
+      {/* Primary Action: Clear Tactile Flip Button */}
       <button
         type="button"
         onClick={toggleFlip}
-        className="card-label-sticker"
+        className="card-ink-btn"
         style={{
-          cursor: 'pointer',
-          gap: '7px',
-          fontSize: '11.5px',
-          padding: '7px 18px',
-          background: '#FFFFFF',
-          color: '#1C1917',
-          marginTop: '6px',
-          boxShadow: '0 2px 0 #1C1917',
-          border: '1.5px solid #1C1917',
-          transition: 'transform 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms ease, background-color 160ms ease'
+          minHeight: '40px',
+          padding: '8px 20px',
+          fontSize: '13px',
+          marginTop: '6px'
         }}
         title="Flip card for follow-up question & challenge"
       >
-        <RotateCw size={12} strokeWidth={2.4} color="#C6882C" />
-        <span>Flip for Follow-up & Challenge</span>
+        <RotateCw size={13} strokeWidth={2.4} color="#C6882C" />
+        <span>Flip for Follow-up</span>
       </button>
     </div>
   );
@@ -558,22 +529,17 @@ export default function QuestionCard({
         </div>
 
         <button
+          type="button"
           onClick={toggleFlip}
-          className="pill-badge"
-          style={{ 
-            cursor: 'pointer', 
-            gap: '4px', 
-            fontSize: '11px', 
-            fontWeight: '700',
-            padding: '5px 12px',
-            background: '#FFFFFF',
-            border: '1px solid rgba(28, 25, 23, 0.15)',
-            color: '#1C1917',
-            boxShadow: '0 2px 4px rgba(0, 0, 0, 0.06)'
+          className="card-ink-btn"
+          style={{
+            minHeight: '34px',
+            padding: '5px 14px',
+            fontSize: '12px'
           }}
           title="Flip back to front face"
         >
-          <RotateCw size={11} strokeWidth={2.4} />
+          <RotateCw size={12} strokeWidth={2.4} />
           <span>Front</span>
         </button>
       </div>
@@ -687,20 +653,17 @@ export default function QuestionCard({
                 triggerHaptic('light');
                 setChallengeOffset(prev => prev + 1);
               }}
+              className="card-ink-btn"
               style={{
-                background: 'none',
-                border: 'none',
-                color: '#8C8278',
-                fontSize: '11px',
-                fontWeight: '700',
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '4px'
+                minHeight: '28px',
+                padding: '3px 10px',
+                fontSize: '11.5px',
+                background: '#FAF5EB',
+                boxShadow: '1.5px 1.5px 0 #1C1917'
               }}
               title="Roll another connection challenge"
             >
-              <Shuffle size={11} strokeWidth={2.2} />
+              <Shuffle size={11} strokeWidth={2.4} />
               <span>Roll Next</span>
             </button>
           </div>
@@ -741,22 +704,19 @@ export default function QuestionCard({
                     playClickSound();
                     setIsTimerRunning(false);
                   }}
-                  className="btn-primary"
+                  className="card-ink-btn"
                   style={{
                     width: '100%',
+                    minHeight: '40px',
                     padding: '8px 14px',
-                    fontSize: '12px',
+                    fontSize: '12.5px',
                     background: '#1C1917',
                     color: '#FFFFFF',
-                    animation: 'pulse 1.2s infinite',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '8px'
+                    animation: 'pulse 1.2s infinite'
                   }}
                 >
                   <Clock size={14} strokeWidth={2.4} />
-                  <span>00:{String(timerSecondsLeft).padStart(2, '0')} · {currentChallenge.timerLabel || 'Timer'} (Tap to Stop)</span>
+                  <span>00:{String(timerSecondsLeft).padStart(2, '0')} · Stop Timer</span>
                 </button>
               ) : (
                 <button
@@ -767,19 +727,12 @@ export default function QuestionCard({
                     triggerHaptic('medium');
                     setIsTimerRunning(true);
                   }}
-                  className="btn-secondary"
+                  className="card-ink-btn"
                   style={{
                     width: '100%',
-                    padding: '7px 12px',
-                    fontSize: '12px',
-                    fontWeight: '700',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '6px',
-                    borderColor: 'rgba(28, 25, 23, 0.15)',
-                    color: '#1C1917',
-                    background: '#FFFFFF'
+                    minHeight: '40px',
+                    padding: '8px 14px',
+                    fontSize: '12.5px'
                   }}
                 >
                   <Play size={12} fill="currentColor" strokeWidth={0} />
@@ -873,9 +826,9 @@ export default function QuestionCard({
               Write Your Wildcard Question
             </h3>
             <p style={{
-              fontSize: '12.5px',
-              color: 'var(--color-body)',
-              lineHeight: '1.4',
+              fontSize: '13px',
+              color: '#443E38',
+              lineHeight: '1.45',
               margin: '0 0 14px'
             }}>
               Ask your partner anything you have been wondering about. When submitted, the card on both screens will update in real time.
@@ -892,7 +845,7 @@ export default function QuestionCard({
                   width: '100%',
                   padding: '12px',
                   borderRadius: '12px',
-                  border: '1.5px solid rgba(28, 25, 23, 0.18)',
+                  border: '1.8px solid #1C1917',
                   fontSize: '14.5px',
                   lineHeight: '1.45',
                   color: '#1C1917',
@@ -907,7 +860,7 @@ export default function QuestionCard({
 
               {/* Quick Inspiration Starters */}
               <div style={{ marginBottom: '16px' }}>
-                <div style={{ fontSize: '10.5px', fontWeight: '800', letterSpacing: '0.06em', color: '#8C8278', textTransform: 'uppercase', marginBottom: '6px' }}>
+                <div style={{ fontSize: '10.5px', fontWeight: '800', letterSpacing: '0.06em', color: '#6E6358', textTransform: 'uppercase', marginBottom: '6px' }}>
                   Quick Inspirations:
                 </div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
@@ -922,30 +875,31 @@ export default function QuestionCard({
                       type="button"
                       onClick={() => setCustomWildcardInput(sug)}
                       style={{
-                        padding: '4px 9px',
-                        borderRadius: '6px',
-                        border: '1px solid rgba(28, 25, 23, 0.1)',
-                        background: '#F4ECE2',
-                        fontSize: '11px',
+                        padding: '6px 10px',
+                        borderRadius: '8px',
+                        border: '1.5px solid rgba(28, 25, 23, 0.28)',
+                        background: '#FAF5EB',
+                        fontSize: '11.5px',
+                        fontWeight: '600',
                         color: '#1C1917',
                         cursor: 'pointer',
                         textAlign: 'left',
                         lineHeight: '1.3'
                       }}
                     >
-                      “{sug.slice(0, 36)}...”
+                      “{sug.slice(0, 34)}...”
                     </button>
                   ))}
                 </div>
               </div>
 
-              {/* Action Buttons */}
-              <div style={{ display: 'flex', gap: '10px' }}>
+              {/* Equal 50/50 Modal Action Buttons */}
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
                 <button
                   type="button"
                   onClick={() => setShowCustomModal(false)}
-                  className="btn-secondary"
-                  style={{ flex: 1, minHeight: '44px', borderRadius: 'var(--radius-pill)' }}
+                  className="card-ink-btn"
+                  style={{ width: '100%', minHeight: '44px', fontSize: '13.5px' }}
                 >
                   Cancel
                 </button>
@@ -954,13 +908,13 @@ export default function QuestionCard({
                   disabled={!customWildcardInput.trim()}
                   className="btn-primary"
                   style={{
-                    flex: 1.5,
+                    width: '100%',
                     minHeight: '44px',
-                    borderRadius: 'var(--radius-pill)',
+                    fontSize: '13.5px',
                     opacity: !customWildcardInput.trim() ? 0.45 : 1
                   }}
                 >
-                  Set as Question
+                  Set Question
                 </button>
               </div>
             </form>
