@@ -253,6 +253,7 @@ export default function CardDeckCarousel({
             }}
           >
             <QuestionCard
+              key={currentQuestion?.id || currentIndex}
               question={currentQuestion}
               turnIndicator={turnIndicator}
               relationshipType={relationshipType}

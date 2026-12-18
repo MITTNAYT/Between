@@ -473,281 +473,150 @@ export function swapQuestion(currentQuestion, direction, relationshipType, curre
   return candidates[Math.floor(Math.random() * candidates.length)];
 }
 
-export const TAILORED_CHALLENGES_CATALOG = {
+export const ANSWER_HINTS_CATALOG = {
   // 1. MEMORIES & ORIGINS
-  MEMORIES: {
-    offline: [
-      {
-        id: 'mem_off_palm',
-        title: 'The Palm Drawing',
-        instruction: 'Draw a single tiny outline or symbol on your partner’s palm with your fingertip representing this memory. Have them guess before you answer.',
-        hasTimer: false,
-        tag: 'OFFLINE · PALM TOUCH'
-      },
-      {
-        id: 'mem_off_sync',
-        title: 'Silent Nostalgia Grounding',
-        instruction: 'Sit close, shoulder-to-shoulder. Close your eyes together for 10 seconds to picture that exact time and place before answering.',
-        hasTimer: true,
-        timerSeconds: 10,
-        timerLabel: 'Grounding Timer',
-        tag: 'OFFLINE · SYNCHRONY'
-      },
-      {
-        id: 'mem_off_sensory',
-        title: 'Sensory Detail First',
-        instruction: 'Describe one physical sensory texture from this memory (a smell, temperature, or ambient sound) before naming what actually happened.',
-        hasTimer: false,
-        tag: 'OFFLINE · SENSORY'
-      }
-    ],
-    openSpace: [
-      {
-        id: 'mem_os_artifact',
-        title: 'Room Artifact Show & Tell',
-        instruction: 'Pick up an object, book, or photo around you in your room right now that connects to this memory and show it to the camera before speaking.',
-        hasTimer: false,
-        tag: 'OPEN SPACE · ARTIFACT'
-      },
-      {
-        id: 'mem_os_scenery',
-        title: 'Lighting of the Moment',
-        instruction: 'Describe the exact sky, room lighting, or background sounds of that moment as if describing a still film photograph across the call.',
-        hasTimer: false,
-        tag: 'OPEN SPACE · VIVID VISUAL'
-      },
-      {
-        id: 'mem_os_audio',
-        title: 'Voice Postcard Tone',
-        instruction: 'Close your eyes for 10 seconds, hold your mic close, and describe the memory in low detail as if sending a late-night voice note.',
-        hasTimer: true,
-        timerSeconds: 10,
-        timerLabel: 'Audio Pause',
-        tag: 'OPEN SPACE · VOICE POSTCARD'
-      }
-    ]
-  },
+  MEMORIES: [
+    {
+      id: 'hint_mem_scene',
+      title: 'Anchor in a Scene',
+      clue: 'Picture where you were standing, what time of day it was, or what was playing in the background. Let a small physical detail unlock the memory.',
+      starter: '“I still remember the exact moment when...”',
+      tag: 'CLUE · SCENE HOOK'
+    },
+    {
+      id: 'hint_mem_contrast',
+      title: 'Then vs. Now',
+      clue: 'Compare what surprised you most in that moment with how you look back on it today. Talk about what changed in between.',
+      starter: '“At the time I thought..., looking back now I realize...”',
+      tag: 'CLUE · PERSPECTIVE'
+    },
+    {
+      id: 'hint_mem_sensory',
+      title: 'Pick One Small Detail',
+      clue: 'If big milestones feel blurry, start with one tiny detail—a phrase, a laugh, a look, or a first impression—that still sticks with you.',
+      starter: '“One small detail I never forgot was...”',
+      tag: 'CLUE · DETAIL'
+    }
+  ],
 
   // 2. FEARS, VULNERABILITY & CONFLICT
-  VULNERABILITY: {
-    offline: [
-      {
-        id: 'vuln_off_hands',
-        title: 'The Handhold Anchor',
-        instruction: 'Hold both of your partner’s hands firmly. Keep holding without letting go until your answer is completely spoken.',
-        hasTimer: false,
-        tag: 'OFFLINE · PHYSICAL ANCHOR'
-      },
-      {
-        id: 'vuln_off_gaze',
-        title: 'The 15-Second Silent Gaze',
-        instruction: 'Look directly into each other’s eyes for 15 seconds without laughing or speaking before giving your answer.',
-        hasTimer: true,
-        timerSeconds: 15,
-        timerLabel: 'Gaze Timer',
-        tag: 'OFFLINE · EYE CONTACT'
-      },
-      {
-        id: 'vuln_off_raw',
-        title: 'Unpolished Confession',
-        instruction: 'Speak the sentence you were tempted to sugarcoat or protect. No deflecting humor—just the raw truth.',
-        hasTimer: false,
-        tag: 'OFFLINE · UNEDITED'
-      }
-    ],
-    openSpace: [
-      {
-        id: 'vuln_os_lens',
-        title: 'Camera Lens Lock',
-        instruction: 'Look directly into your camera lens—not at the screen—for 15 seconds so your partner feels your unbroken gaze across distance.',
-        hasTimer: true,
-        timerSeconds: 15,
-        timerLabel: 'Camera Gaze Timer',
-        tag: 'OPEN SPACE · CAMERA LOCK'
-      },
-      {
-        id: 'vuln_os_uninterrupted',
-        title: 'Uninterrupted Story',
-        instruction: 'Answer this fully for 45 seconds without your partner interrupting or qualifying. Just hold active, attentive space.',
-        hasTimer: true,
-        timerSeconds: 45,
-        timerLabel: 'Uninterrupted Space',
-        tag: 'OPEN SPACE · ACTIVE LISTENING'
-      },
-      {
-        id: 'vuln_os_no_laugh',
-        title: 'No Defensive Deflection',
-        instruction: 'Deliver your answer without laughing, smiling, or qualifying it. Let the genuine weight of your words stand on screen.',
-        hasTimer: false,
-        tag: 'OPEN SPACE · RAW WEIGHT'
-      }
-    ]
-  },
+  VULNERABILITY: [
+    {
+      id: 'hint_vuln_feeling',
+      title: 'Name the Core Emotion First',
+      clue: 'You do not need a polished speech. Simply name the first honest feeling that comes up—nervous, guarded, hopeful, tired—and explain why.',
+      starter: '“Honestly, the emotion that comes up first is...”',
+      tag: 'CLUE · HONESTY'
+    },
+    {
+      id: 'hint_vuln_filter',
+      title: 'Notice Your Deflection',
+      clue: 'Pay attention to the polite joke or safe summary you were about to give—then share the quieter truth sitting right underneath it.',
+      starter: '“My quick answer would be..., but the real truth is...”',
+      tag: 'CLUE · UNEDITED'
+    },
+    {
+      id: 'hint_vuln_context',
+      title: 'Speak to What Helped',
+      clue: 'Think about what reassured you—or what you wish someone had understood or said—during a moment like this.',
+      starter: '“What usually helps me feel safer here is...”',
+      tag: 'CLUE · CONTEXT'
+    }
+  ],
 
-  // 3. INTIMACY, US, CONNECTION & MIDNIGHT
-  INTIMACY: {
-    offline: [
-      {
-        id: 'int_off_whisper',
-        title: 'The Quiet Whisper',
-        instruction: 'Lean in within inches and whisper your answer softly into your partner’s ear so nobody else could ever hear it.',
-        hasTimer: false,
-        tag: 'OFFLINE · WHISPER'
-      },
-      {
-        id: 'int_off_heartbeat',
-        title: 'Heartbeat Sync',
-        instruction: 'Place one palm over your partner’s chest to feel their heartbeat for 12 seconds before you reveal your answer.',
-        hasTimer: true,
-        timerSeconds: 12,
-        timerLabel: 'Heartbeat Timer',
-        tag: 'OFFLINE · HEARTBEAT'
-      },
-      {
-        id: 'int_off_three_words',
-        title: 'The Three-Word Constraint',
-        instruction: 'Answer this question using exactly three words. Your partner must repeat them back to you before you explain.',
-        hasTimer: false,
-        tag: 'OFFLINE · BREVITY'
-      }
-    ],
-    openSpace: [
-      {
-        id: 'int_os_screen_touch',
-        title: 'Synchronous Screen Touch',
-        instruction: 'Both place your finger against the camera lens or your partner’s image on screen at the exact same moment for 10 seconds.',
-        hasTimer: true,
-        timerSeconds: 10,
-        timerLabel: 'Touch Timer',
-        tag: 'OPEN SPACE · SCREEN TOUCH'
-      },
-      {
-        id: 'int_os_mic_intimacy',
-        title: 'Midnight Mic Tone',
-        instruction: 'Lower your room lights or pull your microphone close like a late-night phone confession. Speak in your lowest, gentlest tone.',
-        hasTimer: false,
-        tag: 'OPEN SPACE · MIDNIGHT MIC'
-      },
-      {
-        id: 'int_os_predict',
-        title: 'Partner Prediction',
-        instruction: 'Before answering, tell your partner on camera what you predict they secretly hope you will say.',
-        hasTimer: false,
-        tag: 'OPEN SPACE · PREDICTION'
-      }
-    ]
-  },
+  // 3. INTIMACY, US & CONNECTION
+  INTIMACY: [
+    {
+      id: 'hint_int_gesture',
+      title: 'Zoom In on One Moment',
+      clue: 'Think of one ordinary everyday moment—a glance, a message, a quiet habit—that secretly meant more to you than it looked.',
+      starter: '“Something small you do that stays with me is...”',
+      tag: 'CLUE · CLOSENESS'
+    },
+    {
+      id: 'hint_int_unsaid',
+      title: 'Say What Went Unsaid',
+      clue: 'Recall a recent moment together where you felt something strongly, even if you never quite put it into words at the time.',
+      starter: '“I don’t think I ever told you how much...”',
+      tag: 'CLUE · UNSPOKEN'
+    },
+    {
+      id: 'hint_int_effect',
+      title: 'Describe How It Feels',
+      clue: 'Instead of searching for poetic words, describe how being around your partner actually makes you feel in your chest or day-to-day mood.',
+      starter: '“Around you, I notice I feel most...”',
+      tag: 'CLUE · WARMTH'
+    }
+  ],
 
   // 4. DREAMS, FUTURE & VALUES
-  FUTURE: {
-    offline: [
-      {
-        id: 'fut_off_horizon',
-        title: 'Side-by-Side Horizon',
-        instruction: 'Turn slightly and look out a window or across the room together side-by-side as you visualize your answer aloud.',
-        hasTimer: false,
-        tag: 'OFFLINE · HORIZON'
-      },
-      {
-        id: 'fut_off_handclasp',
-        title: 'Grounding Handclasp',
-        instruction: 'Lock hands in a firm clasp for 8 seconds to ground your shared vision before you start speaking.',
-        hasTimer: true,
-        timerSeconds: 8,
-        timerLabel: 'Grounding Timer',
-        tag: 'OFFLINE · CLASP'
-      },
-      {
-        id: 'fut_off_frame',
-        title: 'One Year From Tonight',
-        instruction: 'Begin your answer with the exact words: "One year from tonight, I want us to..."',
-        hasTimer: false,
-        tag: 'OFFLINE · INTENTION'
-      }
-    ],
-    openSpace: [
-      {
-        id: 'fut_os_toast',
-        title: 'Silent Screen Toast',
-        instruction: 'Raise whatever drink or cup you have at your desk and make an 8-second silent toast to each other across the screen.',
-        hasTimer: true,
-        timerSeconds: 8,
-        timerLabel: 'Toast Timer',
-        tag: 'OPEN SPACE · VIRTUAL TOAST'
-      },
-      {
-        id: 'fut_os_visualize',
-        title: 'Away-From-Screen Pause',
-        instruction: 'Look away from the screen for 10 seconds and imagine standing in the same room. Return to the camera and speak.',
-        hasTimer: true,
-        timerSeconds: 10,
-        timerLabel: 'Presence Timer',
-        tag: 'OPEN SPACE · VISUALIZE'
-      },
-      {
-        id: 'fut_os_promise',
-        title: 'Commitment Framing',
-        instruction: 'Frame your answer not as a distant wish, but as an active promise: "Here is what I am building for us..."',
-        hasTimer: false,
-        tag: 'OPEN SPACE · COMMITMENT'
-      }
-    ]
-  },
+  FUTURE: [
+    {
+      id: 'hint_fut_horizon',
+      title: 'Think Six Months Ahead',
+      clue: 'If five years feels too abstract, zoom in on one ordinary weekend, trip, or ritual you would love to share within the next six months.',
+      starter: '“Six months from now, I’d love for us to...”',
+      tag: 'CLUE · NEAR HORIZON'
+    },
+    {
+      id: 'hint_fut_curiosity',
+      title: 'Follow a Quiet Curiosity',
+      clue: 'Name something you have been curious to try, learn, or protect together—even if you do not have the whole plan figured out yet.',
+      starter: '“Something I’ve quietly wanted to explore is...”',
+      tag: 'CLUE · DIRECTION'
+    },
+    {
+      id: 'hint_fut_feeling',
+      title: 'Choose the Feeling Over Logistics',
+      clue: 'Focus on the emotional tone you want that chapter to carry—calm, adventure, steadiness, humor, or freedom—rather than exact steps.',
+      starter: '“More than anything, I want that season to feel...”',
+      tag: 'CLUE · ESSENCE'
+    }
+  ],
 
-  // 5. PLAYFUL, PLAY, HABITS & IDENTITY (Light / Icebreaker)
-  PLAYFUL: {
-    offline: [
-      {
-        id: 'play_off_poker',
-        title: 'Poker Face Challenge',
-        instruction: 'Answer without cracking a single smile or laugh. If you smile before finishing, your partner gets to ask an extra question!',
-        hasTimer: false,
-        tag: 'OFFLINE · POKER FACE'
-      },
-      {
-        id: 'play_off_speed',
-        title: 'Rapid Fire 5 Seconds',
-        instruction: 'You have exactly 5 seconds to shout your first instinctive answer. No thinking allowed!',
-        hasTimer: true,
-        timerSeconds: 5,
-        timerLabel: 'Countdown',
-        tag: 'OFFLINE · SPEED RUN'
-      },
-      {
-        id: 'play_off_mimic',
-        title: 'Partner Impression',
-        instruction: 'Answer this question while playfully mimicking your partner’s favorite catchphrase or signature tone.',
-        hasTimer: false,
-        tag: 'OFFLINE · PLAYFUL MIMIC'
-      }
-    ],
-    openSpace: [
-      {
-        id: 'play_os_stare',
-        title: 'Screen Staredown Challenge',
-        instruction: 'Keep a completely straight face on camera while answering. Whoever blinks or grins first loses the round!',
-        hasTimer: false,
-        tag: 'OPEN SPACE · SCREEN STARE'
-      },
-      {
-        id: 'play_os_chat_tease',
-        title: 'Type Before Talk',
-        instruction: 'Before speaking, type the first letter of your answer in the chat or notes and have your partner guess the word on camera.',
-        hasTimer: false,
-        tag: 'OPEN SPACE · CHAT TEASER'
-      },
-      {
-        id: 'play_os_reveal',
-        title: 'Camera Cover & Reveal',
-        instruction: 'Hold your palm over your webcam, state your answer, then pull your hand away to show your true facial reaction.',
-        hasTimer: false,
-        tag: 'OPEN SPACE · CAMERA REVEAL'
-      }
-    ]
-  }
+  // 5. PLAYFUL, HABITS & IDENTITY
+  PLAYFUL: [
+    {
+      id: 'hint_play_gut',
+      title: 'Trust Your First Instinct',
+      clue: 'Skip over-analyzing for the cleverest reply—go straight with the very first funny, weird, or surprising thought that came to mind.',
+      starter: '“My unfiltered first thought was literally...”',
+      tag: 'CLUE · FIRST SPARK'
+    },
+    {
+      id: 'hint_play_habit',
+      title: 'Pick a Specific Quirk',
+      clue: 'Think about one tiny daily habit, inside joke, or predictable pattern that makes both of you laugh whenever it happens.',
+      starter: '“You can always spot it whenever I...”',
+      tag: 'CLUE · QUIRK'
+    },
+    {
+      id: 'hint_play_story',
+      title: 'Give One Real Example',
+      clue: 'Instead of giving a one-word label, share a quick 10-second example or mini story that proves your answer right.',
+      starter: '“A classic example of this was when...”',
+      tag: 'CLUE · EXAMPLE'
+    }
+  ],
+
+  // 6. VOTE CARDS
+  VOTE: [
+    {
+      id: 'hint_vote_receipt',
+      title: 'Think of the Last Proof',
+      clue: 'Base your vote on the most recent real-life moment that settles the debate—who did it most recently wins the tie.',
+      starter: '“I voted that way because remember when...”',
+      tag: 'CLUE · EVIDENCE'
+    },
+    {
+      id: 'hint_vote_instinct',
+      title: 'Go With Pattern Recognition',
+      clue: 'Ask yourself who is more likely to do this on a tired Tuesday night—not just on a special occasion.',
+      starter: '“Nine times out of ten, you’re definitely the one who...”',
+      tag: 'CLUE · HABIT'
+    }
+  ]
 };
-
-export const DIG_DEEPER_CHALLENGES = TAILORED_CHALLENGES_CATALOG.VULNERABILITY.offline;
 
 export const DIG_DEEPER_PROMPTS = {
   DEPTH_1_2: [
@@ -772,6 +641,8 @@ export const DIG_DEEPER_PROMPTS = {
 
 export function getTailoredCategoryKey(question) {
   if (!question) return 'VULNERABILITY';
+  if (question.isVoteCard || (question.category || '').toUpperCase() === 'VOTE') return 'VOTE';
+
   const cat = (question.category || '').toUpperCase();
   const id = (question.id || '').toUpperCase();
 
@@ -787,21 +658,19 @@ export function getTailoredCategoryKey(question) {
   return 'PLAYFUL';
 }
 
-export function getDigDeeperData(question, isSolo = false) {
+export function getDigDeeperData(question) {
   const catKey = getTailoredCategoryKey(question);
-  const catalogEntry = TAILORED_CHALLENGES_CATALOG[catKey] || TAILORED_CHALLENGES_CATALOG.VULNERABILITY;
-  const modeKey = isSolo ? 'offline' : 'openSpace';
-  const rawChallenges = catalogEntry[modeKey] || TAILORED_CHALLENGES_CATALOG.VULNERABILITY[modeKey];
+  const rawHints = ANSWER_HINTS_CATALOG[catKey] || ANSWER_HINTS_CATALOG.VULNERABILITY;
 
   if (!question) {
     return {
       followUps: ["What part of your answer was hardest to admit?"],
       followUp: "What part of your answer was hardest to admit?",
-      challenges: rawChallenges,
-      challenge: rawChallenges[0]
+      hints: rawHints,
+      hint: rawHints[0]
     };
   }
-  
+
   // 1. Prioritize specifically tailored follow-up questions from the question database
   let followUps = [];
   if (Array.isArray(question.followUps) && question.followUps.length > 0) {
@@ -811,25 +680,25 @@ export function getDigDeeperData(question, isSolo = false) {
   // 2. Graceful fallback to depth-based follow-up prompts if question has no custom follow-ups
   if (followUps.length === 0) {
     const depth = question.depth || 1;
-    const pool = depth >= 4 
-      ? DIG_DEEPER_PROMPTS.DEPTH_4_5 
+    const pool = depth >= 4
+      ? DIG_DEEPER_PROMPTS.DEPTH_4_5
       : (depth === 3 ? DIG_DEEPER_PROMPTS.DEPTH_3 : DIG_DEEPER_PROMPTS.DEPTH_1_2);
     const hash = (question.id || '').split('').reduce((acc, c) => acc + c.charCodeAt(0), 0);
     followUps = [pool[hash % pool.length]];
   }
 
-  // 3. Rotate starting challenge deterministically by question ID so every card gets its own unique starting challenge
+  // 3. Rotate starting clue deterministically by question ID so cards get varied helpful clues
   const hash = (question.id || '').split('').reduce((acc, c) => acc + c.charCodeAt(0), 0);
-  const startIdx = hash % rawChallenges.length;
-  const challenges = [
-    ...rawChallenges.slice(startIdx),
-    ...rawChallenges.slice(0, startIdx)
+  const startIdx = hash % rawHints.length;
+  const hints = [
+    ...rawHints.slice(startIdx),
+    ...rawHints.slice(0, startIdx)
   ];
 
-  return { 
-    followUps, 
-    followUp: followUps[0], 
-    challenges,
-    challenge: challenges[0] 
+  return {
+    followUps,
+    followUp: followUps[0],
+    hints,
+    hint: hints[0]
   };
 }

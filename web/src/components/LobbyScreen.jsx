@@ -135,7 +135,7 @@ export default function LobbyScreen({
           maxWidth: '380px',
           margin: '0 auto 12px'
         }}>
-          Thought-provoking questions, tailored follow-ups, and interactive challenges.
+          Thought-provoking questions, tailored follow-ups, and helpful answering clues.
         </p>
 
         {/* Visual Tabletop Card Preview Fan matching the German reference photo */}

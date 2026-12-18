@@ -7,26 +7,26 @@ export const PRIMARY_REACTIONS = [
   {
     id: 'heart',
     symbol: '❤️',
-    label: 'Adore',
-    hint: 'I love and cherish this',
+    label: 'Heart',
+    hint: 'Warmth, love & affection',
     color: '#E11D48',
     glow: 'rgba(225, 29, 72, 0.28)',
     haptic: 'heartbeat'
   },
   {
-    id: 'melted',
+    id: 'teary_smile',
     symbol: '🥹',
-    label: 'Melted',
-    hint: 'Touched my soul / vulnerable',
+    label: 'Holding Tears',
+    hint: 'Deeply moved & touched',
     color: '#F59E0B',
     glow: 'rgba(245, 158, 11, 0.28)',
     haptic: 'pop'
   },
   {
-    id: 'embrace',
+    id: 'hug',
     symbol: '🫂',
-    label: 'Embrace',
-    hint: 'Safe space / holding you close',
+    label: 'Hug',
+    hint: 'Warm embrace & safe space',
     color: '#2DD4BF',
     glow: 'rgba(45, 212, 191, 0.28)',
     haptic: 'medium'
@@ -35,16 +35,16 @@ export const PRIMARY_REACTIONS = [
     id: 'cheers',
     symbol: '🥂',
     label: 'Cheers',
-    hint: 'Spark & chemistry / to us',
+    hint: 'Celebrating this moment together',
     color: '#D97706',
     glow: 'rgba(217, 119, 6, 0.28)',
     haptic: 'pop'
   },
   {
-    id: 'magic',
+    id: 'sparkles',
     symbol: '✨',
-    label: 'Goosebumps',
-    hint: 'Magic / chills / in awe',
+    label: 'Sparkles',
+    hint: 'Magic & bright energy',
     color: '#CA8A04',
     glow: 'rgba(202, 138, 4, 0.28)',
     haptic: 'light'
@@ -52,17 +52,17 @@ export const PRIMARY_REACTIONS = [
   {
     id: 'fire',
     symbol: '🔥',
-    label: 'Electric',
-    hint: 'Passionate / spicy / raw truth',
+    label: 'Fire',
+    hint: 'Bold, passionate & heated',
     color: '#EF4444',
     glow: 'rgba(239, 68, 68, 0.28)',
     haptic: 'pop'
   },
   {
-    id: 'sweet',
+    id: 'pleading',
     symbol: '🥺',
-    label: 'Sweetheart',
-    hint: 'Pure softness & tenderness',
+    label: 'Puppy Eyes',
+    hint: 'Soft, sweet & tender',
     color: '#EC4899',
     glow: 'rgba(236, 72, 153, 0.28)',
     haptic: 'light'
@@ -70,14 +70,14 @@ export const PRIMARY_REACTIONS = [
 ];
 
 export const EXTRA_REACTIONS = [
-  { id: 'kiss', symbol: '💋', label: 'Kiss', hint: 'Deep romantic kiss', haptic: 'pop' },
-  { id: 'heart_hands', symbol: '🫶', label: 'Heart Hands', hint: 'So proud of you', haptic: 'medium' },
-  { id: 'in_love', symbol: '🥰', label: 'In Love', hint: 'Smiling ear to ear', haptic: 'pop' },
-  { id: 'shy', symbol: '🫣', label: 'Blushing', hint: 'Cute shyness & butterflies', haptic: 'light' },
-  { id: 'letter', symbol: '💌', label: 'Keepsake', hint: 'Saving this memory forever', haptic: 'pop' },
-  { id: 'moon', symbol: '🌙', label: 'Night Owl', hint: 'Late night soul talk', haptic: 'light' },
-  { id: 'thought', symbol: '💭', label: 'Felt That', hint: 'Deeply reflecting on this', haptic: 'light' },
-  { id: 'dove', symbol: '🕊️', label: 'Peace', hint: 'Gentle harmony & calm', haptic: 'light' }
+  { id: 'kiss', symbol: '💋', label: 'Kiss', hint: 'Sending a kiss', haptic: 'pop' },
+  { id: 'heart_hands', symbol: '🫶', label: 'Heart Hands', hint: 'Heart hands of appreciation', haptic: 'medium' },
+  { id: 'smiling_hearts', symbol: '🥰', label: 'Smiling Hearts', hint: 'Warmly smiling with love', haptic: 'pop' },
+  { id: 'peeking', symbol: '🫣', label: 'Peeking', hint: 'Shy peek & butterflies', haptic: 'light' },
+  { id: 'love_letter', symbol: '💌', label: 'Love Letter', hint: 'Saving this memory forever', haptic: 'pop' },
+  { id: 'moon', symbol: '🌙', label: 'Moon', hint: 'Late-night cozy talks', haptic: 'light' },
+  { id: 'thought_bubble', symbol: '💭', label: 'Thought Bubble', hint: 'Quietly reflecting on that', haptic: 'light' },
+  { id: 'dove', symbol: '🕊️', label: 'Dove', hint: 'Peace, calm & gentleness', haptic: 'light' }
 ];
 
 export default function ReactionBar({ onSendReaction, hideLabel = false }) {

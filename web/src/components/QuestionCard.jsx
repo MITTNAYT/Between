@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowRightLeft, Bookmark, Sparkles, Shuffle, RotateCw, Check, Flame, Clock, Play, X, Edit3 } from 'lucide-react';
+import { Bookmark, Sparkles, Shuffle, RotateCw, Check, Flame, Lightbulb, X, Edit3 } from 'lucide-react';
 import InteractiveCard3D from './InteractiveCard3D';
 import { getCardMascot, getCardThemeColor, getCardStickerLabel } from './CardMascots';
 import { WILDCARD_INSPIRATIONS, getDigDeeperData } from '../utils/engine';
-import { playClickSound, playChimeSound, playHandshakeSound, playCardFlipSound, playCardShuffleSound } from '../utils/audio';
+import { playClickSound, playChimeSound, playCardFlipSound, playCardShuffleSound } from '../utils/audio';
 import { triggerHaptic } from '../utils/haptics';
 
 export default function QuestionCard({
@@ -35,50 +35,17 @@ export default function QuestionCard({
   const [customWildcardInput, setCustomWildcardInput] = useState('');
   const [showCustomModal, setShowCustomModal] = useState(false);
 
-  // Dig Deeper & Micro-Challenge State
-  const digDeeperData = getDigDeeperData(question, false);
-  const [challengeOffset, setChallengeOffset] = useState(0);
-  const challengeList = digDeeperData.challenges || [digDeeperData.challenge];
-  const currentChallenge = challengeList[challengeOffset % challengeList.length] || challengeList[0];
+  // Dig Deeper & Answering Hints State
+  const digDeeperData = getDigDeeperData(question);
+  const [hintOffset, setHintOffset] = useState(0);
+  const hintList = digDeeperData.hints || [digDeeperData.hint];
+  const currentHint = hintList[hintOffset % hintList.length] || hintList[0];
 
-  const [timerSecondsLeft, setTimerSecondsLeft] = useState(currentChallenge?.timerSeconds || 15);
-  const [isTimerRunning, setIsTimerRunning] = useState(false);
-  const [timerCompleted, setTimerCompleted] = useState(false);
-
-  // Reset challenge offset when card changes
+  // Always reset to front face and initial clue when switching cards
   useEffect(() => {
-    setChallengeOffset(0);
+    setIsFlipped(false);
+    setHintOffset(0);
   }, [question?.id]);
-
-  // Reset timer if question or challenge changes
-  useEffect(() => {
-    setIsTimerRunning(false);
-    setTimerCompleted(false);
-    setTimerSecondsLeft(currentChallenge?.timerSeconds || 15);
-  }, [question?.id, currentChallenge?.id]);
-
-  // Interactive Countdown Interval
-  useEffect(() => {
-    let interval = null;
-    if (isTimerRunning && timerSecondsLeft > 0) {
-      interval = setInterval(() => {
-        setTimerSecondsLeft(prev => {
-          if (prev <= 1) {
-            clearInterval(interval);
-            setIsTimerRunning(false);
-            setTimerCompleted(true);
-            playHandshakeSound();
-            triggerHaptic('success');
-            return 0;
-          }
-          return prev - 1;
-        });
-      }, 1000);
-    }
-    return () => {
-      if (interval) clearInterval(interval);
-    };
-  }, [isTimerRunning, timerSecondsLeft]);
 
   const isWildcard = question?.isWildcard || question?.id?.startsWith('wildcard');
   const isVoteCard = question?.isVoteCard || question?.category === 'VOTE' || question?.id?.startsWith('vote-');
@@ -480,10 +447,10 @@ export default function QuestionCard({
           fontSize: '13px',
           marginTop: '6px'
         }}
-        title="Flip card for follow-up question & challenge"
+        title="Flip card for follow-up question & answering hints"
       >
         <RotateCw size={13} strokeWidth={2.4} color="#C6882C" />
-        <span>Flip for Follow-up</span>
+        <span>Follow-up & Hints</span>
       </button>
     </div>
   );
@@ -619,7 +586,7 @@ export default function QuestionCard({
           </div>
         </div>
 
-        {/* Section 2: Connection Micro-Challenge */}
+        {/* Section 2: Helpful Answering Hints & Clues */}
         <div style={{
           padding: '12px 14px',
           borderRadius: '12px',
@@ -628,9 +595,9 @@ export default function QuestionCard({
           boxShadow: '0 2px 8px rgba(0, 0, 0, 0.06)',
           display: 'flex',
           flexDirection: 'column',
-          gap: '6px'
+          gap: '7px'
         }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
             <div style={{
               display: 'inline-flex',
               alignItems: 'center',
@@ -641,8 +608,8 @@ export default function QuestionCard({
               textTransform: 'uppercase',
               color: '#1C1917'
             }}>
-              <Sparkles size={11} color="#C6882C" />
-              <span>CHALLENGE · {currentChallenge.tag}</span>
+              <Lightbulb size={12} strokeWidth={2.4} color="#C6882C" />
+              <span>HINTS & CLUES TO ANSWER</span>
             </div>
 
             <button
@@ -651,7 +618,7 @@ export default function QuestionCard({
                 e.stopPropagation();
                 playCardShuffleSound();
                 triggerHaptic('light');
-                setChallengeOffset(prev => prev + 1);
+                setHintOffset(prev => prev + 1);
               }}
               className="card-ink-btn"
               style={{
@@ -661,84 +628,38 @@ export default function QuestionCard({
                 background: '#FAF5EB',
                 boxShadow: '1.5px 1.5px 0 #1C1917'
               }}
-              title="Roll another connection challenge"
+              title="Show another answering clue"
             >
               <Shuffle size={11} strokeWidth={2.4} />
-              <span>Roll Next</span>
+              <span>Next Clue</span>
             </button>
           </div>
 
           <div style={{ fontSize: '13.5px', fontWeight: '800', color: '#1C1917' }}>
-            {currentChallenge.title}
+            {currentHint.title}
           </div>
 
-          <p style={{ fontSize: '12.5px', color: '#4A443E', lineHeight: '1.4', margin: 0 }}>
-            {currentChallenge.instruction}
+          <p style={{ fontSize: '12.5px', color: '#4A443E', lineHeight: '1.45', margin: 0 }}>
+            {currentHint.clue}
           </p>
 
-          {/* Optional Countdown Timer Widget */}
-          {currentChallenge.hasTimer && (
-            <div style={{ marginTop: '4px' }}>
-              {timerCompleted ? (
-                <div style={{
-                  padding: '6px 12px',
-                  borderRadius: 'var(--radius-pill)',
-                  background: 'rgba(56, 123, 106, 0.12)',
-                  border: '1px solid rgba(56, 123, 106, 0.3)',
-                  color: 'var(--color-sage)',
-                  fontSize: '11.5px',
-                  fontWeight: '800',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '6px'
-                }}>
-                  <Check size={13} strokeWidth={2.6} />
-                  <span>{currentChallenge.title} Completed ✨</span>
-                </div>
-              ) : isTimerRunning ? (
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    playClickSound();
-                    setIsTimerRunning(false);
-                  }}
-                  className="card-ink-btn"
-                  style={{
-                    width: '100%',
-                    minHeight: '40px',
-                    padding: '8px 14px',
-                    fontSize: '12.5px',
-                    background: '#1C1917',
-                    color: '#FFFFFF',
-                    animation: 'pulse 1.2s infinite'
-                  }}
-                >
-                  <Clock size={14} strokeWidth={2.4} />
-                  <span>00:{String(timerSecondsLeft).padStart(2, '0')} · Stop Timer</span>
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    playClickSound();
-                    triggerHaptic('medium');
-                    setIsTimerRunning(true);
-                  }}
-                  className="card-ink-btn"
-                  style={{
-                    width: '100%',
-                    minHeight: '40px',
-                    padding: '8px 14px',
-                    fontSize: '12.5px'
-                  }}
-                >
-                  <Play size={12} fill="currentColor" strokeWidth={0} />
-                  <span>Start {currentChallenge.timerSeconds}s {currentChallenge.timerLabel || 'Timer'}</span>
-                </button>
-              )}
+          {currentHint.starter && (
+            <div style={{
+              marginTop: '2px',
+              padding: '8px 10px',
+              borderRadius: '8px',
+              background: '#FAF5EB',
+              border: '1px dashed rgba(28, 25, 23, 0.28)',
+              fontSize: '12px',
+              color: '#1C1917',
+              lineHeight: '1.35'
+            }}>
+              <span style={{ fontWeight: '800', fontSize: '10.5px', letterSpacing: '0.05em', textTransform: 'uppercase', color: '#7C7369', display: 'block', marginBottom: '2px' }}>
+                Try Starting With
+              </span>
+              <span style={{ fontWeight: '700', fontStyle: 'italic' }}>
+                {currentHint.starter}
+              </span>
             </div>
           )}
         </div>
