@@ -80,7 +80,7 @@ export const EXTRA_REACTIONS = [
   { id: 'dove', symbol: '🕊️', label: 'Peace', hint: 'Gentle harmony & calm', haptic: 'light' }
 ];
 
-export default function ReactionBar({ onSendReaction }) {
+export default function ReactionBar({ onSendReaction, hideLabel = false }) {
   const [combos, setCombos] = useState({});
   const [hoveredItem, setHoveredItem] = useState(null);
   const [showExtraTray, setShowExtraTray] = useState(false);
@@ -132,9 +132,11 @@ export default function ReactionBar({ onSendReaction }) {
 
   return (
     <div ref={dockRef} className="reaction-dock" role="toolbar" aria-label="Reaction Bar">
-      <span className="reaction-dock-label">
-        React
-      </span>
+      {!hideLabel && (
+        <span className="reaction-dock-label">
+          React
+        </span>
+      )}
 
       {/* Primary Curated Emojis */}
       {PRIMARY_REACTIONS.map((item) => {

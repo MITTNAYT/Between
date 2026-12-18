@@ -7,13 +7,15 @@ export default function Header({
   roomCode = '', 
   connectionStatus = 'IDLE', 
   isHost = false, 
-  phaseName = '', 
+  hostName = 'Partner 1',
+  guestName = 'Partner 2',
+  currentCardNumber = 1,
+  totalCards = 20,
   onExit,
   isSessionActive = false,
   theme = 'tabletop',
   onToggleTheme,
   onShowToast,
-  onOpenRoomModal,
   callState = 'IDLE',
   isMuted = false,
   callDuration = 0,
@@ -47,17 +49,15 @@ export default function Header({
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'space-between',
-      gap: '8px',
-      padding: '8px 0 12px',
-      borderBottom: isSessionActive ? '1px solid rgba(0, 0, 0, 0.06)' : 'none',
-      marginBottom: isSessionActive ? '12px' : '0',
+      gap: '6px',
+      padding: '4px 0 8px',
       userSelect: 'none'
     }}>
-      {/* Left: Brand Identity or Leave Session */}
+      {/* Left: Brand Identity or Compact Leave Pill */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
         {isSessionActive ? (
-          <button 
-            className="btn-secondary" 
+          <button
+            className="header-status-pill"
             onClick={() => {
               playClickSound();
               if (window.confirm('Leave current session and return to the game menu?')) {
@@ -67,22 +67,15 @@ export default function Header({
             aria-label="Leave session"
             title="Leave current session"
             style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '6px',
-              padding: '6px 12px',
+              cursor: 'pointer',
               minHeight: '40px',
-              fontSize: '12px',
-              fontWeight: '700',
-              borderRadius: 'var(--radius-pill)',
-              color: 'var(--color-ink)',
-              background: 'var(--color-surface)',
-              border: '1px solid var(--color-hairline)',
-              boxShadow: 'var(--shadow-sm)'
+              padding: '6px 12px',
+              transitionProperty: 'transform, background-color',
+              transitionDuration: '150ms'
             }}
           >
             <LogOut size={14} strokeWidth={2.4} color="#D94E34" />
-            <span>Leave</span>
+            <span className="header-btn-label">Leave</span>
           </button>
         ) : (
           <div
@@ -93,19 +86,19 @@ export default function Header({
             style={{
               display: 'flex',
               alignItems: 'center',
-              gap: '8px',
+              gap: '9px',
               cursor: 'pointer'
             }}
             title="Between - Tabletop Connection Game"
           >
-            <BetweenLogo size={32} />
+            <BetweenLogo size={34} />
             <div>
               <div style={{
-                fontFamily: 'var(--font-sans)',
-                fontSize: '16px',
+                fontFamily: 'var(--font-display)',
+                fontSize: '17px',
                 fontWeight: '800',
-                letterSpacing: '-0.02em',
-                lineHeight: 1.1,
+                letterSpacing: '-0.025em',
+                lineHeight: 1.05,
                 color: 'var(--color-ink)'
               }}>
                 Between
@@ -113,39 +106,62 @@ export default function Header({
               <div style={{
                 fontSize: '10px',
                 fontWeight: '700',
-                letterSpacing: '0.06em',
+                letterSpacing: '0.07em',
                 textTransform: 'uppercase',
                 color: 'var(--color-muted)'
               }}>
-                Tabletop Edition
+                Tabletop Deck
               </div>
             </div>
           </div>
         )}
       </div>
 
-      {/* Center: Session Room Badge & Optional Voice Call Controls */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0, justifyContent: 'center', flexWrap: 'wrap' }}>
-        {isSessionActive && roomCode && (
-          <button
-            onClick={handleCopyLink}
-            className="card-label-sticker"
-            style={{
-              fontSize: '11px',
-              padding: '4px 10px',
-              background: '#FFFFFF',
-              color: '#1C1917',
-              cursor: 'pointer',
-              gap: '5px'
-            }}
-            title="Click to copy room code & invite link"
-          >
+      {/* Center: Compact Option-3 Session Status Pill (Partners ↔ Counter · Room · Call) */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', minWidth: 0, justifyContent: 'center', flexWrap: 'wrap' }}>
+        {isSessionActive && (
+          <div className="header-status-pill" style={{ minHeight: '40px', padding: '5px 12px', gap: '8px' }}>
             {connectionStatus === 'CONNECTED' && (
-              <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#387B6A', display: 'inline-block' }} />
+              <>
+                <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#387B6A', flexShrink: 0 }} />
+                <span style={{ fontWeight: '700', fontSize: '12px', maxWidth: '140px', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                  {isHost ? `${hostName} ↔ ${guestName}` : `${guestName} ↔ ${hostName}`}
+                </span>
+                <span style={{ opacity: 0.25 }}>|</span>
+              </>
             )}
-            <span style={{ fontFamily: 'var(--font-mono)', letterSpacing: '0.08em' }}>{roomCode}</span>
-            {copied ? <Check size={11} strokeWidth={2.6} color="#387B6A" /> : <Copy size={11} strokeWidth={2} />}
-          </button>
+            <span className="tabular-nums" style={{ fontFamily: 'var(--font-mono)', fontSize: '11.5px', fontWeight: '700', letterSpacing: '0.04em' }}>
+              {String(currentCardNumber).padStart(2, '0')}/{String(totalCards).padStart(2, '0')}
+            </span>
+            {roomCode && (
+              <>
+                <span className="room-pill-label" style={{ opacity: 0.25 }}>|</span>
+                <button
+                  type="button"
+                  onClick={handleCopyLink}
+                  className="room-pill-label"
+                  style={{
+                    background: 'none',
+                    border: 'none',
+                    padding: 0,
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '4px',
+                    cursor: 'pointer',
+                    color: 'inherit',
+                    fontFamily: 'var(--font-mono)',
+                    fontSize: '11px',
+                    fontWeight: '700',
+                    letterSpacing: '0.06em'
+                  }}
+                  title="Click to copy room code & invite link"
+                >
+                  <span>{roomCode}</span>
+                  {copied ? <Check size={11} strokeWidth={2.6} color="#387B6A" /> : <Copy size={11} strokeWidth={2.2} />}
+                </button>
+              </>
+            )}
+          </div>
         )}
 
         {/* Optional Voice Call Button / In-Call Bar (shown when in session and connected) */}
@@ -296,30 +312,26 @@ export default function Header({
 
       {/* Right Controls: Light / Dark Mode Tabletop Theme */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexShrink: 0 }}>
-        {/* Tabletop Day vs Candlelight Evening */}
+        {/* Tabletop Day (Risograph) vs Candlelight Velvet Evening */}
         <button
-          className="btn-icon"
+          className="header-status-pill"
           onClick={() => {
             playClickSound();
             onToggleTheme?.();
           }}
           aria-label={theme === 'candlelight' ? 'Switch to Daylight Tabletop Mode' : 'Switch to Candlelight Night Mode'}
-          title={theme === 'candlelight' ? 'Candlelight Night Mode active · Click for Daylight Mode' : 'Daylight Mode active · Click for Candlelight Night Mode'}
+          title={theme === 'candlelight' ? 'Candlelight Mode active · Click for Daylight Mode' : 'Daylight Mode active · Click for Candlelight Night Mode'}
           style={{
             minWidth: '40px',
             minHeight: '40px',
             width: '40px',
             height: '40px',
-            borderRadius: '50%',
-            background: 'var(--color-surface)',
-            border: theme === 'candlelight' ? '1px solid rgba(229, 169, 60, 0.4)' : '1px solid var(--color-hairline)',
-            boxShadow: theme === 'candlelight' ? '0 0 14px rgba(229, 169, 60, 0.28), var(--shadow-sm)' : 'var(--shadow-sm)',
-            cursor: 'pointer',
-            display: 'flex',
-            alignItems: 'center',
+            padding: 0,
             justifyContent: 'center',
+            cursor: 'pointer',
             color: theme === 'candlelight' ? '#E5A93C' : 'var(--color-ink)',
-            transition: 'all 0.2s cubic-bezier(0.16, 1, 0.3, 1)'
+            transitionProperty: 'transform, background-color, border-color',
+            transitionDuration: '180ms'
           }}
         >
           {theme === 'candlelight' ? (

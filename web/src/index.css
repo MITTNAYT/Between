@@ -1,20 +1,21 @@
 /* ==========================================================================
-   BETWEEN DESIGN SYSTEM & ESSENTIAL TOKENS
-   Inspired by Oil UI, Light Wellness & Tactile Sensory Feedback
+   BETWEEN DESIGN SYSTEM — RISOGRAPH COMIC DAY & CANDLELIGHT VELVET NIGHT
+   Handcrafted indie print tabletop tokens with physical ink depth & zero slop
    ========================================================================== */
 
 :root {
-  --color-canvas: #F4ECE2;
-  --color-canvas-rgb: 244, 236, 226;
+  --color-canvas: #FAF5EB;
+  --color-canvas-rgb: 250, 245, 235;
   --color-surface: #FFFFFF;
-  --color-surface-subtle: #ECE2D5;
-  --color-hairline: #DFD5C6;
-  --color-hairline-strong: #CEC1AF;
-  
+  --color-surface-subtle: #F2EAE0;
+  --color-hairline: rgba(28, 25, 23, 0.14);
+  --color-hairline-strong: rgba(28, 25, 23, 0.88);
+
   --color-ink: #1C1917;
-  --color-body: #4A443E;
-  --color-muted: #8C8278;
-  --color-subtle: #AFA69D;
+  --color-heading: #1C1917;
+  --color-body: #443E38;
+  --color-muted: #7C7369;
+  --color-subtle: #A79E94;
 
   /* Accent Tones */
   --color-ember: #D94E34;
@@ -24,55 +25,63 @@
   --color-sage: #387B6A;
   --color-blue: #3E6FA8;
 
-  /* Shadows */
-  --shadow-sm: 0 2px 6px rgba(28, 25, 23, 0.04), 0 1px 2px rgba(28, 25, 23, 0.03);
-  --shadow-md: 0 6px 16px rgba(28, 25, 23, 0.06), 0 2px 4px rgba(28, 25, 23, 0.03);
-  --shadow-lg: 0 14px 36px rgba(28, 25, 23, 0.08), 0 4px 10px rgba(28, 25, 23, 0.04);
-  --shadow-ember: 0 8px 24px rgba(217, 78, 52, 0.18);
-  --shadow-float: 0 20px 48px rgba(28, 25, 23, 0.12);
+  /* Tactile Offset Print Shadows */
+  --shadow-ink-sm: 2px 2px 0px #1C1917;
+  --shadow-ink-md: 3px 3px 0px #1C1917;
+  --shadow-ink-lg: 4px 4px 0px #1C1917;
+  --shadow-sm: 0 2px 6px rgba(28, 25, 23, 0.06);
+  --shadow-md: 3px 3px 0px rgba(28, 25, 23, 0.9), 0 10px 24px -8px rgba(28, 25, 23, 0.12);
+  --shadow-lg: 4px 4px 0px rgba(28, 25, 23, 0.92), 0 18px 36px -10px rgba(28, 25, 23, 0.16);
+  --shadow-ember: 3px 3px 0px #1C1917, 0 8px 20px rgba(217, 78, 52, 0.18);
+  --shadow-float: 4px 4px 0px #1C1917, 0 24px 52px rgba(28, 25, 23, 0.22);
 
-  /* Radii */
+  /* Radii (Concentric tabletop geometry) */
   --radius-sm: 10px;
-  --radius-md: 18px;
-  --radius-lg: 28px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
   --radius-pill: 9999px;
 
-  /* Fonts - Modern Geometric Indie Tabletop System */
-  --font-main: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-sans: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  /* Fonts - Handcrafted Print Display + Editorial Serif + Prompt Sans */
+  --font-main: "Bricolage Grotesque", "Outfit", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Bricolage Grotesque", "Outfit", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-sub: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-serif: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sub: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: "Fraunces", Georgia, serif;
   --font-mono: "Space Grotesk", monospace;
-  
+
   /* Transitions */
   --ease-calm: cubic-bezier(0.4, 0, 0.2, 1);
-  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --ease-decelerate: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* ==========================================================================
-   CANDLELIGHT NIGHT MODE ESSENTIAL TOKENS
-   Deep rich walnut wood, warm parchment ink, and amber candlelight accents
+   CANDLELIGHT VELVET SPEAKEASY NIGHT MODE TOKENS
+   Deep warm walnut espresso, smoked glass HUD, amber firelight halo
    ========================================================================== */
 [data-theme="candlelight"] {
-  --color-canvas: #12100E;
-  --color-canvas-rgb: 18, 16, 14;
-  --color-surface: #1E1A17;
-  --color-surface-subtle: #29231E;
+  --color-canvas: #14100E;
+  --color-canvas-rgb: 20, 16, 14;
+  --color-surface: rgba(28, 22, 19, 0.86);
+  --color-surface-subtle: #241D19;
   --color-hairline: rgba(229, 169, 60, 0.22);
-  --color-hairline-strong: rgba(229, 169, 60, 0.42);
-  
-  --color-ink: #F8F3EC;
-  --color-body: #D8CEC3;
-  --color-muted: #A3978B;
-  --color-subtle: #756B60;
+  --color-hairline-strong: rgba(229, 169, 60, 0.44);
 
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.5);
-  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.7);
-  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.85);
-  --shadow-float: 0 24px 60px rgba(0, 0, 0, 0.95);
+  --color-ink: #F9F3EA;
+  --color-heading: #F9F3EA;
+  --color-body: #D6CBC0;
+  --color-muted: #9D9184;
+  --color-subtle: #6E6358;
+
+  --shadow-ink-sm: 0 2px 10px rgba(0, 0, 0, 0.45);
+  --shadow-ink-md: 0 8px 24px rgba(0, 0, 0, 0.65);
+  --shadow-ink-lg: 0 18px 46px rgba(0, 0, 0, 0.82);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.72), 0 0 18px rgba(229, 169, 60, 0.08);
+  --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.85), 0 0 28px rgba(229, 169, 60, 0.14);
+  --shadow-ember: 0 8px 24px rgba(217, 78, 52, 0.34);
+  --shadow-float: 0 24px 64px rgba(0, 0, 0, 0.92), 0 0 36px rgba(229, 169, 60, 0.12);
 }
 
 /* Base Resets */
@@ -111,49 +120,51 @@ input, textarea, select {
 
 /* ==========================================================================
    AUTHENTIC TABLETOP SANCTUARY BACKDROP
-   Cozy overhead pendant spotlight over warm tactile linen/wood game table
+   Daylight = Warm cotton paper + subtle risograph halftone corner texture
+   Candlelight = Deep espresso walnut + warm amber firelight halo
    ========================================================================== */
 .app-backdrop {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  background: 
-    /* 1. Warm overhead spotlight pool centered directly on the card deck */
-    radial-gradient(ellipse 740px 560px at 50% 36%, rgba(255, 255, 255, 0.95) 0%, rgba(250, 245, 237, 0.78) 45%, rgba(242, 233, 220, 0.35) 75%, transparent 100%),
-    /* 2. Soft perimeter ambient edge vignetting */
-    radial-gradient(ellipse 1100px 850px at 50% 50%, transparent 58%, rgba(38, 29, 21, 0.08) 100%),
-    /* 3. Base Warm Oatmeal Linen Tabletop */
-    #F6F1EA;
+  background:
+    /* Subtle risograph halftone dots masked gently to top & bottom corners */
+    radial-gradient(circle at 10% 8%, rgba(28, 25, 23, 0.045) 1px, transparent 1.2px),
+    radial-gradient(circle at 90% 92%, rgba(217, 78, 52, 0.04) 1px, transparent 1.2px),
+    /* Warm daylight overhead pool centered on the deck */
+    radial-gradient(ellipse 740px 560px at 50% 40%, rgba(255, 252, 246, 0.85) 0%, rgba(250, 245, 235, 0.45) 58%, rgba(235, 224, 206, 0.38) 100%),
+    #FAF5EB;
+  background-size: 14px 14px, 14px 14px, 100% 100%, 100% 100%;
   z-index: 0;
 }
 
-/* Tactile Fine Cotton & Linen Tabletop Grain Texture */
+/* Tactile Fine Cotton Paper Fiber Overlay */
 .app-backdrop::before {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='tabletopGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23tabletopGrain)' opacity='0.038'/%3E%3C/svg%3E");
-  opacity: 0.75;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='tabletopGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23tabletopGrain)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.72;
   mix-blend-mode: multiply;
 }
 
-/* Candlelight Tabletop Sanctuary (Rich walnut table with flickering amber warmth) */
 [data-theme="candlelight"] body {
-  background-color: #171412;
+  background-color: #14100E;
 }
 
 [data-theme="candlelight"] .app-backdrop {
-  background: 
-    /* Warm flickering candlelight glow pool centered over the card */
-    radial-gradient(ellipse 680px 500px at 50% 32%, rgba(245, 175, 75, 0.22) 0%, rgba(200, 115, 45, 0.1) 45%, rgba(23, 20, 18, 0.2) 75%, transparent 100%),
-    /* Deep ambient wood shadow falloff */
-    radial-gradient(ellipse 1100px 800px at 50% 50%, transparent 50%, rgba(0, 0, 0, 0.58) 100%),
-    #171412;
+  background:
+    /* Warm flickering amber firelight halo centered directly behind the card deck */
+    radial-gradient(ellipse 620px 470px at 50% 42%, rgba(229, 169, 60, 0.24) 0%, rgba(217, 78, 52, 0.09) 42%, rgba(20, 16, 14, 0.35) 75%, transparent 100%),
+    /* Deep protective espresso vignette */
+    radial-gradient(ellipse 1080px 840px at 50% 50%, transparent 45%, rgba(0, 0, 0, 0.65) 100%),
+    #14100E;
+  background-size: 100% 100%;
 }
 
 [data-theme="candlelight"] .app-backdrop::before {
-  opacity: 0.38;
+  opacity: 0.34;
   mix-blend-mode: screen;
 }
 
@@ -241,68 +252,83 @@ input, textarea, select {
     var(--shadow-lg);
 }
 
-/* Tactile Luxury Buttons */
+/* Tactile Indie Print Primary & Secondary Buttons */
 .btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   width: 100%;
-  min-height: 48px;
-  padding: 13px 20px;
-  background: linear-gradient(180deg, #272320 0%, #161413 100%);
-  color: #FAF6F0;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  min-height: 46px;
+  padding: 12px 20px;
+  background: #D94E34;
+  color: #FFFDF9;
+  border: 2px solid #1C1917;
   border-radius: var(--radius-pill);
-  font-family: var(--font-sans);
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
   cursor: pointer;
-  box-shadow: 
-    0 1px 0 rgba(255, 255, 255, 0.2) inset,
-    0 4px 14px rgba(28, 25, 23, 0.15);
-  transition: transform 0.15s var(--ease-calm), background 0.2s, box-shadow 0.2s;
+  box-shadow: 3px 3px 0px #1C1917;
+  transition-property: transform, background-color, box-shadow;
+  transition-duration: 150ms;
+  transition-timing-function: var(--ease-decelerate);
   user-select: none;
   touch-action: manipulation;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #E2583E;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px #1C1917;
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #1C1917;
 }
 
 .btn-secondary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 10px 16px;
+  gap: 7px;
+  min-height: 42px;
+  padding: 9px 15px;
   background: var(--color-surface);
   color: var(--color-ink);
-  border: 1px solid var(--color-hairline);
+  border: 1.8px solid #1C1917;
   border-radius: var(--radius-pill);
   font-family: var(--font-sans);
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.15s var(--ease-calm), background-color 0.2s, border-color 0.2s;
+  box-shadow: 2px 2px 0px #1C1917;
+  transition-property: transform, background-color, box-shadow;
+  transition-duration: 150ms;
+  transition-timing-function: var(--ease-decelerate);
   user-select: none;
   touch-action: manipulation;
 }
 
 @media (min-width: 480px) {
   .btn-secondary {
-    min-height: 48px;
-    padding: 12px 20px;
-    font-size: 14px;
+    min-height: 44px;
+    padding: 10px 18px;
+    font-size: 13.5px;
   }
 }
 
-.btn-secondary:active {
-  transform: scale(0.975);
+.btn-secondary:active:not(:disabled) {
+  transform: translate(1.5px, 1.5px);
+  box-shadow: 0.5px 0.5px 0px #1C1917;
 }
 
-.btn-secondary:hover {
+.btn-secondary:hover:not(:disabled) {
   background: var(--color-surface-subtle);
-  border-color: var(--color-hairline-strong);
+  transform: translate(-0.5px, -0.5px);
+  box-shadow: 3px 3px 0px #1C1917;
 }
 
 .btn-icon {
@@ -897,178 +923,286 @@ input, textarea, select {
 }
 
 /* ==========================================================================
-   CANDLELIGHT / BEDTIME NIGHT MODE COMPONENTS
+   CANDLELIGHT VELVET SPEAKEASY NIGHT MODE COMPONENTS
    ========================================================================== */
 
 [data-theme="candlelight"] .btn-primary {
-  background: linear-gradient(135deg, #E5A93C 0%, #D49226 100%);
-  color: #12100E;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  box-shadow: 
-    0 1px 0 rgba(255, 255, 255, 0.45) inset,
-    0 6px 20px rgba(229, 169, 60, 0.35);
+  background: linear-gradient(135deg, #E26946 0%, #C94B2B 100%);
+  color: #FFF8F0;
+  border: 1px solid rgba(255, 224, 178, 0.28);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.25) inset,
+    0 8px 26px rgba(217, 78, 52, 0.34),
+    0 0 18px rgba(229, 169, 60, 0.16);
   font-weight: 700;
 }
 
-[data-theme="candlelight"] .btn-primary:hover {
-  background: linear-gradient(135deg, #F3BC55 0%, #E5A93C 100%);
-  box-shadow: 
-    0 1px 0 rgba(255, 255, 255, 0.6) inset,
-    0 8px 26px rgba(229, 169, 60, 0.45);
+[data-theme="candlelight"] .btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #EC7755 0%, #D95736 100%);
+  transform: translateY(-1px);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.35) inset,
+    0 10px 30px rgba(217, 78, 52, 0.44),
+    0 0 24px rgba(229, 169, 60, 0.24);
+}
+
+[data-theme="candlelight"] .btn-primary:active:not(:disabled) {
+  transform: scale(0.975);
 }
 
 [data-theme="candlelight"] .btn-secondary {
-  background: rgba(24, 22, 20, 0.85);
-  color: #FBF6F0;
-  border: 1px solid rgba(229, 169, 60, 0.2);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(30, 24, 21, 0.84);
+  color: #F9F3EA;
+  border: 1px solid rgba(229, 169, 60, 0.24);
+  box-shadow: 0 1px 0 rgba(255, 232, 198, 0.08) inset, 0 4px 12px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
 
-[data-theme="candlelight"] .btn-secondary:hover {
-  background: rgba(36, 32, 28, 0.95);
-  border-color: rgba(229, 169, 60, 0.38);
-  box-shadow: 0 0 14px rgba(229, 169, 60, 0.12);
+[data-theme="candlelight"] .btn-secondary:hover:not(:disabled) {
+  background: rgba(42, 34, 29, 0.94);
+  border-color: rgba(229, 169, 60, 0.44);
+  transform: translateY(-1px);
+  box-shadow: 0 0 16px rgba(229, 169, 60, 0.16), 0 6px 16px rgba(0, 0, 0, 0.5);
 }
 
 [data-theme="candlelight"] .soft-card {
-  background: linear-gradient(165deg, rgba(26, 23, 21, 0.96) 0%, rgba(18, 16, 14, 0.98) 100%);
-  border: 1px solid rgba(229, 169, 60, 0.2);
-  box-shadow: 
-    0 1px 0 rgba(229, 169, 60, 0.3) inset,
-    0 0 24px rgba(224, 86, 56, 0.08),
-    0 20px 48px -10px rgba(0, 0, 0, 0.85);
+  background: linear-gradient(165deg, rgba(28, 22, 19, 0.92) 0%, rgba(18, 14, 12, 0.96) 100%);
+  border: 1px solid rgba(229, 169, 60, 0.22);
+  box-shadow:
+    0 1px 0 rgba(229, 169, 60, 0.28) inset,
+    0 0 28px rgba(229, 169, 60, 0.08),
+    0 20px 52px -10px rgba(0, 0, 0, 0.86);
 }
 
 [data-theme="candlelight"] .soft-card:hover {
-  border-color: rgba(229, 169, 60, 0.35);
-  box-shadow: 
-    0 1px 0 rgba(229, 169, 60, 0.4) inset,
-    0 0 30px rgba(224, 86, 56, 0.12),
-    0 24px 54px -10px rgba(0, 0, 0, 0.9);
+  border-color: rgba(229, 169, 60, 0.36);
+  box-shadow:
+    0 1px 0 rgba(229, 169, 60, 0.38) inset,
+    0 0 34px rgba(229, 169, 60, 0.14),
+    0 24px 58px -10px rgba(0, 0, 0, 0.92);
 }
 
 /* ==========================================================================
-   TABLETOP PLAYING CARD DESIGN
-   Faithfully matching the German card game reference:
-   - 300gsm crisp white cardstock outer frame (24px radius, 12px border)
-   - Inset powder blue (#A8CEEB) or peach wildcard (#F5D0A8) playing canvas (16px radius)
-   - Multi-layer physical table drop shadows (sharp contact + diffused ambient)
+   TABLETOP PLAYING CARD & PHYSICAL STACK DEPTH
+   - Concentric radii (22px outer / 10px frame / 12px inner face)
+   - Risograph ink border + offset shadow in Day, amber glow in Candlelight
    ========================================================================== */
+.deck-stack-stage {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.deck-stack-backing {
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  background: #FFFDF8;
+  border: 2px solid #1C1917;
+  pointer-events: none;
+  transition-property: transform, opacity;
+  transition-duration: 320ms;
+  transition-timing-function: var(--ease-decelerate);
+}
+
+.deck-stack-backing.layer-1 {
+  transform: rotate(-2.5deg) translate(-5px, 5px);
+  background: #F4EFE6;
+  box-shadow: 2px 3px 0px rgba(28, 25, 23, 0.85);
+  z-index: 2;
+}
+
+.deck-stack-backing.layer-2 {
+  transform: rotate(2.3deg) translate(6px, 8px);
+  background: #ECE4D7;
+  box-shadow: 2px 3px 0px rgba(28, 25, 23, 0.65);
+  z-index: 1;
+}
+
+[data-theme="candlelight"] .deck-stack-backing {
+  border: 1px solid rgba(229, 169, 60, 0.32);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
+}
+
+[data-theme="candlelight"] .deck-stack-backing.layer-1 {
+  background: #EDE3D4;
+}
+
+[data-theme="candlelight"] .deck-stack-backing.layer-2 {
+  background: #DFD3C1;
+}
+
 .tabletop-playing-card {
   position: relative;
   width: 100%;
-  max-width: 440px;
+  max-width: 420px;
   background: #FFFFFF !important;
-  border-radius: 24px;
-  padding: 12px;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  box-shadow: 
-    0 1px 0 rgba(255, 255, 255, 0.95) inset,
-    0 -1px 0 rgba(0, 0, 0, 0.05) inset,
-    0 2px 5px rgba(28, 25, 23, 0.12),
-    0 20px 48px -10px rgba(28, 25, 23, 0.18),
-    0 8px 18px -4px rgba(28, 25, 23, 0.08);
+  border-radius: 22px;
+  padding: 10px;
+  border: 2px solid #1C1917;
+  box-shadow:
+    4px 4px 0px #1C1917,
+    0 18px 38px -12px rgba(28, 25, 23, 0.22);
   overflow: hidden;
   box-sizing: border-box;
   margin: 0 auto;
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease-out;
+  transition-property: transform, box-shadow;
+  transition-duration: 320ms;
+  transition-timing-function: var(--ease-decelerate);
 }
 
 [data-theme="candlelight"] .tabletop-playing-card {
-  background: #FFFFFF !important;
-  border: 1px solid rgba(229, 169, 60, 0.38);
-  box-shadow: 
-    0 1px 0 rgba(255, 255, 255, 0.95) inset,
-    0 24px 56px -10px rgba(0, 0, 0, 0.88),
-    0 0 28px rgba(229, 169, 60, 0.18);
+  background: #FCF7EE !important;
+  border: 1.5px solid rgba(229, 169, 60, 0.52);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 24px 60px -10px rgba(0, 0, 0, 0.9),
+    0 0 42px rgba(229, 169, 60, 0.22);
 }
 
 .tabletop-playing-card.wildcard-card {
-  box-shadow: 
-    0 1px 0 rgba(255, 255, 255, 0.95) inset,
-    0 2px 5px rgba(217, 78, 52, 0.12),
-    0 22px 50px -10px rgba(217, 78, 52, 0.2),
-    0 8px 18px -4px rgba(217, 78, 52, 0.09);
+  box-shadow:
+    4px 4px 0px #1C1917,
+    0 18px 40px -10px rgba(217, 78, 52, 0.25);
 }
 
 [data-theme="candlelight"] .tabletop-playing-card.wildcard-card {
-  border-color: rgba(224, 86, 56, 0.55);
-  box-shadow: 
-    0 1px 0 rgba(255, 255, 255, 0.95) inset,
-    0 24px 54px -10px rgba(0, 0, 0, 0.92),
-    0 0 32px rgba(224, 86, 56, 0.22);
+  border-color: rgba(224, 86, 56, 0.65);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 24px 58px -10px rgba(0, 0, 0, 0.92),
+    0 0 44px rgba(217, 78, 52, 0.28);
 }
 
-/* Authentic Hand-Drawn Card Illustrations & Mascots */
-.card-illustration-container {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  max-width: 100%;
-  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.1));
-}
-
-.card-illustration-img {
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-  mix-blend-mode: multiply;
-  filter: contrast(1.1) brightness(1.02);
-  user-select: none;
-  pointer-events: none;
-  display: block;
-}
-
-/* Fallback & Legacy Containers */
-.doodle-container {
-  max-width: 100%;
-  max-height: 100%;
-}
-
-.doodle-container svg {
-  width: 100% !important;
-  height: 100% !important;
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-  display: block;
-  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.1));
-}
-
-/* Crisp White Sticker/Label Badge directly matching the German card photo (e.g. DOWNCYCLING, NÄHCAFE) */
+/* Hand-Stamped Comic Label Sticker */
 .card-label-sticker {
   background: #FFFFFF;
-  color: #111111;
-  padding: 4px 14px;
-  border-radius: 4px;
+  color: #1C1917;
+  padding: 4px 13px;
+  border-radius: 9999px;
   font-family: var(--font-display);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 800;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.05);
-  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 2px 2px 0px #1C1917;
+  border: 1.5px solid #1C1917;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   user-select: none;
 }
 
-/* Clean, modern, highly legible sans-serif prompt typography matching the photo */
+[data-theme="candlelight"] .card-label-sticker {
+  border: 1px solid rgba(28, 25, 23, 0.28);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+}
+
+/* Clean, crisp prompt typography centered inside cardstock */
 .card-prompt-text {
   font-family: var(--font-body);
-  font-weight: 600;
-  font-size: clamp(16px, 4.2vw, 20px);
-  line-height: 1.48;
+  font-weight: 700;
+  font-size: clamp(16px, 4.1vw, 19.5px);
+  line-height: 1.42;
   color: #181513;
-  letter-spacing: -0.012em;
+  letter-spacing: -0.015em;
   text-wrap: balance;
   word-break: break-word;
   overflow-wrap: break-word;
+}
+
+/* ==========================================================================
+   UNIFIED THUMB-ZONE TABLETOP CONSOLE & HEADER CAPSULES
+   Merges Navigation + Turn Pass + Reactions cleanly with zero scattered chrome
+   ========================================================================== */
+.tabletop-console {
+  width: 100%;
+  max-width: 420px;
+  margin: 4px auto 0;
+  background: #FFFFFF;
+  border: 2px solid #1C1917;
+  border-radius: 22px;
+  box-shadow: 4px 4px 0px #1C1917, 0 12px 28px -8px rgba(28, 25, 23, 0.14);
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 20;
+}
+
+[data-theme="candlelight"] .tabletop-console {
+  background: rgba(24, 19, 16, 0.84);
+  border: 1px solid rgba(229, 169, 60, 0.26);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow:
+    0 1px 0 rgba(255, 230, 190, 0.12) inset,
+    0 16px 40px rgba(0, 0, 0, 0.72);
+}
+
+.console-nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+}
+
+.console-divider {
+  width: 100%;
+  height: 1px;
+  background: rgba(28, 25, 23, 0.1);
+}
+
+[data-theme="candlelight"] .console-divider {
+  background: rgba(229, 169, 60, 0.16);
+}
+
+.console-reactions-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.console-reactions-wrap .reaction-dock {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  padding: 0;
+  width: 100%;
+  justify-content: space-between;
+}
+
+.header-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  min-height: 36px;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  color: #1C1917;
+  border: 1.8px solid #1C1917;
+  box-shadow: 2px 2px 0px #1C1917;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+[data-theme="candlelight"] .header-status-pill {
+  background: rgba(28, 22, 19, 0.86);
+  color: #F9F3EA;
+  border: 1px solid rgba(229, 169, 60, 0.28);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45), 0 1px 0 rgba(255, 230, 190, 0.1) inset;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
 
 /* Distinct Black Star Circle Badge in Top-Left matching reference */
@@ -1417,42 +1551,39 @@ input, textarea, select {
   }
 }
 
-/* Editorial Card with Debossed Frame and Gold Foil Accents */
+/* Editorial Card with Print Ink Framing (Daylight) & Smoked Amber Glass (Candlelight) */
 .editorial-card {
   position: relative;
   background: var(--color-surface);
-  border: 1px solid var(--color-hairline);
+  border: 2px solid #1C1917;
   border-radius: var(--radius-lg);
-  box-shadow: 
-    0 1px 0 rgba(255, 255, 255, 0.9) inset,
-    0 -1px 0 rgba(0, 0, 0, 0.05) inset,
-    0 18px 48px -12px rgba(28, 25, 23, 0.12),
-    0 8px 24px -6px rgba(28, 25, 23, 0.06);
+  box-shadow: 4px 4px 0px #1C1917, 0 18px 42px -12px rgba(28, 25, 23, 0.14);
   overflow: hidden;
 }
 
 [data-theme="candlelight"] .editorial-card {
-  background: linear-gradient(165deg, rgba(26, 23, 21, 0.96) 0%, rgba(18, 16, 14, 0.98) 100%);
-  border: 1px solid rgba(229, 169, 60, 0.25);
-  box-shadow: 
-    0 1px 0 rgba(229, 169, 60, 0.35) inset,
-    0 0 24px rgba(224, 86, 56, 0.08),
-    0 24px 60px -12px rgba(0, 0, 0, 0.85);
+  background: linear-gradient(165deg, rgba(28, 22, 19, 0.94) 0%, rgba(18, 14, 12, 0.96) 100%);
+  border: 1px solid rgba(229, 169, 60, 0.28);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 1px 0 rgba(255, 230, 190, 0.16) inset,
+    0 0 28px rgba(229, 169, 60, 0.08),
+    0 24px 60px -12px rgba(0, 0, 0, 0.88);
 }
 
 .editorial-card::after {
   content: "";
   position: absolute;
   inset: 7px;
-  border: 1px solid rgba(198, 136, 44, 0.18);
-  border-radius: calc(var(--radius-lg) - 6px);
+  border: 1px solid rgba(28, 25, 23, 0.07);
+  border-radius: calc(var(--radius-lg) - 7px);
   pointer-events: none;
   z-index: 2;
 }
 
 [data-theme="candlelight"] .editorial-card::after {
-  border-color: rgba(229, 169, 60, 0.2);
-  box-shadow: 0 0 14px rgba(229, 169, 60, 0.05) inset;
+  border-color: rgba(229, 169, 60, 0.16);
 }
 
 [data-theme="candlelight"] input,

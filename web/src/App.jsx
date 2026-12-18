@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { ChevronLeft, ChevronRight, Phone, PhoneCall, Users, Copy, Check, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Phone, PhoneCall, Users, Copy, Check, X, ArrowRightLeft } from 'lucide-react';
 import Header from './components/Header';
 import LobbyScreen from './components/LobbyScreen';
 import CardDeckCarousel from './components/CardDeckCarousel';
@@ -789,6 +789,10 @@ export default function App() {
           roomCode={roomCode}
           connectionStatus={connectionStatus}
           isHost={isHost}
+          hostName={hostName}
+          guestName={guestName}
+          currentCardNumber={currentIndex + 1}
+          totalCards={questions.length}
           phaseName={currentQuestion?.phase || 'WARMUP'}
           onExit={handleExitToLobby}
           isSessionActive={screen !== 'LOBBY'}
@@ -837,55 +841,37 @@ export default function App() {
             animation: 'fadeIn 0.3s ease-out'
           }}>
             {/* Tabletop Session Breadcrumb Header */}
+            {/* Minimal Breadcrumb & Whisper-Thin Hairline Progress */}
             <div style={{
               width: '100%',
-              maxWidth: '440px',
+              maxWidth: '390px',
               display: 'flex',
               flexDirection: 'column',
-              gap: '6px',
-              padding: '0 4px'
+              alignItems: 'center',
+              gap: '5px',
+              padding: '0 6px'
             }}>
               <div style={{
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                width: '100%'
+                width: '100%',
+                fontSize: '10.5px',
+                fontWeight: '700',
+                letterSpacing: '0.1em',
+                textTransform: 'uppercase',
+                color: 'var(--color-muted)'
               }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                  <span style={{
-                    fontFamily: 'monospace',
-                    fontSize: '13px',
-                    fontWeight: '800',
-                    color: 'var(--color-ink)'
-                  }}>
-                    № {String(currentIndex + 1).padStart(2, '0')}
-                  </span>
-                  <span style={{ fontSize: '11px', color: 'var(--color-muted)', fontWeight: '700' }}>
-                    OF {questions.length}
-                  </span>
-                </div>
-
-                <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                  <span style={{
-                    fontSize: '11px',
-                    fontWeight: '800',
-                    letterSpacing: '0.08em',
-                    textTransform: 'uppercase',
-                    color: 'var(--color-gold)'
-                  }}>
-                    DEPTH {['I', 'II', 'III', 'IV', 'V'][Math.max(0, (currentQuestion.depth || 1) - 1)]}
-                  </span>
-                  <span style={{ fontSize: '10.5px', color: 'var(--color-muted)', fontWeight: '600' }}>
-                    · {currentQuestion.phase || 'CONNECTION'}
-                  </span>
-                </div>
+                <span style={{ color: 'var(--color-gold)', fontWeight: '800' }}>
+                  DEPTH {['I', 'II', 'III', 'IV', 'V'][Math.max(0, (currentQuestion.depth || 1) - 1)]}
+                </span>
+                <span>{currentQuestion.phase || 'CONNECTION'}</span>
               </div>
 
-              {/* Glowing Warm Gold/Ember Progress Track */}
               <div style={{
                 width: '100%',
-                height: '3px',
-                background: 'rgba(0,0,0,0.06)',
+                height: '2.5px',
+                background: 'rgba(130, 120, 110, 0.2)',
                 borderRadius: 'var(--radius-pill)',
                 overflow: 'hidden'
               }}>
@@ -894,7 +880,7 @@ export default function App() {
                   width: `${((currentIndex + 1) / (questions.length || 1)) * 100}%`,
                   background: 'linear-gradient(90deg, var(--color-gold) 0%, var(--color-ember) 100%)',
                   borderRadius: 'var(--radius-pill)',
-                  transition: 'width 0.35s ease-out'
+                  transition: 'width 0.35s cubic-bezier(0.22, 1, 0.36, 1)'
                 }} />
               </div>
             </div>
@@ -934,75 +920,97 @@ export default function App() {
               onSkipQuestion={() => handleAdvance()}
             />
 
-            {/* Tabletop Primary Navigation Controls */}
-            <div style={{
-              width: '100%',
-              maxWidth: '440px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: '8px',
-              padding: '0 4px',
-              marginTop: '4px',
-              boxSizing: 'border-box'
-            }}>
-              {/* Previous Card Button */}
-              <button
-                onClick={handlePrevious}
-                disabled={currentIndex === 0}
-                className="btn-secondary"
-                style={{
-                  minHeight: '44px',
-                  padding: '8px clamp(12px, 3.5vw, 18px)',
-                  opacity: currentIndex === 0 ? 0.35 : 1,
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                  fontSize: 'clamp(12px, 3vw, 13.5px)',
-                  fontWeight: '700',
-                  borderRadius: 'var(--radius-pill)',
-                  background: '#FFFFFF',
-                  border: '1px solid rgba(0, 0, 0, 0.1)',
-                  boxShadow: 'var(--shadow-sm)',
-                  flexShrink: 0
-                }}
-                title="Go to previous card"
-              >
-                <ChevronLeft size={16} strokeWidth={2.5} />
-                <span>Previous</span>
-              </button>
+            {/* Unified Tabletop Thumb-Zone Console */}
+            <div className="tabletop-console">
+              <div className="console-nav-row">
+                {/* Previous Card */}
+                <button
+                  type="button"
+                  onClick={handlePrevious}
+                  disabled={currentIndex === 0}
+                  className="btn-secondary"
+                  style={{
+                    minHeight: '42px',
+                    padding: '6px 12px',
+                    opacity: currentIndex === 0 ? 0.35 : 1,
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '4px',
+                    fontSize: '12.5px',
+                    fontWeight: '700',
+                    borderRadius: '14px',
+                    flexShrink: 0
+                  }}
+                  title="Go to previous card"
+                >
+                  <ChevronLeft size={15} strokeWidth={2.5} />
+                  <span>Prev</span>
+                </button>
 
-              {/* Deal Next Card Button */}
-              <button
-                onClick={handleAdvance}
-                className="btn-primary"
-                style={{
-                  minHeight: '44px',
-                  padding: '8px clamp(16px, 5vw, 26px)',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                  fontSize: 'clamp(12.5px, 3.2vw, 14px)',
-                  fontWeight: '800',
-                  borderRadius: 'var(--radius-pill)',
-                  boxShadow: '0 4px 14px rgba(217, 78, 52, 0.25)',
-                  flexShrink: 0
-                }}
-                title={currentIndex === questions.length - 1 ? 'Finish session and view saved moments' : 'Deal next card'}
-              >
-                <span>{currentIndex === questions.length - 1 ? 'Finish Session' : 'Next Card'}</span>
-                <ChevronRight size={16} strokeWidth={2.5} />
-              </button>
-            </div>
+                {/* Interactive Turn Pass Token */}
+                <button
+                  type="button"
+                  onClick={handlePassTurn}
+                  className="btn-secondary tabular-nums"
+                  style={{
+                    minHeight: '42px',
+                    padding: '6px 12px',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '6px',
+                    fontSize: '12px',
+                    fontWeight: '700',
+                    borderRadius: '14px',
+                    flex: '1 1 auto',
+                    minWidth: 0,
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis',
+                    whiteSpace: 'nowrap'
+                  }}
+                  title="Tap to pass turn to your partner"
+                >
+                  <span style={{
+                    width: '7px',
+                    height: '7px',
+                    borderRadius: '50%',
+                    background: 'var(--color-gold)',
+                    flexShrink: 0
+                  }} />
+                  <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    {turnString}
+                  </span>
+                  <ArrowRightLeft size={12} strokeWidth={2.4} style={{ opacity: 0.65, flexShrink: 0 }} />
+                </button>
 
-            {/* Live Reaction Bar */}
-            <div style={{
-              marginTop: '12px',
-              width: '100%',
-              display: 'flex',
-              justifyContent: 'center'
-            }}>
-              <ReactionBar onSendReaction={handleSendReaction} />
+                {/* Deal Next Card */}
+                <button
+                  type="button"
+                  onClick={handleAdvance}
+                  className="btn-primary"
+                  style={{
+                    minHeight: '42px',
+                    padding: '6px 14px',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '4px',
+                    fontSize: '12.5px',
+                    fontWeight: '800',
+                    borderRadius: '14px',
+                    flexShrink: 0
+                  }}
+                  title={currentIndex === questions.length - 1 ? 'Finish session and view saved moments' : 'Deal next card'}
+                >
+                  <span>{currentIndex === questions.length - 1 ? 'Finish' : 'Next Card'}</span>
+                  <ChevronRight size={15} strokeWidth={2.5} />
+                </button>
+              </div>
+
+              <div className="console-divider" />
+
+              <div className="console-reactions-wrap">
+                <ReactionBar hideLabel onSendReaction={handleSendReaction} />
+              </div>
             </div>
           </div>
         )}

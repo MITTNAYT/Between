@@ -155,7 +155,8 @@ export default function LobbyScreen({
             background: '#FFFFFF',
             borderRadius: '10px',
             padding: '4px',
-            boxShadow: '0 8px 18px rgba(28, 25, 23, 0.12)',
+            border: '1.5px solid #1C1917',
+            boxShadow: '-2px 3px 0 #1C1917, 0 8px 18px rgba(28, 25, 23, 0.12)',
             transform: 'rotate(-9deg) translateY(4px)',
             display: 'flex',
             flexDirection: 'column'
@@ -163,6 +164,7 @@ export default function LobbyScreen({
             <div style={{
               background: '#A8CEEB',
               borderRadius: '6px',
+              border: '1px solid #1C1917',
               flex: 1,
               display: 'flex',
               flexDirection: 'column',
@@ -172,7 +174,7 @@ export default function LobbyScreen({
             }}>
               <div style={{ alignSelf: 'flex-start', width: '12px', height: '12px', borderRadius: '50%', background: '#1C1917', color: '#FFF', fontSize: '7px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>★</div>
               <CozyCoffeeCupsIllustration size={38} />
-              <div style={{ background: '#FFF', color: '#1C1917', fontSize: '6px', fontWeight: '800', padding: '1px 3px', borderRadius: '2px', textTransform: 'uppercase' }}>CONNECTION</div>
+              <div style={{ background: '#FFF', color: '#1C1917', border: '1px solid #1C1917', fontSize: '6px', fontWeight: '800', padding: '1px 3px', borderRadius: '2px', textTransform: 'uppercase' }}>CONNECTION</div>
             </div>
           </div>
 
@@ -183,15 +185,17 @@ export default function LobbyScreen({
             background: '#FFFFFF',
             borderRadius: '12px',
             padding: '5px',
-            boxShadow: '0 12px 24px rgba(28, 25, 23, 0.16)',
+            border: '1.5px solid #1C1917',
+            boxShadow: '0 4px 0 #1C1917, 0 12px 24px rgba(28, 25, 23, 0.16)',
             transform: 'translateY(-4px)',
             zIndex: 2,
             display: 'flex',
             flexDirection: 'column'
           }}>
             <div style={{
-              background: '#A8CEEB',
+              background: '#F7D277',
               borderRadius: '7px',
+              border: '1px solid #1C1917',
               flex: 1,
               display: 'flex',
               flexDirection: 'column',
@@ -201,7 +205,7 @@ export default function LobbyScreen({
             }}>
               <div style={{ alignSelf: 'flex-start', width: '14px', height: '14px', borderRadius: '50%', background: '#1C1917', color: '#FFF', fontSize: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>★</div>
               <CandleFlameIllustration size={48} />
-              <div style={{ background: '#FFF', color: '#1C1917', fontSize: '7px', fontWeight: '800', padding: '1px 4px', borderRadius: '2px', textTransform: 'uppercase' }}>INTIMACY</div>
+              <div style={{ background: '#FFF', color: '#1C1917', border: '1px solid #1C1917', fontSize: '7px', fontWeight: '800', padding: '1px 4px', borderRadius: '2px', textTransform: 'uppercase' }}>INTIMACY</div>
             </div>
           </div>
 
@@ -212,14 +216,16 @@ export default function LobbyScreen({
             background: '#FFFFFF',
             borderRadius: '10px',
             padding: '4px',
-            boxShadow: '0 8px 18px rgba(28, 25, 23, 0.12)',
+            border: '1.5px solid #1C1917',
+            boxShadow: '2px 3px 0 #1C1917, 0 8px 18px rgba(28, 25, 23, 0.12)',
             transform: 'rotate(9deg) translateY(4px)',
             display: 'flex',
             flexDirection: 'column'
           }}>
             <div style={{
-              background: '#A8CEEB',
+              background: '#F5B7AB',
               borderRadius: '6px',
+              border: '1px solid #1C1917',
               flex: 1,
               display: 'flex',
               flexDirection: 'column',
@@ -229,7 +235,7 @@ export default function LobbyScreen({
             }}>
               <div style={{ alignSelf: 'flex-start', width: '12px', height: '12px', borderRadius: '50%', background: '#1C1917', color: '#FFF', fontSize: '7px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>★</div>
               <ClinkingGlassesIllustration size={38} />
-              <div style={{ background: '#FFF', color: '#1C1917', fontSize: '6px', fontWeight: '800', padding: '1px 3px', borderRadius: '2px', textTransform: 'uppercase' }}>CHEMISTRY</div>
+              <div style={{ background: '#FFF', color: '#1C1917', border: '1px solid #1C1917', fontSize: '6px', fontWeight: '800', padding: '1px 3px', borderRadius: '2px', textTransform: 'uppercase' }}>CHEMISTRY</div>
             </div>
           </div>
         </div>
@@ -442,7 +448,7 @@ export default function LobbyScreen({
             background: 'var(--color-surface-subtle)',
             padding: '4px',
             borderRadius: 'var(--radius-pill)',
-            border: '1px solid var(--color-hairline)',
+            border: '1.5px solid var(--color-border)',
             gap: '4px'
           }}>
             <button
@@ -453,7 +459,7 @@ export default function LobbyScreen({
                 minHeight: '44px',
                 padding: '8px 16px',
                 borderRadius: 'var(--radius-pill)',
-                border: mode === 'CREATE' ? '1px solid var(--color-hairline)' : 'none',
+                border: mode === 'CREATE' ? '1.5px solid var(--color-ink)' : '1.5px solid transparent',
                 background: mode === 'CREATE' ? 'var(--color-surface)' : 'transparent',
                 color: mode === 'CREATE' ? 'var(--color-ink)' : 'var(--color-muted)',
                 fontWeight: mode === 'CREATE' ? '800' : '600',
@@ -463,8 +469,8 @@ export default function LobbyScreen({
                 alignItems: 'center',
                 justifyContent: 'center',
                 gap: '6px',
-                boxShadow: mode === 'CREATE' ? 'var(--shadow-sm)' : 'none',
-                transition: 'all 0.18s'
+                boxShadow: mode === 'CREATE' ? '2px 2px 0 var(--color-ink)' : 'none',
+                transition: 'background-color 160ms ease, color 160ms ease, border-color 160ms ease, box-shadow 160ms ease'
               }}
             >
               <Users size={15} strokeWidth={2.4} />
@@ -479,7 +485,7 @@ export default function LobbyScreen({
                 minHeight: '44px',
                 padding: '8px 16px',
                 borderRadius: 'var(--radius-pill)',
-                border: mode === 'JOIN' ? '1px solid var(--color-hairline)' : 'none',
+                border: mode === 'JOIN' ? '1.5px solid var(--color-ink)' : '1.5px solid transparent',
                 background: mode === 'JOIN' ? 'var(--color-surface)' : 'transparent',
                 color: mode === 'JOIN' ? 'var(--color-ink)' : 'var(--color-muted)',
                 fontWeight: mode === 'JOIN' ? '800' : '600',
@@ -489,8 +495,8 @@ export default function LobbyScreen({
                 alignItems: 'center',
                 justifyContent: 'center',
                 gap: '6px',
-                boxShadow: mode === 'JOIN' ? 'var(--shadow-sm)' : 'none',
-                transition: 'all 0.18s'
+                boxShadow: mode === 'JOIN' ? '2px 2px 0 var(--color-ink)' : 'none',
+                transition: 'background-color 160ms ease, color 160ms ease, border-color 160ms ease, box-shadow 160ms ease'
               }}
             >
               <Radio size={15} strokeWidth={2.4} />
@@ -524,8 +530,8 @@ export default function LobbyScreen({
                     width: '100%',
                     padding: '10px 12px',
                     borderRadius: '10px',
-                    border: '1.5px solid rgba(0,0,0,0.1)',
-                    background: '#F9F7F4',
+                    border: '1.5px solid var(--color-border)',
+                    background: 'var(--color-surface-subtle)',
                     fontSize: '14px',
                     fontWeight: '700',
                     color: 'var(--color-ink)',
@@ -559,8 +565,8 @@ export default function LobbyScreen({
                         width: '100%',
                         padding: '10px 12px',
                         borderRadius: '10px',
-                        border: '1.5px solid rgba(0,0,0,0.1)',
-                        background: '#F9F7F4',
+                        border: '1.5px solid var(--color-border)',
+                        background: 'var(--color-surface-subtle)',
                         fontSize: '14px',
                         fontWeight: '700',
                         color: 'var(--color-ink)',
@@ -590,8 +596,8 @@ export default function LobbyScreen({
                         width: '100%',
                         padding: '10px 12px',
                         borderRadius: '10px',
-                        border: '1.5px solid rgba(0,0,0,0.1)',
-                        background: '#F9F7F4',
+                        border: '1.5px solid var(--color-border)',
+                        background: 'var(--color-surface-subtle)',
                         fontSize: '14px',
                         fontWeight: '800',
                         fontFamily: 'var(--font-mono)',
@@ -638,9 +644,9 @@ export default function LobbyScreen({
                           padding: '12px 6px',
                           minHeight: '82px',
                           borderRadius: '12px',
-                          border: isSelected ? '2px solid var(--color-ink)' : '1px solid var(--color-hairline)',
+                          border: isSelected ? '2px solid var(--color-ink)' : '1.5px solid var(--color-border)',
                           background: isSelected ? 'var(--color-surface)' : 'var(--color-surface-subtle)',
-                          boxShadow: isSelected ? '0 4px 12px rgba(0,0,0,0.1)' : 'none',
+                          boxShadow: isSelected ? '2px 3px 0 var(--color-ink)' : 'none',
                           cursor: 'pointer',
                           display: 'flex',
                           flexDirection: 'column',
@@ -648,8 +654,8 @@ export default function LobbyScreen({
                           justifyContent: 'center',
                           gap: '6px',
                           position: 'relative',
-                          transform: isSelected ? 'scale(1.02)' : 'scale(1)',
-                          transition: 'all 0.18s'
+                          transform: isSelected ? 'translateY(-1px)' : 'none',
+                          transition: 'transform 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease'
                         }}
                       >
                         {isSelected && (
@@ -725,15 +731,15 @@ export default function LobbyScreen({
                           padding: '8px 4px',
                           minHeight: '52px',
                           borderRadius: '10px',
-                          border: isSelected ? '2px solid var(--color-ink)' : '1px solid var(--color-hairline)',
+                          border: isSelected ? '2px solid var(--color-ink)' : '1.5px solid var(--color-border)',
                           background: isSelected ? 'var(--color-surface)' : 'var(--color-surface-subtle)',
-                          boxShadow: isSelected ? 'var(--shadow-sm)' : 'none',
+                          boxShadow: isSelected ? '2px 3px 0 var(--color-ink)' : 'none',
                           cursor: 'pointer',
                           textAlign: 'center',
-                          transition: 'all 0.15s'
+                          transition: 'transform 150ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease'
                         }}
                       >
-                        <div style={{ fontSize: '13px', fontWeight: '800', color: 'var(--color-ink)' }}>
+                        <div className="tabular-nums" style={{ fontSize: '13px', fontWeight: '800', color: 'var(--color-ink)' }}>
                           {len.count}
                         </div>
                         <div style={{ fontSize: '10px', color: 'var(--color-muted)', fontWeight: '600' }}>

@@ -159,7 +159,7 @@ export default function QuestionCard({
       className="card-face-canvas"
       style={{
         background: themeColor,
-        borderRadius: '16px',
+        borderRadius: '12px',
         padding: 'clamp(14px, 3.5vw, 18px) clamp(12px, 3vw, 16px)',
         minHeight: 'clamp(370px, 52vh, 450px)',
         display: 'flex',
@@ -169,8 +169,8 @@ export default function QuestionCard({
         textAlign: 'center',
         position: 'relative',
         boxSizing: 'border-box',
-        border: '1px solid rgba(0, 0, 0, 0.06)',
-        boxShadow: 'inset 0 0 0 1px rgba(255, 255, 255, 0.4)'
+        border: '1.5px solid #1C1917',
+        boxShadow: 'inset 0 0 0 1px rgba(255, 255, 255, 0.45)'
       }}
     >
       {/* Top Header Row: Pure Tabletop Aesthetic matching reference photo */}
@@ -505,9 +505,9 @@ export default function QuestionCard({
           background: '#FFFFFF',
           color: '#1C1917',
           marginTop: '6px',
-          boxShadow: '0 2px 6px rgba(0, 0, 0, 0.08)',
-          border: '1px solid rgba(0, 0, 0, 0.1)',
-          transition: 'all 0.18s'
+          boxShadow: '0 2px 0 #1C1917',
+          border: '1.5px solid #1C1917',
+          transition: 'transform 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms ease, background-color 160ms ease'
         }}
         title="Flip card for follow-up question & challenge"
       >
@@ -523,7 +523,7 @@ export default function QuestionCard({
       className="card-face-canvas card-face-canvas-back"
       style={{
         background: themeColor,
-        borderRadius: '16px',
+        borderRadius: '12px',
         padding: 'clamp(14px, 3.5vw, 18px) clamp(12px, 3vw, 16px)',
         minHeight: 'clamp(370px, 52vh, 450px)',
         display: 'flex',
@@ -533,8 +533,8 @@ export default function QuestionCard({
         textAlign: 'left',
         position: 'relative',
         boxSizing: 'border-box',
-        border: '1px solid rgba(0, 0, 0, 0.06)',
-        boxShadow: 'inset 0 0 0 1px rgba(255, 255, 255, 0.4)',
+        border: '1.5px solid #1C1917',
+        boxShadow: 'inset 0 0 0 1px rgba(255, 255, 255, 0.45)',
         gap: '10px'
       }}
     >

@@ -1,5 +1,4 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { ArrowRightLeft } from 'lucide-react';
 import QuestionCard from './QuestionCard';
 import { getCardMascot, getCardThemeColor } from './CardMascots';
 import { playClickSound, playCardSlideSound } from '../utils/audio';
@@ -234,64 +233,52 @@ export default function CardDeckCarousel({
         {/* Left Peek Card (Previous) */}
         {renderPeekCard(prevQuestion, 'left')}
 
-        {/* Center Active Interactive Card */}
-        <div
-          style={{
-            width: '100%',
-            maxWidth: '440px',
-            position: 'relative',
-            zIndex: 10,
-            transform: `translateX(${dragOffset}px) rotateZ(${dragOffset * 0.04}deg)`,
-            transition: isDragging ? 'none' : 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)'
-          }}
-        >
-          <QuestionCard
-            question={currentQuestion}
-            turnIndicator={turnIndicator}
-            relationshipType={relationshipType}
-            onPassTurn={onPassTurn}
-            isBookmarked={isBookmarked}
-            onToggleBookmark={onToggleBookmark}
-            myName={myName}
-            peerName={peerName}
-            hostName={hostName}
-            guestName={guestName}
-            isHost={isHost}
-            isConnected={isConnected}
-            voteState={voteState}
-            onCastVote={onCastVote}
-            onShuffleVote={onShuffleVote}
-            wildcardPrompt={wildcardPrompt}
-            onSelectWildcardPrompt={onSelectWildcardPrompt}
-            onSkipQuestion={onSkipQuestion}
-            isPartnerSpeaking={isPartnerSpeaking}
-          />
+        {/* Center Active Interactive Card inside Physical 3D Layered Stack */}
+        <div className="deck-stack-stage">
+          {/* Physical cards visibly stacked underneath — shrinks dynamically as deck empties */}
+          {currentIndex < questions.length - 2 && (
+            <div className="deck-stack-backing layer-2" aria-hidden="true" />
+          )}
+          {currentIndex < questions.length - 1 && (
+            <div className="deck-stack-backing layer-1" aria-hidden="true" />
+          )}
+
+          <div
+            style={{
+              width: '100%',
+              position: 'relative',
+              zIndex: 10,
+              transform: `translateX(${dragOffset}px) rotateZ(${dragOffset * 0.04}deg)`,
+              transition: isDragging ? 'none' : 'transform 0.45s cubic-bezier(0.16, 1, 0.3, 1)'
+            }}
+          >
+            <QuestionCard
+              question={currentQuestion}
+              turnIndicator={turnIndicator}
+              relationshipType={relationshipType}
+              onPassTurn={onPassTurn}
+              isBookmarked={isBookmarked}
+              onToggleBookmark={onToggleBookmark}
+              myName={myName}
+              peerName={peerName}
+              hostName={hostName}
+              guestName={guestName}
+              isHost={isHost}
+              isConnected={isConnected}
+              voteState={voteState}
+              onCastVote={onCastVote}
+              onShuffleVote={onShuffleVote}
+              wildcardPrompt={wildcardPrompt}
+              onSelectWildcardPrompt={onSelectWildcardPrompt}
+              onSkipQuestion={onSkipQuestion}
+              isPartnerSpeaking={isPartnerSpeaking}
+            />
+          </div>
         </div>
 
         {/* Right Peek Card (Next) */}
         {renderPeekCard(nextQuestion, 'right')}
       </div>
-
-      {/* Tabletop Wooden/Ivory Turn Token resting on the table below the deck */}
-      {onPassTurn && (
-        <div style={{ display: 'flex', justifyContent: 'center', width: '100%', marginTop: '2px', marginBottom: '6px' }}>
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              playClickSound();
-              triggerHaptic('light');
-              onPassTurn?.();
-            }}
-            className="tabletop-turn-coin"
-            title="Click to pass turn to your partner"
-          >
-            <ArrowRightLeft size={13} strokeWidth={2.4} />
-            <span style={{ fontWeight: '800' }}>{turnIndicator}</span>
-            <span className="turn-coin-hint">· Tap to pass</span>
-          </button>
-        </div>
-      )}
     </div>
   );
 }
