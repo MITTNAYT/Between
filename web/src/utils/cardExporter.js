@@ -1,3 +1,4 @@
+import React from 'react';
 import { getCardThemeColor, getCardMascot, CrescentMoonIllustration } from '../components/CardMascots';
 
 /**
@@ -152,21 +153,31 @@ export async function renderCardToCanvas(question, options = {}) {
   ctx.textBaseline = 'middle';
   ctx.fillText('★', 114, 115);
 
-  // 5. Center Comic Card Illustration
+  // 5. Center Hand-Inked Vector Card Illustration (instant zero-fetch SVG serialization)
   const Mascot = getCardMascot(question.category, question.id, question.depth);
-  if (Mascot?.imageSrc) {
-    const img = await loadImageAsset(Mascot.imageSrc);
-    if (img) {
-      ctx.save();
-      ctx.shadowColor = 'rgba(28, 25, 23, 0.16)';
-      ctx.shadowBlur = 16;
-      ctx.shadowOffsetY = 8;
-      ctx.drawImage(img, 400 - 145, 310 - 145, 290, 290);
-      ctx.restore();
-    } else {
-      drawComicCrescentMoon(ctx, 400, 310, 260);
+  let renderedSvg = false;
+  if (Mascot) {
+    try {
+      const { renderToStaticMarkup } = await import('react-dom/server');
+      const svgMarkup = renderToStaticMarkup(React.createElement(Mascot, { size: 260 }));
+      const blob = new Blob([svgMarkup], { type: 'image/svg+xml;charset=utf-8' });
+      const blobUrl = URL.createObjectURL(blob);
+      const img = await loadImageAsset(blobUrl);
+      URL.revokeObjectURL(blobUrl);
+      if (img) {
+        ctx.save();
+        ctx.shadowColor = 'rgba(28, 25, 23, 0.14)';
+        ctx.shadowBlur = 12;
+        ctx.shadowOffsetY = 6;
+        ctx.drawImage(img, 400 - 130, 310 - 130, 260, 260);
+        ctx.restore();
+        renderedSvg = true;
+      }
+    } catch {
+      renderedSvg = false;
     }
-  } else if (Mascot === CrescentMoonIllustration) {
+  }
+  if (!renderedSvg && Mascot === CrescentMoonIllustration) {
     drawComicCrescentMoon(ctx, 400, 310, 260);
   }
 
