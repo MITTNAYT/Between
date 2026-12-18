@@ -254,6 +254,9 @@ export function getCardThemeColor(question) {
   if (question.isWildcard || (question.id && question.id.startsWith('wildcard'))) {
     return '#F5D0A8'; // Soft Peach Gold for Wildcard
   }
+  if (question.isVoteCard || question.category === 'VOTE' || question.id?.startsWith('vote-')) {
+    return '#B8E4D0'; // Fresh Pistachio Mint for Blind Vote Cards
+  }
   return '#A8CEEB'; // Signature Powder Blue
 }
 
@@ -264,6 +267,9 @@ export function getCardStickerLabel(question) {
   if (!question) return 'BETWEEN';
   if (question.isWildcard || question.id?.startsWith('wildcard')) {
     return '★ WILDCARD · ASK ANYTHING ★';
+  }
+  if (question.isVoteCard || question.category === 'VOTE' || question.id?.startsWith('vote-')) {
+    return "★ VOTE · WHO'S MORE LIKELY ★";
   }
   if (question.isMystery || question.category === 'MYSTERY') {
     return `SECRET · FROM ${question.author ? question.author.toUpperCase() : 'PARTNER'}`;
@@ -283,6 +289,9 @@ export function getCardMascot(category = '', questionId = '', _depth = 1) {
 
   if (id.includes('WILDCARD') || cat.includes('SPARK')) {
     return MatchSparkIllustration;
+  }
+  if (cat === 'VOTE' || id.startsWith('VOTE-')) {
+    return ClinkingGlassesIllustration;
   }
   if (id.includes('MIDNIGHT') || cat.includes('INTIM') || cat.includes('DEEP')) {
     return CandleFlameIllustration;

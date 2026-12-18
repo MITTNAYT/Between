@@ -26,6 +26,13 @@ export default function CardDeckCarousel({
   onToggleBookmark,
   myName,
   peerName,
+  hostName,
+  guestName,
+  isHost,
+  isConnected,
+  voteState,
+  onCastVote,
+  onShuffleVote,
   wildcardPrompt,
   onSelectWildcardPrompt,
   onSkipQuestion,
@@ -178,7 +185,7 @@ export default function CardDeckCarousel({
 
             {/* Sticker Label */}
             <div className="card-label-sticker" style={{ fontSize: '9.5px', padding: '3px 10px' }}>
-              {isWildcard ? 'WILDCARD' : (q.category || 'BETWEEN')}
+              {isWildcard ? 'WILDCARD' : (q.isVoteCard || q.category === 'VOTE' ? 'VOTE TOGETHER' : (q.category || 'BETWEEN'))}
             </div>
 
             {/* Truncated hint prompt */}
@@ -247,6 +254,13 @@ export default function CardDeckCarousel({
             onToggleBookmark={onToggleBookmark}
             myName={myName}
             peerName={peerName}
+            hostName={hostName}
+            guestName={guestName}
+            isHost={isHost}
+            isConnected={isConnected}
+            voteState={voteState}
+            onCastVote={onCastVote}
+            onShuffleVote={onShuffleVote}
             wildcardPrompt={wildcardPrompt}
             onSelectWildcardPrompt={onSelectWildcardPrompt}
             onSkipQuestion={onSkipQuestion}

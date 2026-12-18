@@ -6,7 +6,7 @@ import CardDeckCarousel from './components/CardDeckCarousel';
 import ReactionBar from './components/ReactionBar';
 import ClosingScreen from './components/ClosingScreen';
 import LegalModal from './components/LegalModal';
-import { buildSession } from './utils/engine';
+import { buildSession, MOOD_PACKS, getAnotherVoteCard } from './utils/engine';
 import { multiplayerSync } from './utils/peer';
 import { playClickSound, playReactionSound, playCardSlideSound, playChimeSound } from './utils/audio';
 import { triggerHaptic } from './utils/haptics';
@@ -32,11 +32,13 @@ export default function App() {
   });
 
   const [relationshipType, setRelationshipType] = useState('COUPLE');
+  const [moodPack, setMoodPack] = useState('CLASSIC');
   const [sessionLength, setSessionLength] = useState('TWENTY_CARDS');
   const [questions, setQuestions] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [currentTurn, setCurrentTurn] = useState('host'); // 'host' | 'guest'
   const [bookmarkedMoments, setBookmarkedMoments] = useState([]);
+  const [cardVotes, setCardVotes] = useState({});
   const [floatingReactions, setFloatingReactions] = useState([]);
   const [partnerReactionPill, setPartnerReactionPill] = useState(null);
 
@@ -101,11 +103,13 @@ export default function App() {
     guestName,
     connectionStatus,
     relationshipType,
+    moodPack,
     sessionLength,
     questions,
     currentIndex,
     currentTurn,
-    bookmarkedMoments
+    bookmarkedMoments,
+    cardVotes
   });
 
   useEffect(() => {
@@ -117,13 +121,15 @@ export default function App() {
       guestName,
       connectionStatus,
       relationshipType,
+      moodPack,
       sessionLength,
       questions,
       currentIndex,
       currentTurn,
-      bookmarkedMoments
+      bookmarkedMoments,
+      cardVotes
     };
-  }, [screen, roomCode, isHost, hostName, guestName, connectionStatus, relationshipType, sessionLength, questions, currentIndex, currentTurn, bookmarkedMoments]);
+  }, [screen, roomCode, isHost, hostName, guestName, connectionStatus, relationshipType, moodPack, sessionLength, questions, currentIndex, currentTurn, bookmarkedMoments, cardVotes]);
 
   // Floating reaction spawner with organic physics and partner banner
   const spawnReaction = useCallback((emoji, sender, meta = {}) => {
@@ -205,11 +211,13 @@ export default function App() {
       multiplayerSync.syncState({
         screen: cur.screen,
         relationshipType: cur.relationshipType,
+        moodPack: cur.moodPack,
         sessionLength: cur.sessionLength,
         questions: cur.questions,
         currentIndex: cur.currentIndex,
         currentTurn: cur.currentTurn,
         bookmarkedMoments: cur.bookmarkedMoments,
+        cardVotes: cur.cardVotes,
         hostName: cur.hostName,
         guestName: statusData.peerName || cur.guestName
       });
@@ -223,6 +231,7 @@ export default function App() {
       setScreen(incoming.screen);
     }
     if (incoming.relationshipType) setRelationshipType(incoming.relationshipType);
+    if (incoming.moodPack) setMoodPack(incoming.moodPack);
     if (incoming.sessionLength) setSessionLength(incoming.sessionLength);
     if (incoming.questions) setQuestions(incoming.questions);
     if (incoming.hostName) setHostName(incoming.hostName);
@@ -236,6 +245,29 @@ export default function App() {
 
     if (incoming.wildcardPrompt !== undefined) {
       setActiveWildcardPrompt(incoming.wildcardPrompt);
+    }
+
+    if (incoming.cardVotes) {
+      setCardVotes(incoming.cardVotes);
+    }
+
+    if (incoming.cardVote) {
+      const { cardId, voter, pick } = incoming.cardVote;
+      if (cardId && voter) {
+        setCardVotes(prev => {
+          const prevCard = prev[cardId] || {};
+          const nextCard = { ...prevCard, [voter]: pick };
+          if (nextCard.host && nextCard.guest && !(prevCard.host && prevCard.guest)) {
+            if (nextCard.host === nextCard.guest) {
+              playReactionSound('🥂');
+            } else {
+              playChimeSound();
+            }
+            triggerHaptic('success');
+          }
+          return { ...prev, [cardId]: nextCard };
+        });
+      }
     }
 
     if (incoming.appreciationNote !== undefined) {
@@ -353,34 +385,39 @@ export default function App() {
     playCardSlideSound();
     triggerHaptic('medium');
     setRelationshipType(newRel);
-    const newDeck = buildSession(newRel, sessionLength, []);
+    const newDeck = buildSession(newRel, sessionLength, [], moodPack);
     setQuestions(newDeck);
     setCurrentIndex(0);
+    setCardVotes({});
     setActiveWildcardPrompt(null);
     if (connectionStatus === 'CONNECTED') {
       multiplayerSync.syncState({
         relationshipType: newRel,
+        moodPack,
         questions: newDeck,
-        currentIndex: 0
+        currentIndex: 0,
+        cardVotes: {}
       });
     }
   };
 
   // HOST: Create Room
-  const handleCreateRoom = ({ relationshipType: rel, sessionLength: len, roomCode: customCode, userName }) => {
+  const handleCreateRoom = ({ relationshipType: rel, moodPack: mood = 'CLASSIC', sessionLength: len, roomCode: customCode, userName }) => {
     setIsHost(true);
     setErrorMessage('');
     setRelationshipType(rel);
+    setMoodPack(mood);
     setSessionLength(len);
     const myName = userName || 'Partner 1';
     setHostName(myName);
     localStorage.setItem('between_host_name', myName);
     localStorage.setItem('between_user_name', myName);
 
-    const initialDeck = buildSession(rel, len, []);
+    const initialDeck = buildSession(rel, len, [], mood);
     setQuestions(initialDeck);
     setCurrentIndex(0);
     setCurrentTurn('host');
+    setCardVotes({});
 
     const code = multiplayerSync.initHost({
       roomCode: customCode,
@@ -396,11 +433,13 @@ export default function App() {
         multiplayerSync.syncState({
           screen: cur.screen,
           relationshipType: cur.relationshipType,
+          moodPack: cur.moodPack,
           sessionLength: cur.sessionLength,
           questions: cur.questions,
           currentIndex: cur.currentIndex,
           currentTurn: cur.currentTurn,
           bookmarkedMoments: cur.bookmarkedMoments,
+          cardVotes: cur.cardVotes,
           hostName: cur.hostName,
           guestName: cur.guestName
         });
@@ -456,11 +495,13 @@ export default function App() {
     multiplayerSync.syncState({
       screen: 'SESSION',
       relationshipType,
+      moodPack,
       sessionLength,
       questions,
       currentIndex: 0,
       currentTurn: 'host',
       bookmarkedMoments: [],
+      cardVotes: {},
       hostName,
       guestName
     });
@@ -542,6 +583,43 @@ export default function App() {
     multiplayerSync.sendReaction(emoji, { senderName: myName, ...meta });
   };
 
+  // Blind Vote Handler ("Who's More Likely To?")
+  const handleCastVote = (cardId, pickRole) => {
+    const voter = isHost ? 'host' : 'guest';
+    setCardVotes(prev => {
+      const prevCard = prev[cardId] || {};
+      const nextCard = { ...prevCard, [voter]: pickRole };
+      if (nextCard.host && nextCard.guest) {
+        if (nextCard.host === nextCard.guest) {
+          playReactionSound('🥂');
+        } else {
+          playChimeSound();
+        }
+        triggerHaptic('success');
+      } else {
+        playClickSound();
+        triggerHaptic('medium');
+      }
+      return { ...prev, [cardId]: nextCard };
+    });
+
+    multiplayerSync.syncState({
+      cardVote: { cardId, voter, pick: pickRole }
+    });
+  };
+
+  const handleShuffleVoteCard = () => {
+    const currentQ = questions[currentIndex];
+    if (!currentQ) return;
+    playCardShuffleSound();
+    triggerHaptic('medium');
+    const usedVoteIds = questions.filter(q => q.baseVoteId).map(q => q.baseVoteId);
+    const replacement = getAnotherVoteCard(relationshipType, moodPack, usedVoteIds);
+    const updatedQuestions = questions.map((q, idx) => idx === currentIndex ? replacement : q);
+    setQuestions(updatedQuestions);
+    multiplayerSync.syncState({ questions: updatedQuestions });
+  };
+
   // Return to Lobby
   const handleExitToLobby = () => {
     playClickSound();
@@ -560,6 +638,7 @@ export default function App() {
     setCurrentIndex(0);
     setCurrentTurn('host');
     setBookmarkedMoments([]);
+    setCardVotes({});
     setErrorMessage('');
     window.history.replaceState({}, document.title, window.location.pathname);
   };
@@ -807,6 +886,7 @@ export default function App() {
                   </span>
                   <span style={{ fontSize: '10.5px', color: 'var(--color-muted)', fontWeight: '600' }}>
                     · {currentQuestion.phase || 'CONNECTION'}
+                    {moodPack && moodPack !== 'CLASSIC' && MOOD_PACKS[moodPack] ? ` · ${MOOD_PACKS[moodPack].badge} ${MOOD_PACKS[moodPack].label}` : ''}
                   </span>
                 </div>
               </div>
@@ -849,6 +929,13 @@ export default function App() {
               onToggleBookmark={handleToggleBookmark}
               myName={isHost ? hostName : guestName}
               peerName={isHost ? guestName : hostName}
+              hostName={hostName}
+              guestName={guestName}
+              isHost={isHost}
+              isConnected={connectionStatus === 'CONNECTED'}
+              voteState={cardVotes[currentQuestion?.id] || {}}
+              onCastVote={handleCastVote}
+              onShuffleVote={handleShuffleVoteCard}
               wildcardPrompt={activeWildcardPrompt}
               onSelectWildcardPrompt={(prompt) => {
                 setActiveWildcardPrompt(prompt);
@@ -946,21 +1033,24 @@ export default function App() {
             onSendAppreciationNote={handleSendAppreciationNote}
             onSendReaction={handleSendReaction}
             onStartNew={() => {
-              const newDeck = buildSession(relationshipType, sessionLength);
+              const newDeck = buildSession(relationshipType, sessionLength, [], moodPack);
               setQuestions(newDeck);
               setCurrentIndex(0);
               setCurrentTurn('host');
               setBookmarkedMoments([]);
+              setCardVotes({});
               setActiveWildcardPrompt(null);
               setMyAppreciationNote('');
               setPeerAppreciationNote('');
               setScreen('SESSION');
               multiplayerSync.syncState({
                 screen: 'SESSION',
+                moodPack,
                 questions: newDeck,
                 currentIndex: 0,
                 currentTurn: 'host',
                 bookmarkedMoments: [],
+                cardVotes: {},
                 hostName,
                 guestName,
                 wildcardPrompt: null,

@@ -18,6 +18,13 @@ export default function QuestionCard({
   onSwipeRight,
   myName = 'You',
   peerName = 'Partner',
+  hostName = 'Partner 1',
+  guestName = 'Partner 2',
+  isHost = true,
+  isConnected = false,
+  voteState = {},
+  onCastVote = null,
+  onShuffleVote = null,
   wildcardPrompt = null,
   onSelectWildcardPrompt = null,
   onSkipQuestion = null,
@@ -74,8 +81,24 @@ export default function QuestionCard({
   }, [isTimerRunning, timerSecondsLeft]);
 
   const isWildcard = question?.isWildcard || question?.id?.startsWith('wildcard');
+  const isVoteCard = question?.isVoteCard || question?.category === 'VOTE' || question?.id?.startsWith('vote-');
   const isMystery = question?.isMystery || question?.category === 'MYSTERY';
   const allPrompts = WILDCARD_INSPIRATIONS[relationshipType] || WILDCARD_INSPIRATIONS.COUPLE;
+
+  // Blind simultaneous vote computed state
+  const myRole = isHost ? 'host' : 'guest';
+  const peerRole = isHost ? 'guest' : 'host';
+  const myVote = voteState?.[myRole] || null;
+  const peerVote = voteState?.[peerRole] || null;
+  const [soloSimulatedPeerVote, setSoloSimulatedPeerVote] = useState(null);
+
+  useEffect(() => {
+    setSoloSimulatedPeerVote(null);
+  }, [question?.id]);
+
+  const effectivePeerVote = peerVote || (!isConnected ? soloSimulatedPeerVote : null);
+  const showVoteReveal = Boolean(myVote && effectivePeerVote);
+  const effectiveIsMatch = showVoteReveal && myVote === effectivePeerVote;
 
   const [wildcardOffset, setWildcardOffset] = useState(() => Math.floor(Math.random() * (allPrompts.length || 6)));
 
@@ -204,10 +227,10 @@ export default function QuestionCard({
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        margin: '4px 0',
+        margin: isVoteCard ? '2px 0' : '4px 0',
         userSelect: 'none'
       }}>
-        <Mascot size={134} />
+        <Mascot size={isVoteCard ? 92 : 134} />
       </div>
 
       {/* White Sticker/Label Badge directly matching photo (e.g. DOWNCYCLING, NÄHCAFE, SPECKGÜRTEL) */}
@@ -238,6 +261,177 @@ export default function QuestionCard({
           }
         </h2>
       </div>
+
+      {/* Rapid-Fire "Who's More Likely To?" Blind Vote Interactive Controls */}
+      {isVoteCard && (
+        <div
+          onClick={(e) => e.stopPropagation()}
+          style={{
+            width: '100%',
+            maxWidth: '380px',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            gap: '8px',
+            margin: '4px 0 6px',
+            userSelect: 'none'
+          }}
+        >
+          {/* Two Player Vote Buttons */}
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: '1fr 1fr',
+            gap: '8px',
+            width: '100%'
+          }}>
+            {[
+              { role: 'host', name: hostName || 'Partner 1' },
+              { role: 'guest', name: guestName || 'Partner 2' }
+            ].map((option) => {
+              const isMyChoice = myVote === option.role;
+              const isPeerChoice = showVoteReveal && effectivePeerVote === option.role;
+              return (
+                <button
+                  key={option.role}
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onCastVote?.(question.id, option.role);
+                  }}
+                  style={{
+                    minHeight: '44px',
+                    padding: '8px 10px',
+                    borderRadius: '12px',
+                    border: isMyChoice ? '2px solid #1C1917' : '1.5px solid rgba(28, 25, 23, 0.16)',
+                    background: isMyChoice ? '#1C1917' : '#FFFFFF',
+                    color: isMyChoice ? '#FFFFFF' : '#1C1917',
+                    fontSize: '13px',
+                    fontWeight: '800',
+                    cursor: 'pointer',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '2px',
+                    boxShadow: isMyChoice
+                      ? '0 4px 12px rgba(28, 25, 23, 0.24)'
+                      : '0 2px 6px rgba(28, 25, 23, 0.06)',
+                    transitionProperty: 'transform, background-color, border-color, box-shadow',
+                    transitionDuration: '160ms'
+                  }}
+                >
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                    {isMyChoice && <Check size={13} strokeWidth={3} />}
+                    <span>{option.name}</span>
+                  </span>
+                  {showVoteReveal && (isMyChoice || isPeerChoice) && (
+                    <span style={{
+                      fontSize: '10px',
+                      fontWeight: '700',
+                      opacity: isMyChoice ? 0.85 : 0.72
+                    }}>
+                      {isMyChoice && isPeerChoice
+                        ? 'Both picked!'
+                        : (isMyChoice ? 'Your pick' : `${peerName}'s pick`)
+                      }
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Blind Status or Reveal Result Banner */}
+          {showVoteReveal ? (
+            <div style={{
+              width: '100%',
+              padding: '8px 12px',
+              borderRadius: '10px',
+              background: effectiveIsMatch ? '#1C1917' : '#D94E34',
+              color: '#FFFFFF',
+              fontSize: '12px',
+              fontWeight: '800',
+              textAlign: 'center',
+              boxShadow: '0 4px 12px rgba(28, 25, 23, 0.16)'
+            }}>
+              {effectiveIsMatch
+                ? `🥂 MATCHED! You both agree on ${myVote === 'host' ? hostName : guestName}!`
+                : `🔥 SPLIT VOTE! Debate why you picked differently!`
+              }
+            </div>
+          ) : (
+            <div style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '8px',
+              flexWrap: 'wrap',
+              fontSize: '11.5px',
+              fontWeight: '700',
+              color: '#1C1917',
+              opacity: 0.82
+            }}>
+              <span>
+                {myVote && !peerVote
+                  ? `Locked! Waiting for ${peerName} to vote...`
+                  : (!myVote && peerVote
+                    ? `${peerName} locked their vote! Tap yours to reveal`
+                    : 'Secret vote — reveals once both pick')
+                }
+              </span>
+              {!isConnected && myVote && !soloSimulatedPeerVote && (
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    playChimeSound();
+                    setSoloSimulatedPeerVote(Math.random() < 0.5 ? 'host' : 'guest');
+                  }}
+                  style={{
+                    background: '#FFFFFF',
+                    border: '1px solid rgba(28, 25, 23, 0.2)',
+                    borderRadius: '9999px',
+                    padding: '2px 10px',
+                    fontSize: '10.5px',
+                    fontWeight: '800',
+                    color: '#1C1917',
+                    cursor: 'pointer'
+                  }}
+                >
+                  Solo Reveal
+                </button>
+              )}
+            </div>
+          )}
+
+          {/* Shuffle Another Vote Prompt */}
+          {onShuffleVote && (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onShuffleVote();
+              }}
+              style={{
+                background: 'rgba(255, 255, 255, 0.72)',
+                border: '1px solid rgba(28, 25, 23, 0.14)',
+                borderRadius: '9999px',
+                padding: '4px 12px',
+                fontSize: '11px',
+                fontWeight: '700',
+                color: '#1C1917',
+                cursor: 'pointer',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '4px'
+              }}
+            >
+              <Shuffle size={11} strokeWidth={2.5} />
+              <span>Shuffle Vote Prompt</span>
+            </button>
+          )}
+        </div>
+      )}
 
       {/* Wildcard Tactile Action Pills (Keeps the card face completely clean & physical!) */}
       {isWildcard && (

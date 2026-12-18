@@ -60,6 +60,242 @@ export const SESSION_LENGTHS = {
 };
 
 /**
+ * Themed Mood Packs ("Vibe Selector") inspired by Gottman Card Decks & Agape
+ */
+export const MOOD_PACKS = {
+  CLASSIC: {
+    id: 'CLASSIC',
+    label: 'Signature Mix',
+    badge: '✨',
+    color: '#D94E34',
+    description: 'Balanced arc from warm icebreakers to deep vulnerability.',
+    preferredCategories: null
+  },
+  WARMTH: {
+    id: 'WARMTH',
+    label: 'Warmth & Joy',
+    badge: '☕',
+    color: '#C6882C',
+    description: 'Gratitude, fond memories, cozy rituals, and daily appreciation.',
+    preferredCategories: ['GRATITUDE', 'MEMORIES', 'HABITS', 'CONNECTION', 'ORIGINS', 'US']
+  },
+  SPICY: {
+    id: 'SPICY',
+    label: 'After Dark',
+    badge: '🌶️',
+    color: '#E11D48',
+    description: 'Chemistry, magnetic tension, desires, and bold playful heat.',
+    preferredCategories: ['PLAYFUL', 'US', 'CONNECTION', 'PLAY', 'VULNERABILITY']
+  },
+  LOVE_MAPS: {
+    id: 'LOVE_MAPS',
+    label: 'Love Maps',
+    badge: '🗺️',
+    color: '#3E6FA8',
+    description: 'Know each other deeply: values, inner worlds, and shared dreams.',
+    preferredCategories: ['IDENTITY', 'VALUES', 'DREAMS', 'FUTURE', 'ORIGINS', 'MEMORIES']
+  },
+  REPAIR: {
+    id: 'REPAIR',
+    label: 'Unspoken',
+    badge: '🩹',
+    color: '#387B6A',
+    description: 'Emotional safety, honest fears, unspoken truths, and gentle repair.',
+    preferredCategories: ['VULNERABILITY', 'FEARS', 'CONFLICT', 'US', 'GRATITUDE']
+  }
+};
+
+export function normalizeMoodPackId(moodId) {
+  return MOOD_PACKS[moodId] ? moodId : 'CLASSIC';
+}
+
+export const MOOD_BONUS_QUESTIONS = {
+  SPICY: [
+    {
+      id: 'spicy_01',
+      text: 'What is a tiny physical touch from me—hands, neck, waist, or hair—that instantly makes your focus melt?',
+      category: 'US',
+      depth: 3,
+      relationshipTypes: ['COUPLE'],
+      status: 'APPROVED',
+      followUps: ['When was the last time I did it without even realizing the effect it had on you?']
+    },
+    {
+      id: 'spicy_02',
+      text: 'Describe the exact moment or outfit where you looked at me and thought, "I cannot keep my hands off you tonight."',
+      category: 'PLAYFUL',
+      depth: 3,
+      relationshipTypes: ['COUPLE'],
+      status: 'APPROVED',
+      followUps: ['Did you tell me in that moment, or keep it a secret until now?']
+    },
+    {
+      id: 'spicy_03',
+      text: 'What is a romantic or slightly daring fantasy you want us to bring to life the next time we have an entire night uninterrupted?',
+      category: 'US',
+      depth: 4,
+      relationshipTypes: ['COUPLE'],
+      status: 'APPROVED',
+      followUps: ['What is the very first detail that makes that night unforgettable for you?']
+    },
+    {
+      id: 'spicy_04',
+      text: 'Where do you secretly love being kissed—or teased—the most when nobody else is around?',
+      category: 'US',
+      depth: 4,
+      relationshipTypes: ['COUPLE'],
+      status: 'APPROVED',
+      followUps: ['Should we make a quiet rule to remember that tonight?']
+    },
+    {
+      id: 'spicy_05',
+      text: 'What is something subtle I say with my voice or eyes when I flirt with you that works every single time?',
+      category: 'CONNECTION',
+      depth: 2,
+      relationshipTypes: ['COUPLE', 'JUST_MET'],
+      status: 'APPROVED',
+      followUps: ['Do I seem aware of it when I do it, or completely natural?']
+    },
+    {
+      id: 'spicy_06',
+      text: 'If we were locked inside a cozy hotel room for 24 hours with zero phones, what would our rhythm look like?',
+      category: 'PLAYFUL',
+      depth: 3,
+      relationshipTypes: ['COUPLE'],
+      status: 'APPROVED',
+      followUps: ['Would we spend more time talking, laughing, or tangling up under the covers?']
+    },
+    {
+      id: 'spicy_07',
+      text: 'What is one bold confession about how attractive you find me that you have held back this week?',
+      category: 'VULNERABILITY',
+      depth: 4,
+      relationshipTypes: ['COUPLE'],
+      status: 'APPROVED',
+      followUps: ['Say it slower—no rushing or laughing it off.']
+    },
+    {
+      id: 'spicy_08',
+      text: 'What kind of tension, banter, or playful dare instantly builds chemistry between two people for you?',
+      category: 'PLAYFUL',
+      depth: 2,
+      relationshipTypes: ['COUPLE', 'FRIEND', 'JUST_MET'],
+      status: 'APPROVED',
+      followUps: ['Give an example of when it happened naturally!']
+    }
+  ],
+  LOVE_MAPS: [
+    {
+      id: 'lovemap_01',
+      text: 'What is one quiet worry or goal currently sitting at the top of my mind this week—even if I haven’t complained about it?',
+      category: 'IDENTITY',
+      depth: 3,
+      relationshipTypes: ['COUPLE', 'FRIEND'],
+      status: 'APPROVED',
+      followUps: ['Check with your partner: how close was your read?']
+    },
+    {
+      id: 'lovemap_02',
+      text: 'Name two small rituals or comforts that rescue me on an overwhelming day.',
+      category: 'HABITS',
+      depth: 2,
+      relationshipTypes: ['COUPLE', 'FRIEND'],
+      status: 'APPROVED',
+      followUps: ['Which one should we build into this week?']
+    },
+    {
+      id: 'lovemap_03',
+      text: 'If our lives five years from now felt unmistakably like "us," what does an ordinary Sunday morning look like?',
+      category: 'FUTURE',
+      depth: 4,
+      relationshipTypes: ['COUPLE'],
+      status: 'APPROVED',
+      followUps: ['What smell, sound, or view is right outside the window?']
+    }
+  ],
+  REPAIR: [
+    {
+      id: 'repair_01',
+      text: 'When we disagree or feel distant, what is the fastest way I can help your nervous system feel safe with me again?',
+      category: 'CONFLICT',
+      depth: 4,
+      relationshipTypes: ['COUPLE', 'FRIEND'],
+      status: 'APPROVED',
+      followUps: ['What inadvertently makes you pull further away in those moments?']
+    },
+    {
+      id: 'repair_02',
+      text: 'Is there an unspoken hurt, misunderstanding, or pressure you’ve been carrying gently so you wouldn’t burden me?',
+      category: 'VULNERABILITY',
+      depth: 5,
+      relationshipTypes: ['COUPLE', 'FRIEND'],
+      status: 'APPROVED',
+      followUps: ['What reassurance would help lift half of that weight tonight?']
+    }
+  ]
+};
+
+/**
+ * Rapid-Fire "Who's More Likely To?" Blind Vote Card Bank
+ */
+export const VOTE_CARD_PROMPTS = {
+  COUPLE: [
+    { id: 'vote_c1', text: 'Who fell first—or got nervous faster—when we first started talking?', moods: ['CLASSIC', 'WARMTH', 'LOVE_MAPS'], followUps: ['What tiny clue gave you away back then?'] },
+    { id: 'vote_c2', text: 'Who is more likely to pull the other in for an unplanned kiss in the kitchen?', moods: ['SPICY', 'CLASSIC', 'WARMTH'], followUps: ['Describe the last time this happened!'] },
+    { id: 'vote_c3', text: 'Who takes longer to apologize first after a silly disagreement?', moods: ['CLASSIC', 'REPAIR'], followUps: ['What softens your pride the fastest?'] },
+    { id: 'vote_c4', text: 'Who gets flustered faster during 15 seconds of silent eye contact?', moods: ['SPICY', 'CLASSIC'], followUps: ['Test it right now—who breaks first?'] },
+    { id: 'vote_c5', text: 'Who secretly replays old photos, screenshots, or voice notes when missing the other?', moods: ['WARMTH', 'CLASSIC', 'LOVE_MAPS'], followUps: ['Which photo or note gets opened the most?'] },
+    { id: 'vote_c6', text: 'Who gets noticeably hangry first if dinner is running 45 minutes late?', moods: ['CLASSIC', 'WARMTH'], followUps: ['Name their emergency snack order!'] },
+    { id: 'vote_c7', text: 'Who is more likely to start a 1:00 AM deep talk right when both were about to fall asleep?', moods: ['LOVE_MAPS', 'REPAIR', 'CLASSIC'], followUps: ['What kind of thoughts hit at 1:00 AM?'] },
+    { id: 'vote_c8', text: 'Who brings more playful teasing or flirtatious energy on an ordinary weekday?', moods: ['SPICY', 'CLASSIC'], followUps: ['Share your favorite move they pull!'] },
+    { id: 'vote_c9', text: 'Who overthinks text tone more when the other replies with just "okay"?', moods: ['REPAIR', 'CLASSIC'], followUps: ['How can we decode each other’s short texts better?'] },
+    { id: 'vote_c10', text: 'Who is better at planning surprise dates or thoughtful little gestures?', moods: ['WARMTH', 'LOVE_MAPS'], followUps: ['What gesture still lives rent-free in your head?'] },
+    { id: 'vote_c11', text: 'Who would break first during a strict hands-off cuddle challenge?', moods: ['SPICY'], followUps: ['How many minutes would you realistically last?'] },
+    { id: 'vote_c12', text: 'Who knows the other’s coffee order, stress tells, and comfort movie better?', moods: ['LOVE_MAPS', 'WARMTH'], followUps: ['Prove it—name all three for your partner right now!'] }
+  ],
+  FRIEND: [
+    { id: 'vote_f1', text: 'Who is more likely to turn a quick "one coffee" hangout into a 4-hour therapy session?', moods: ['CLASSIC', 'WARMTH'], followUps: ['Who usually checks the clock first?'] },
+    { id: 'vote_f2', text: 'Who sends the longest chaotic voice notes or 12 consecutive text messages?', moods: ['CLASSIC', 'LOVE_MAPS'], followUps: ['What was the wildest topic recently?'] },
+    { id: 'vote_f3', text: 'Who is more likely to talk us into a spontaneous last-minute trip?', moods: ['CLASSIC', 'SPICY'], followUps: ['Where would you drag us if we left Friday?'] },
+    { id: 'vote_f4', text: 'Who keeps a calmer poker face during an absurd real-life moment?', moods: ['CLASSIC', 'SPICY'], followUps: ['Recall a time one of you cracked immediately!'] },
+    { id: 'vote_f5', text: 'Who is better at noticing when the other is secretly having an off week?', moods: ['REPAIR', 'WARMTH', 'LOVE_MAPS'], followUps: ['What tiny signal usually gives it away?'] },
+    { id: 'vote_f6', text: 'Who is more likely to adopt a stray pet—or start a brand new obsession—before next month?', moods: ['CLASSIC', 'WARMTH'], followUps: ['What would the new obsession be?'] }
+  ],
+  JUST_MET: [
+    { id: 'vote_j1', text: 'Who is more likely to strike up a conversation with a stranger on a flight?', moods: ['CLASSIC', 'WARMTH'], followUps: ['What’s the most memorable stranger chat you’ve had?'] },
+    { id: 'vote_j2', text: 'Who is more likely to stay up until 3 AM chasing a random Wikipedia rabbit hole?', moods: ['CLASSIC', 'LOVE_MAPS'], followUps: ['What was your latest rabbit hole?'] },
+    { id: 'vote_j3', text: 'Who makes a bolder first move or asks the more daring question?', moods: ['SPICY', 'CLASSIC'], followUps: ['What earns instant intrigue from you?'] },
+    { id: 'vote_j4', text: 'Who is more likely to over-order food "just so we can try everything"?', moods: ['WARMTH', 'CLASSIC'], followUps: ['What is your non-negotiable table order?'] },
+    { id: 'vote_j5', text: 'Who secretly notices small details about people—shoes, tone, or habits—first?', moods: ['LOVE_MAPS', 'REPAIR'], followUps: ['What detail do you always clock right away?'] }
+  ]
+};
+
+export function getVoteCardsPool(relationshipType = 'COUPLE', moodPack = 'CLASSIC') {
+  const relPool = VOTE_CARD_PROMPTS[relationshipType] || VOTE_CARD_PROMPTS.COUPLE;
+  const mood = normalizeMoodPackId(moodPack);
+  const matching = relPool.filter(v => !v.moods || v.moods.includes(mood));
+  return matching.length > 0 ? matching : relPool;
+}
+
+export function getAnotherVoteCard(relationshipType = 'COUPLE', moodPack = 'CLASSIC', excludeIds = []) {
+  const pool = getVoteCardsPool(relationshipType, moodPack);
+  const fresh = pool.filter(v => !excludeIds.includes(v.id));
+  const candidates = fresh.length > 0 ? fresh : pool;
+  const picked = candidates[Math.floor(Math.random() * candidates.length)];
+  return {
+    id: `${picked.id}-${Date.now()}`,
+    baseVoteId: picked.id,
+    text: picked.text,
+    category: 'VOTE',
+    depth: 2,
+    relationshipTypes: [relationshipType],
+    isVoteCard: true,
+    phase: 'VOTE',
+    followUps: picked.followUps
+  };
+}
+
+/**
  * Normalizes length IDs for seamless backward compatibility with saved sessions or legacy peer state
  */
 export function normalizeSessionLengthId(lengthId) {
@@ -143,12 +379,12 @@ function getSlotsForLength(rawLengthId, relType) {
   const maxDepth = isJustMet ? 3 : 5;
 
   if (lengthId === 'TEN_CARDS') {
-    // 10 Cards: 2 Warmup, 2 Opening, 2 Deepening, 1 Wildcard, 2 Peak, 1 Landing
+    // 10 Cards: 2 Warmup, 1 Opening, 1 Vote, 2 Deepening, 1 Wildcard, 2 Peak, 1 Landing
     return [
       { phase: 'WARMUP', targetDepth: 1 },
       { phase: 'WARMUP', targetDepth: 1 },
       { phase: 'OPENING', targetDepth: 2 },
-      { phase: 'OPENING', targetDepth: 2 },
+      { phase: 'VOTE', isVoteCard: true, targetDepth: 2 },
       { phase: 'DEEPENING', targetDepth: Math.min(3, maxDepth) },
       { phase: 'DEEPENING', targetDepth: Math.min(3, maxDepth) },
       { phase: 'WILDCARD', isWildcard: true, targetDepth: 3 },
@@ -159,53 +395,76 @@ function getSlotsForLength(rawLengthId, relType) {
   }
 
   if (lengthId === 'TWENTY_CARDS') {
-    // 20 Cards: 3 Warmup, 4 Opening, 4 Deepening, 1 Wildcard (slot 11), 5 Peak, 3 Landing
+    // 20 Cards: 3 Warmup, 1 Vote, 3 Opening, 4 Deepening, 1 Wildcard, 1 Vote, 4 Peak, 3 Landing
     const slots = [];
     for (let i = 0; i < 3; i++) slots.push({ phase: 'WARMUP', targetDepth: 1 });
-    for (let i = 0; i < 4; i++) slots.push({ phase: 'OPENING', targetDepth: 2 });
+    slots.push({ phase: 'VOTE', isVoteCard: true, targetDepth: 2 });
+    for (let i = 0; i < 3; i++) slots.push({ phase: 'OPENING', targetDepth: 2 });
     for (let i = 0; i < 4; i++) slots.push({ phase: 'DEEPENING', targetDepth: Math.min(3, maxDepth) });
     slots.push({ phase: 'WILDCARD', isWildcard: true, targetDepth: 3 });
-    for (let i = 0; i < 5; i++) slots.push({ phase: 'PEAK', targetDepth: Math.min(4 + (i % 2), maxDepth) });
+    for (let i = 0; i < 2; i++) slots.push({ phase: 'PEAK', targetDepth: Math.min(4 + (i % 2), maxDepth) });
+    slots.push({ phase: 'VOTE', isVoteCard: true, targetDepth: 3 });
+    for (let i = 0; i < 2; i++) slots.push({ phase: 'PEAK', targetDepth: Math.min(4 + (i % 2), maxDepth) });
     for (let i = 0; i < 3; i++) slots.push({ phase: 'LANDING', targetDepth: 2, allowedCategories: ['GRATITUDE', 'US'] });
     return slots;
   }
 
   if (lengthId === 'THIRTY_CARDS') {
-    // 30 Cards: 4 Warmup, 6 Opening, 5 Deepening, 1 Wildcard (slot 16), 5 Deepening, 6 Peak, 3 Landing
+    // 30 Cards including 3 Vote Cards + 1 Wildcard
     const slots = [];
     for (let i = 0; i < 4; i++) slots.push({ phase: 'WARMUP', targetDepth: 1 });
-    for (let i = 0; i < 6; i++) slots.push({ phase: 'OPENING', targetDepth: 2 });
-    for (let i = 0; i < 5; i++) slots.push({ phase: 'DEEPENING', targetDepth: Math.min(3, maxDepth) });
+    slots.push({ phase: 'VOTE', isVoteCard: true, targetDepth: 2 });
+    for (let i = 0; i < 5; i++) slots.push({ phase: 'OPENING', targetDepth: 2 });
+    for (let i = 0; i < 4; i++) slots.push({ phase: 'DEEPENING', targetDepth: Math.min(3, maxDepth) });
+    slots.push({ phase: 'VOTE', isVoteCard: true, targetDepth: 2 });
     slots.push({ phase: 'WILDCARD', isWildcard: true, targetDepth: 3 });
     for (let i = 0; i < 5; i++) slots.push({ phase: 'DEEPENING', targetDepth: Math.min(3, maxDepth) });
-    for (let i = 0; i < 6; i++) slots.push({ phase: 'PEAK', targetDepth: Math.min(4 + (i % 2), maxDepth) });
+    for (let i = 0; i < 3; i++) slots.push({ phase: 'PEAK', targetDepth: Math.min(4 + (i % 2), maxDepth) });
+    slots.push({ phase: 'VOTE', isVoteCard: true, targetDepth: 3 });
+    for (let i = 0; i < 2; i++) slots.push({ phase: 'PEAK', targetDepth: Math.min(4 + (i % 2), maxDepth) });
     for (let i = 0; i < 3; i++) slots.push({ phase: 'LANDING', targetDepth: 2, allowedCategories: ['GRATITUDE', 'US'] });
     return slots;
   }
 
-  // FORTY_CARDS (40 cards: 5 Warmup, 8 Opening, 7 Deepening, 1 Wildcard, 7 Deepening, 8 Peak, 4 Landing)
+  // FORTY_CARDS (40 cards including 4 Vote Cards + 1 Wildcard)
   const slots = [];
   for (let i = 0; i < 5; i++) slots.push({ phase: 'WARMUP', targetDepth: 1 });
-  for (let i = 0; i < 8; i++) slots.push({ phase: 'OPENING', targetDepth: 2 });
-  for (let i = 0; i < 7; i++) slots.push({ phase: 'DEEPENING', targetDepth: Math.min(3, maxDepth) });
+  slots.push({ phase: 'VOTE', isVoteCard: true, targetDepth: 2 });
+  for (let i = 0; i < 7; i++) slots.push({ phase: 'OPENING', targetDepth: 2 });
+  for (let i = 0; i < 6; i++) slots.push({ phase: 'DEEPENING', targetDepth: Math.min(3, maxDepth) });
+  slots.push({ phase: 'VOTE', isVoteCard: true, targetDepth: 2 });
   slots.push({ phase: 'WILDCARD', isWildcard: true, targetDepth: 3 });
   for (let i = 0; i < 7; i++) slots.push({ phase: 'DEEPENING', targetDepth: Math.min(3, maxDepth) });
-  for (let i = 0; i < 8; i++) slots.push({ phase: 'PEAK', targetDepth: Math.min(4 + (i % 2), maxDepth) });
+  slots.push({ phase: 'VOTE', isVoteCard: true, targetDepth: 3 });
+  for (let i = 0; i < 4; i++) slots.push({ phase: 'PEAK', targetDepth: Math.min(4 + (i % 2), maxDepth) });
+  slots.push({ phase: 'VOTE', isVoteCard: true, targetDepth: 3 });
+  for (let i = 0; i < 2; i++) slots.push({ phase: 'PEAK', targetDepth: Math.min(4 + (i % 2), maxDepth) });
   for (let i = 0; i < 4; i++) slots.push({ phase: 'LANDING', targetDepth: 2, allowedCategories: ['GRATITUDE', 'US'] });
   return slots;
 }
 
 /**
- * Builds a curated session list from the question pool
+ * Builds a curated session list from the question pool + themed Mood Pack + interactive Vote Cards
  */
-export function buildSession(relationshipType = 'COUPLE', sessionLength = 'TWENTY_CARDS', recentlySeen = []) {
-  const pool = questionsData.filter(q => 
+export function buildSession(relationshipType = 'COUPLE', sessionLength = 'TWENTY_CARDS', recentlySeen = [], rawMoodPack = 'CLASSIC') {
+  const moodId = normalizeMoodPackId(rawMoodPack);
+  const moodConfig = MOOD_PACKS[moodId];
+  const bonusForMood = (MOOD_BONUS_QUESTIONS[moodId] || []).filter(q =>
+    q.relationshipTypes.includes(relationshipType)
+  );
+
+  const basePool = questionsData.filter(q =>
     q.relationshipTypes.includes(relationshipType) && q.status === 'APPROVED'
   );
+  const pool = [...bonusForMood, ...basePool];
 
   const slots = getSlotsForLength(sessionLength, relationshipType);
   const session = [];
   const usedIds = new Set(recentlySeen);
+
+  // Shuffle vote card pool for this mood & relationship
+  const votePool = [...getVoteCardsPool(relationshipType, moodId)].sort(() => Math.random() - 0.5);
+  let votePointer = 0;
 
   slots.forEach((slot, index) => {
     if (slot.isWildcard) {
@@ -221,14 +480,57 @@ export function buildSession(relationshipType = 'COUPLE', sessionLength = 'TWENT
       return;
     }
 
-    // Filter available pool matching depth & categories
-    let candidates = pool.filter(q => 
+    if (slot.isVoteCard) {
+      const pickedVote = votePool[votePointer % votePool.length];
+      votePointer++;
+      session.push({
+        id: `vote-${index}-${pickedVote.id}`,
+        baseVoteId: pickedVote.id,
+        text: pickedVote.text,
+        category: 'VOTE',
+        depth: slot.targetDepth || 2,
+        relationshipTypes: [relationshipType],
+        isVoteCard: true,
+        phase: 'VOTE',
+        moodPack: moodId,
+        followUps: pickedVote.followUps
+      });
+      return;
+    }
+
+    const matchesSlot = (q) =>
       !usedIds.has(q.id) &&
       (slot.targetDepth ? q.depth === slot.targetDepth : true) &&
-      (slot.allowedCategories ? slot.allowedCategories.includes(q.category) : true)
-    );
+      (slot.allowedCategories ? slot.allowedCategories.includes(q.category) : true);
 
-    // Fallback if specific depth or category has no unused items
+    const matchesMood = (q) => {
+      if (!moodConfig.preferredCategories) return true;
+      return q.id.startsWith(`${moodId.toLowerCase().slice(0, 5)}`) || moodConfig.preferredCategories.includes(q.category);
+    };
+
+    // 1. Strict match: Mood pack + Slot depth + Slot category
+    let candidates = pool.filter(q => matchesSlot(q) && matchesMood(q));
+
+    // 2. Mood pack match at slot depth (ignoring landing category filter)
+    if (candidates.length === 0 && moodConfig.preferredCategories) {
+      candidates = pool.filter(q => !usedIds.has(q.id) && q.depth === slot.targetDepth && matchesMood(q));
+    }
+
+    // 3. Mood pack match at adjacent depth (±1) so mood stays strong
+    if (candidates.length === 0 && moodConfig.preferredCategories) {
+      candidates = pool.filter(q =>
+        !usedIds.has(q.id) &&
+        Math.abs((q.depth || 2) - (slot.targetDepth || 2)) <= 1 &&
+        matchesMood(q)
+      );
+    }
+
+    // 4. Standard depth + slot category fallback
+    if (candidates.length === 0) {
+      candidates = pool.filter(matchesSlot);
+    }
+
+    // 5. Fallback if specific depth or category has no unused items
     if (candidates.length === 0) {
       candidates = pool.filter(q => !usedIds.has(q.id) && q.depth === slot.targetDepth);
     }
@@ -239,9 +541,13 @@ export function buildSession(relationshipType = 'COUPLE', sessionLength = 'TWENT
       candidates = pool; // full pool fallback
     }
 
-    const picked = candidates[Math.floor(Math.random() * candidates.length)];
+    // Prefer bonus mood questions early in custom mood packs so the vibe lands right away
+    const bonusMatches = candidates.filter(q => bonusForMood.some(b => b.id === q.id));
+    const finalPickPool = (bonusMatches.length > 0 && Math.random() < 0.72) ? bonusMatches : candidates;
+
+    const picked = finalPickPool[Math.floor(Math.random() * finalPickPool.length)];
     usedIds.add(picked.id);
-    session.push({ ...picked, phase: slot.phase });
+    session.push({ ...picked, phase: slot.phase, moodPack: moodId });
   });
 
   return session;
