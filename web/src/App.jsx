@@ -6,7 +6,7 @@ import CardDeckCarousel from './components/CardDeckCarousel';
 import ReactionBar from './components/ReactionBar';
 import ClosingScreen from './components/ClosingScreen';
 import LegalModal from './components/LegalModal';
-import { buildSession, MOOD_PACKS, getAnotherVoteCard } from './utils/engine';
+import { buildSession, getAnotherVoteCard } from './utils/engine';
 import { multiplayerSync } from './utils/peer';
 import { playClickSound, playReactionSound, playCardSlideSound, playChimeSound } from './utils/audio';
 import { triggerHaptic } from './utils/haptics';
@@ -32,7 +32,6 @@ export default function App() {
   });
 
   const [relationshipType, setRelationshipType] = useState('COUPLE');
-  const [moodPack, setMoodPack] = useState('CLASSIC');
   const [sessionLength, setSessionLength] = useState('TWENTY_CARDS');
   const [questions, setQuestions] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -103,7 +102,6 @@ export default function App() {
     guestName,
     connectionStatus,
     relationshipType,
-    moodPack,
     sessionLength,
     questions,
     currentIndex,
@@ -121,7 +119,6 @@ export default function App() {
       guestName,
       connectionStatus,
       relationshipType,
-      moodPack,
       sessionLength,
       questions,
       currentIndex,
@@ -129,7 +126,7 @@ export default function App() {
       bookmarkedMoments,
       cardVotes
     };
-  }, [screen, roomCode, isHost, hostName, guestName, connectionStatus, relationshipType, moodPack, sessionLength, questions, currentIndex, currentTurn, bookmarkedMoments, cardVotes]);
+  }, [screen, roomCode, isHost, hostName, guestName, connectionStatus, relationshipType, sessionLength, questions, currentIndex, currentTurn, bookmarkedMoments, cardVotes]);
 
   // Floating reaction spawner with organic physics and partner banner
   const spawnReaction = useCallback((emoji, sender, meta = {}) => {
@@ -211,7 +208,6 @@ export default function App() {
       multiplayerSync.syncState({
         screen: cur.screen,
         relationshipType: cur.relationshipType,
-        moodPack: cur.moodPack,
         sessionLength: cur.sessionLength,
         questions: cur.questions,
         currentIndex: cur.currentIndex,
@@ -231,7 +227,6 @@ export default function App() {
       setScreen(incoming.screen);
     }
     if (incoming.relationshipType) setRelationshipType(incoming.relationshipType);
-    if (incoming.moodPack) setMoodPack(incoming.moodPack);
     if (incoming.sessionLength) setSessionLength(incoming.sessionLength);
     if (incoming.questions) setQuestions(incoming.questions);
     if (incoming.hostName) setHostName(incoming.hostName);
@@ -385,7 +380,7 @@ export default function App() {
     playCardSlideSound();
     triggerHaptic('medium');
     setRelationshipType(newRel);
-    const newDeck = buildSession(newRel, sessionLength, [], moodPack);
+    const newDeck = buildSession(newRel, sessionLength);
     setQuestions(newDeck);
     setCurrentIndex(0);
     setCardVotes({});
@@ -393,7 +388,6 @@ export default function App() {
     if (connectionStatus === 'CONNECTED') {
       multiplayerSync.syncState({
         relationshipType: newRel,
-        moodPack,
         questions: newDeck,
         currentIndex: 0,
         cardVotes: {}
@@ -402,18 +396,17 @@ export default function App() {
   };
 
   // HOST: Create Room
-  const handleCreateRoom = ({ relationshipType: rel, moodPack: mood = 'CLASSIC', sessionLength: len, roomCode: customCode, userName }) => {
+  const handleCreateRoom = ({ relationshipType: rel, sessionLength: len, roomCode: customCode, userName }) => {
     setIsHost(true);
     setErrorMessage('');
     setRelationshipType(rel);
-    setMoodPack(mood);
     setSessionLength(len);
     const myName = userName || 'Partner 1';
     setHostName(myName);
     localStorage.setItem('between_host_name', myName);
     localStorage.setItem('between_user_name', myName);
 
-    const initialDeck = buildSession(rel, len, [], mood);
+    const initialDeck = buildSession(rel, len);
     setQuestions(initialDeck);
     setCurrentIndex(0);
     setCurrentTurn('host');
@@ -433,7 +426,6 @@ export default function App() {
         multiplayerSync.syncState({
           screen: cur.screen,
           relationshipType: cur.relationshipType,
-          moodPack: cur.moodPack,
           sessionLength: cur.sessionLength,
           questions: cur.questions,
           currentIndex: cur.currentIndex,
@@ -495,7 +487,6 @@ export default function App() {
     multiplayerSync.syncState({
       screen: 'SESSION',
       relationshipType,
-      moodPack,
       sessionLength,
       questions,
       currentIndex: 0,
@@ -614,7 +605,7 @@ export default function App() {
     playCardShuffleSound();
     triggerHaptic('medium');
     const usedVoteIds = questions.filter(q => q.baseVoteId).map(q => q.baseVoteId);
-    const replacement = getAnotherVoteCard(relationshipType, moodPack, usedVoteIds);
+    const replacement = getAnotherVoteCard(relationshipType, usedVoteIds);
     const updatedQuestions = questions.map((q, idx) => idx === currentIndex ? replacement : q);
     setQuestions(updatedQuestions);
     multiplayerSync.syncState({ questions: updatedQuestions });
@@ -886,7 +877,6 @@ export default function App() {
                   </span>
                   <span style={{ fontSize: '10.5px', color: 'var(--color-muted)', fontWeight: '600' }}>
                     · {currentQuestion.phase || 'CONNECTION'}
-                    {moodPack && moodPack !== 'CLASSIC' && MOOD_PACKS[moodPack] ? ` · ${MOOD_PACKS[moodPack].badge} ${MOOD_PACKS[moodPack].label}` : ''}
                   </span>
                 </div>
               </div>
@@ -1033,7 +1023,7 @@ export default function App() {
             onSendAppreciationNote={handleSendAppreciationNote}
             onSendReaction={handleSendReaction}
             onStartNew={() => {
-              const newDeck = buildSession(relationshipType, sessionLength, [], moodPack);
+              const newDeck = buildSession(relationshipType, sessionLength);
               setQuestions(newDeck);
               setCurrentIndex(0);
               setCurrentTurn('host');
@@ -1045,7 +1035,6 @@ export default function App() {
               setScreen('SESSION');
               multiplayerSync.syncState({
                 screen: 'SESSION',
-                moodPack,
                 questions: newDeck,
                 currentIndex: 0,
                 currentTurn: 'host',

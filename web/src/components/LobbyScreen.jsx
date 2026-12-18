@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Heart, Users, Compass, QrCode, Sparkles, ShieldCheck, Copy, Check, ArrowRight, Radio, Shuffle, User, Home, ChevronLeft } from 'lucide-react';
 import QRCode from 'qrcode';
-import { RELATIONSHIP_TYPES, SESSION_LENGTHS, MOOD_PACKS } from '../utils/engine';
+import { RELATIONSHIP_TYPES, SESSION_LENGTHS } from '../utils/engine';
 import { playClickSound } from '../utils/audio';
 import { generateRandomCode } from '../utils/peer';
 import { CozyCoffeeCupsIllustration, CandleFlameIllustration, ClinkingGlassesIllustration } from './CardMascots';
@@ -31,7 +31,6 @@ export default function LobbyScreen({
   // Mode: 'CREATE' | 'JOIN'
   const [mode, setMode] = useState(initialRoomCode ? 'JOIN' : 'CREATE');
   const [selectedRel, setSelectedRel] = useState('COUPLE');
-  const [selectedMood, setSelectedMood] = useState('CLASSIC');
   const [selectedLength, setSelectedLength] = useState('TWENTY_CARDS');
   const [joinCodeInput, setJoinCodeInput] = useState(initialRoomCode);
   const [copiedLink, setCopiedLink] = useState(false);
@@ -84,7 +83,6 @@ export default function LobbyScreen({
     localStorage.setItem('between_user_name', myName);
     onCreateRoom({
       relationshipType: selectedRel,
-      moodPack: selectedMood,
       sessionLength: selectedLength,
       roomCode: randomRoomCode,
       userName: myName
@@ -696,66 +694,6 @@ export default function LobbyScreen({
                     );
                   })}
                 </div>
-
-                {/* Mood Pack / Deck Vibe Selector */}
-                <label style={{
-                  display: 'block',
-                  fontSize: '11px',
-                  fontWeight: '800',
-                  letterSpacing: '0.06em',
-                  textTransform: 'uppercase',
-                  color: 'var(--color-muted)',
-                  marginBottom: '8px'
-                }}>
-                  Deck Vibe
-                </label>
-
-                <div style={{
-                  display: 'flex',
-                  flexWrap: 'wrap',
-                  gap: '6px',
-                  marginBottom: '8px'
-                }}>
-                  {Object.values(MOOD_PACKS).map((mood) => {
-                    const isSelected = selectedMood === mood.id;
-                    return (
-                      <button
-                        key={mood.id}
-                        type="button"
-                        onClick={() => { playClickSound(); setSelectedMood(mood.id); }}
-                        style={{
-                          padding: '7px 11px',
-                          minHeight: '38px',
-                          borderRadius: 'var(--radius-pill)',
-                          border: isSelected ? `1.5px solid ${mood.color}` : '1px solid var(--color-hairline)',
-                          background: isSelected ? `${mood.color}18` : 'var(--color-surface-subtle)',
-                          color: isSelected ? 'var(--color-ink)' : 'var(--color-body)',
-                          fontSize: '12px',
-                          fontWeight: isSelected ? '800' : '600',
-                          cursor: 'pointer',
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '5px',
-                          boxShadow: isSelected ? `0 2px 10px ${mood.color}28` : 'none',
-                          transitionProperty: 'transform, background-color, border-color, box-shadow',
-                          transitionDuration: '160ms'
-                        }}
-                      >
-                        <span style={{ fontSize: '13.5px', lineHeight: 1 }}>{mood.badge}</span>
-                        <span>{mood.label}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <p style={{
-                  fontSize: '11.5px',
-                  color: 'var(--color-muted)',
-                  margin: '0 0 16px',
-                  lineHeight: 1.4
-                }}>
-                  {(MOOD_PACKS[selectedMood] || MOOD_PACKS.CLASSIC).description}
-                </p>
 
                 {/* Card Deck Size */}
                 <label style={{
