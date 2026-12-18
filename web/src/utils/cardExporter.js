@@ -1,4 +1,4 @@
-import { getCardThemeColor } from '../components/CardMascots';
+import { getCardThemeColor, getCardMascot, CrescentMoonIllustration } from '../components/CardMascots';
 
 /**
  * High-definition Canvas generator for physical tabletop mini playing cards (800x1120 px).
@@ -39,80 +39,60 @@ function drawRoundedRect(ctx, x, y, width, height, radius) {
 }
 
 /**
- * Draws an elegant minimalist romantic line art illustration (Cozy Coffee Cups) using vector strokes
+ * Helper to load a comic PNG asset for canvas export
  */
-function drawMascot(ctx, mascotName, centerX, centerY, scale = 1.8) {
-  ctx.save();
-  ctx.translate(centerX, centerY);
-  ctx.scale(scale, scale);
+function loadImageAsset(src) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
 
+/**
+ * Fallback comic moon illustration drawn on canvas if card maps to CrescentMoonIllustration
+ */
+function drawComicCrescentMoon(ctx, centerX, centerY, size = 260) {
+  ctx.save();
+  ctx.translate(centerX - size / 2, centerY - size / 2);
+  const s = size / 120;
+  ctx.scale(s, s);
+
+  ctx.fillStyle = '#E5A93C';
   ctx.strokeStyle = '#1C1917';
-  ctx.lineWidth = 2.8;
+  ctx.lineWidth = 3.2;
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
 
-  // Table horizon
   ctx.beginPath();
-  ctx.moveTo(-32, 26);
-  ctx.lineTo(32, 26);
-  ctx.stroke();
-
-  // Left Coffee Mug
-  ctx.beginPath();
-  ctx.moveTo(-24, -2);
-  ctx.lineTo(-4, -2);
-  ctx.lineTo(-4, 16);
-  ctx.bezierCurveTo(-4, 24, -10, 24, -14, 24);
-  ctx.bezierCurveTo(-18, 24, -24, 24, -24, 16);
-  ctx.closePath();
-  ctx.stroke();
-
-  // Left Handle
-  ctx.beginPath();
-  ctx.moveTo(-24, 2);
-  ctx.bezierCurveTo(-30, 2, -32, 12, -24, 14);
-  ctx.stroke();
-
-  // Right Coffee Mug
-  ctx.beginPath();
-  ctx.moveTo(4, -2);
-  ctx.lineTo(24, -2);
-  ctx.lineTo(24, 16);
-  ctx.bezierCurveTo(24, 24, 18, 24, 14, 24);
-  ctx.bezierCurveTo(10, 24, 4, 24, 4, 16);
-  ctx.closePath();
-  ctx.stroke();
-
-  // Right Handle
-  ctx.beginPath();
-  ctx.moveTo(24, 2);
-  ctx.bezierCurveTo(30, 2, 32, 12, 24, 14);
-  ctx.stroke();
-
-  // Intertwining steam loops
-  ctx.lineWidth = 2.2;
-  ctx.beginPath();
-  ctx.moveTo(-14, -8);
-  ctx.bezierCurveTo(-14, -18, -6, -20, -2, -28);
-  ctx.bezierCurveTo(0, -32, 0, -36, 0, -36);
-  ctx.stroke();
-
-  ctx.beginPath();
-  ctx.moveTo(14, -8);
-  ctx.bezierCurveTo(14, -18, 6, -20, 2, -28);
-  ctx.bezierCurveTo(0, -32, 0, -36, 0, -36);
-  ctx.stroke();
-
-  // Heart atop steam
-  ctx.fillStyle = '#1C1917';
-  ctx.beginPath();
-  ctx.moveTo(0, -30);
-  ctx.bezierCurveTo(-1.5, -32.5, -4.5, -32, -3.5, -29);
-  ctx.bezierCurveTo(-2.5, -26, 0, -24, 0, -24);
-  ctx.bezierCurveTo(0, -24, 2.5, -26, 3.5, -29);
-  ctx.bezierCurveTo(4.5, -32, 1.5, -32.5, 0, -30);
+  ctx.moveTo(64, 16);
+  ctx.bezierCurveTo(42, 18, 24, 37, 24, 61);
+  ctx.bezierCurveTo(24, 85, 44, 103, 69, 101);
+  ctx.bezierCurveTo(82, 100, 93, 93, 99, 83);
+  ctx.bezierCurveTo(85, 88, 68, 82, 60, 67);
+  ctx.bezierCurveTo(52, 52, 55, 32, 69, 20);
+  ctx.bezierCurveTo(67, 18, 65, 17, 64, 16);
   ctx.closePath();
   ctx.fill();
+  ctx.stroke();
+
+  // Four-point star
+  ctx.fillStyle = '#FFF7EC';
+  ctx.lineWidth = 2.8;
+  ctx.beginPath();
+  ctx.moveTo(84, 40);
+  ctx.lineTo(88.2, 50.8);
+  ctx.lineTo(99, 55);
+  ctx.lineTo(88.2, 59.2);
+  ctx.lineTo(84, 70);
+  ctx.lineTo(79.8, 59.2);
+  ctx.lineTo(69, 55);
+  ctx.lineTo(79.8, 50.8);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
 
   ctx.restore();
 }
@@ -172,8 +152,23 @@ export async function renderCardToCanvas(question, options = {}) {
   ctx.textBaseline = 'middle';
   ctx.fillText('★', 114, 115);
 
-  // 5. Center Handcrafted Mascot Illustration
-  drawMascot(ctx, question.category, 400, 310, 2.2);
+  // 5. Center Comic Card Illustration
+  const Mascot = getCardMascot(question.category, question.id, question.depth);
+  if (Mascot?.imageSrc) {
+    const img = await loadImageAsset(Mascot.imageSrc);
+    if (img) {
+      ctx.save();
+      ctx.shadowColor = 'rgba(28, 25, 23, 0.16)';
+      ctx.shadowBlur = 16;
+      ctx.shadowOffsetY = 8;
+      ctx.drawImage(img, 400 - 145, 310 - 145, 290, 290);
+      ctx.restore();
+    } else {
+      drawComicCrescentMoon(ctx, 400, 310, 260);
+    }
+  } else if (Mascot === CrescentMoonIllustration) {
+    drawComicCrescentMoon(ctx, 400, 310, 260);
+  }
 
   // 6. White Label Sticker (matching physical card sticker)
   ctx.font = '800 19px "Plus Jakarta Sans", sans-serif';

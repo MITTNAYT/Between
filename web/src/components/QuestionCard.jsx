@@ -199,16 +199,15 @@ export default function QuestionCard({
         </button>
       </div>
 
-      {/* Center Hero Area: Handcrafted Ink Mascot directly matching reference card */}
+      {/* Center Hero Area: Comic Spot Illustration */}
       <div style={{
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        margin: '6px 0 4px',
-        filter: 'drop-shadow(0 4px 10px rgba(0, 0, 0, 0.1))',
+        margin: '4px 0',
         userSelect: 'none'
       }}>
-        <Mascot size={118} />
+        <Mascot size={134} />
       </div>
 
       {/* White Sticker/Label Badge directly matching photo (e.g. DOWNCYCLING, NÄHCAFE, SPECKGÜRTEL) */}
