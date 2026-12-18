@@ -5,21 +5,21 @@ export const RELATIONSHIP_TYPES = {
     id: 'COUPLE',
     label: 'Partner',
     color: '#DE4D6A',
-    description: 'Vulnerability, shared dreams, quiet appreciations, and deep intimacy.',
+    description: 'Honest feelings, shared dreams, small kindnesses, and feeling truly close.',
     maxDepth: 5
   },
   FRIEND: {
     id: 'FRIEND',
     label: 'Friend',
     color: '#C6882C',
-    description: 'Adventures, unspoken support, hilarious memories, and honest check-ins.',
+    description: 'Best memories, real support, big laughs, and feeling really heard.',
     maxDepth: 5
   },
   JUST_MET: {
     id: 'JUST_MET',
     label: 'Someone New',
     color: '#387B6A',
-    description: 'Curiosity, perspectives, storytelling, and thoughtful first impressions.',
+    description: 'Warm, easy questions to get to know each other without any pressure.',
     maxDepth: 3
   }
 };
@@ -29,25 +29,25 @@ export const SESSION_LENGTHS = {
     id: 'TEN_CARDS',
     tabLabel: '10 Cards',
     badge: '10 Cards',
-    title: 'Spark Check-in',
+    title: 'Quick Check-in',
     count: 10,
-    description: '10 cards moving gently from warmth into meaningful conversation.'
+    description: '10 easy cards that start light and warm up gently.'
   },
   TWENTY_CARDS: {
     id: 'TWENTY_CARDS',
     tabLabel: '20 Cards',
     badge: '20 Cards',
-    title: 'Deep Connection',
+    title: 'Heart to Heart',
     count: 20,
-    description: '20 cards with an interactive wildcard prompt exploring intimacy and trust.'
+    description: '20 cards with fun vote rounds and a make-your-own wildcard.'
   },
   THIRTY_CARDS: {
     id: 'THIRTY_CARDS',
     tabLabel: '30 Cards',
     badge: '30 Cards',
-    title: 'Vulnerability Journey',
+    title: 'Long Cozy Talk',
     count: 30,
-    description: '30 cards unlocking unspoken thoughts, fond memories, and future dreams.'
+    description: '30 cards made for unhurried stories, memories, and dreams.'
   },
   FORTY_CARDS: {
     id: 'FORTY_CARDS',
@@ -55,7 +55,7 @@ export const SESSION_LENGTHS = {
     badge: '40 Cards',
     title: 'The Full Deck',
     count: 40,
-    description: '40 cards for an unhurried, unforgettable late-night deep dive.'
+    description: '40 cards for an unhurried, cozy night together.'
   }
 };
 
@@ -123,50 +123,50 @@ export function recordSeenQuestionIds(relationshipType = 'COUPLE', dealtIds = []
  */
 export const VOTE_CARD_PROMPTS = {
   COUPLE: [
-    { id: 'vote_c1', text: 'Who fell first—or got nervous faster—when we first started talking?', followUps: ['What tiny clue gave you away back then?'] },
-    { id: 'vote_c2', text: 'Who is more likely to pull the other in for an unplanned kiss in the kitchen?', followUps: ['Describe the last time this happened!'] },
-    { id: 'vote_c3', text: 'Who takes longer to apologize first after a silly disagreement?', followUps: ['What softens your pride the fastest?'] },
-    { id: 'vote_c4', text: 'Who gets flustered faster during 15 seconds of silent eye contact?', followUps: ['Test it right now—who breaks first?'] },
-    { id: 'vote_c5', text: 'Who secretly replays old photos, screenshots, or voice notes when missing the other?', followUps: ['Which photo or note gets opened the most?'] },
-    { id: 'vote_c6', text: 'Who gets noticeably hangry first if dinner is running 45 minutes late?', followUps: ['Name their emergency snack order!'] },
-    { id: 'vote_c7', text: 'Who is more likely to start a 1:00 AM deep talk right when both were about to fall asleep?', followUps: ['What kind of thoughts hit at 1:00 AM?'] },
-    { id: 'vote_c8', text: 'Who brings more playful teasing or flirtatious energy on an ordinary weekday?', followUps: ['Share your favorite move they pull!'] },
-    { id: 'vote_c9', text: 'Who overthinks text tone more when the other replies with just "okay"?', followUps: ['How can we decode each other’s short texts better?'] },
-    { id: 'vote_c10', text: 'Who is better at planning surprise dates or thoughtful little gestures?', followUps: ['What gesture still lives rent-free in your head?'] },
-    { id: 'vote_c11', text: 'Who would break first during a strict hands-off cuddle challenge?', followUps: ['How many minutes would you realistically last?'] },
-    { id: 'vote_c12', text: 'Who knows the other’s coffee order, stress tells, and comfort movie better?', followUps: ['Prove it—name all three for your partner right now!'] },
-    { id: 'vote_c13', text: 'Who hogs more of the blanket—or steals the cozy spot—in the middle of the night?', followUps: ['Does the accused plead guilty or framed?'] },
-    { id: 'vote_c14', text: 'Who is more likely to cry happy tears at a random pet video or thoughtful card?', followUps: ['What got you unexpectedly emotional recently?'] },
-    { id: 'vote_c15', text: 'Who takes longer picking a restaurant or deciding what to watch tonight?', followUps: ['What is our undefeated fallback pick?'] },
-    { id: 'vote_c16', text: 'Who gets more protective—or secretly territorial—when the other looks dressed up?', followUps: ['Tell them what outfit makes that happen instantly.'] },
-    { id: 'vote_c17', text: 'Who is more likely to remember tiny dates, inside jokes, and exact first-time details?', followUps: ['Test it—name one tiny detail from early on!'] },
-    { id: 'vote_c18', text: 'Who would survive longer if we got lost in a foreign city with 5% phone battery?', followUps: ['What would your exact first move be?'] }
+    { id: 'vote_c1', text: 'Who got nervous faster when we first started talking?', followUps: ['What little sign gave you away back then?'] },
+    { id: 'vote_c2', text: 'Who is more likely to steal a quick kiss in the kitchen?', followUps: ['When was the last time that happened?'] },
+    { id: 'vote_c3', text: 'Who usually says sorry first after a silly disagreement?', followUps: ['What makes it easier to let go of frustration?'] },
+    { id: 'vote_c4', text: 'Who smiles or laughs first when looking into each other’s eyes?', followUps: ['Try it for five seconds right now!'] },
+    { id: 'vote_c5', text: 'Who looks back at old photos and sweet messages when missing the other?', followUps: ['Which photo of us is your favorite to look at?'] },
+    { id: 'vote_c6', text: 'Who gets grumpy faster when dinner is running late?', followUps: ['What snack saves the mood every time?'] },
+    { id: 'vote_c7', text: 'Who starts a deep talk right before we are supposed to go to sleep?', followUps: ['What keeps your mind awake late at night?'] },
+    { id: 'vote_c8', text: 'Who is better at sneaking little sweet compliments into an ordinary day?', followUps: ['Share a small compliment that made your week!'] },
+    { id: 'vote_c9', text: 'Who worries more when the other sends a short one-word text?', followUps: ['How can we reassure each other quickly over text?'] },
+    { id: 'vote_c10', text: 'Who is better at planning thoughtful little surprises?', followUps: ['What surprise meant the most to you?'] },
+    { id: 'vote_c11', text: 'Who reaches out for a hug first after a long day?', followUps: ['How long do your best hugs usually last?'] },
+    { id: 'vote_c12', text: 'Who knows the other’s favorite comfort meal and drink by heart?', followUps: ['Say what your partner loves most right now!'] },
+    { id: 'vote_c13', text: 'Who steals more of the blanket in the middle of the night?', followUps: ['Does the guilty one admit it or blame the other?'] },
+    { id: 'vote_c14', text: 'Who tears up faster at a touching movie or sweet card?', followUps: ['What kind of moment always gets to your heart?'] },
+    { id: 'vote_c15', text: 'Who takes longer to pick what to eat for dinner?', followUps: ['What is our easy backup meal when nobody can decide?'] },
+    { id: 'vote_c16', text: 'Who gets dressed up and secretly waits for the other to notice?', followUps: ['Tell them what always catches your eye!'] },
+    { id: 'vote_c17', text: 'Who remembers tiny dates, inside jokes, and early memories better?', followUps: ['Share one small memory you never want to forget.'] },
+    { id: 'vote_c18', text: 'Who stays calmer when plans suddenly go wrong on a trip?', followUps: ['What helps you stay calm when things change fast?'] }
   ],
   FRIEND: [
-    { id: 'vote_f1', text: 'Who is more likely to turn a quick "one coffee" hangout into a 4-hour therapy session?', followUps: ['Who usually checks the clock first?'] },
-    { id: 'vote_f2', text: 'Who sends the longest chaotic voice notes or 12 consecutive text messages?', followUps: ['What was the wildest topic recently?'] },
-    { id: 'vote_f3', text: 'Who is more likely to talk us into a spontaneous last-minute trip?', followUps: ['Where would you drag us if we left Friday?'] },
-    { id: 'vote_f4', text: 'Who keeps a calmer poker face during an absurd real-life moment?', followUps: ['Recall a time one of you cracked immediately!'] },
-    { id: 'vote_f5', text: 'Who is better at noticing when the other is secretly having an off week?', followUps: ['What tiny signal usually gives it away?'] },
-    { id: 'vote_f6', text: 'Who is more likely to adopt a stray pet—or start a brand new obsession—before next month?', followUps: ['What would the new obsession be?'] },
-    { id: 'vote_f7', text: 'Who is worse at replying cleanly to a text in under three hours?', followUps: ['What is your honest excuse every time?'] },
-    { id: 'vote_f8', text: 'Who would accidentally spill a surprise party secret first by smiling too suspiciously?', followUps: ['Has one of you already blown a surprise before?'] },
-    { id: 'vote_f9', text: 'Who gives the better hype speech right before a terrifying job interview or first date?', followUps: ['Give them a 5-second hype line right now!'] },
-    { id: 'vote_f10', text: 'Who is more likely to befriend an entire table of strangers by the end of the night?', followUps: ['What is your go-to opener?'] },
-    { id: 'vote_f11', text: 'Who owns more unhinged screenshots in their camera roll "just in case"?', followUps: ['Confess the funniest category in your vault!'] },
-    { id: 'vote_f12', text: 'Who is more likely to move to another country on a whim and send postcards six months later?', followUps: ['Which city would they land in?'] }
+    { id: 'vote_f1', text: 'Who turns a quick coffee meetup into a four-hour talk?', followUps: ['Who usually realizes how late it got first?'] },
+    { id: 'vote_f2', text: 'Who sends the longest voice notes or five texts in a row?', followUps: ['What funny story needed that many messages?'] },
+    { id: 'vote_f3', text: 'Who tries to talk us into a fun last-minute plan?', followUps: ['What is one simple outing we should plan next?'] },
+    { id: 'vote_f4', text: 'Who tries harder not to laugh during a serious moment?', followUps: ['Remember a time one of you cracked right away!'] },
+    { id: 'vote_f5', text: 'Who notices faster when the other is having a rough week?', followUps: ['How can you usually tell without them saying a word?'] },
+    { id: 'vote_f6', text: 'Who is more likely to come home with a new hobby or cute stray pet?', followUps: ['What was your favorite hobby growing up?'] },
+    { id: 'vote_f7', text: 'Who forgets to text back right away even when they care a lot?', followUps: ['What is your usual reason for replying late?'] },
+    { id: 'vote_f8', text: 'Who would spoil a surprise party first just from grinning too hard?', followUps: ['How good are you at keeping happy secrets?'] },
+    { id: 'vote_f9', text: 'Who gives the best pep talk right before a big day?', followUps: ['Say one thing you really admire about each other right now!'] },
+    { id: 'vote_f10', text: 'Who ends up talking to friendly strangers everywhere we go?', followUps: ['How do you make people feel comfortable so fast?'] },
+    { id: 'vote_f11', text: 'Who saves more funny photos and screenshots to share later?', followUps: ['What kind of photo makes you send it right away?'] },
+    { id: 'vote_f12', text: 'Who would pack up and move somewhere sunny first if they could?', followUps: ['Where would you want to wake up tomorrow?'] }
   ],
   JUST_MET: [
-    { id: 'vote_j1', text: 'Who is more likely to strike up a conversation with a stranger on a flight?', followUps: ['What’s the most memorable stranger chat you’ve had?'] },
-    { id: 'vote_j2', text: 'Who is more likely to stay up until 3 AM chasing a random Wikipedia rabbit hole?', followUps: ['What was your latest rabbit hole?'] },
-    { id: 'vote_j3', text: 'Who makes a bolder first move or asks the more daring question?', followUps: ['What earns instant intrigue from you?'] },
-    { id: 'vote_j4', text: 'Who is more likely to over-order food "just so we can try everything"?', followUps: ['What is your non-negotiable table order?'] },
-    { id: 'vote_j5', text: 'Who secretly notices small details about people—shoes, tone, or habits—first?', followUps: ['What detail do you always clock right away?'] },
-    { id: 'vote_j6', text: 'Who is more likely to pretend they read a famous book when they only watched the video essay?', followUps: ['Confess one title right now!'] },
-    { id: 'vote_j7', text: 'Who would get distracted petting a dog in the middle of a serious sentence?', followUps: ['Are you a dog person, cat person, or chaos person?'] },
-    { id: 'vote_j8', text: 'Who is more likely to have a surprisingly niche playlist for every specific mood?', followUps: ['Name the strangest playlist title you have!'] },
-    { id: 'vote_j9', text: 'Who keeps cooler under pressure during an unexpected travel delay?', followUps: ['What is your airport/roadtrip survival ritual?'] },
-    { id: 'vote_j10', text: 'Who is more likely to get hooked on an obscure documentary at midnight?', followUps: ['What topic pulls you in every single time?'] }
+    { id: 'vote_j1', text: 'Who is more likely to start chatting with the person sitting next to them?', followUps: ['What is a nice chat you had with a stranger?'] },
+    { id: 'vote_j2', text: 'Who stays up too late watching fun videos or reading cool stories?', followUps: ['What topic keeps you curious late at night?'] },
+    { id: 'vote_j3', text: 'Who asks more follow-up questions to really understand someone?', followUps: ['What makes you feel truly listened to?'] },
+    { id: 'vote_j4', text: 'Who orders extra snacks so everyone at the table can try a bite?', followUps: ['What is one comfort food you can never pass up?'] },
+    { id: 'vote_j5', text: 'Who notices kind little details about people right away?', followUps: ['What little thing makes you warm up to someone fast?'] },
+    { id: 'vote_j6', text: 'Who loves trying new foods more than sticking to old favorites?', followUps: ['What is the best meal you had this year?'] },
+    { id: 'vote_j7', text: 'Who stops mid-sentence just to say hello to a passing dog?', followUps: ['Are you a dog person, cat person, or both?'] },
+    { id: 'vote_j8', text: 'Who has a favorite song ready for every mood?', followUps: ['What song always lifts your mood right away?'] },
+    { id: 'vote_j9', text: 'Who stays calmer when running late for something important?', followUps: ['What keeps you relaxed on busy days?'] },
+    { id: 'vote_j10', text: 'Who remembers funny childhood stories better?', followUps: ['Share a small story from when you were young!'] }
   ]
 };
 
@@ -206,64 +206,64 @@ export function normalizeSessionLengthId(lengthId) {
 
 export const WILDCARD_INSPIRATIONS = {
   COUPLE: [
-    "What is a small thing I do that always makes you feel loved?",
-    "What's a dream for our future that you haven't dared to say out loud?",
-    "What's something you notice about me that I don't see in myself?",
-    "When did you feel most connected to me in the last month?",
-    "If we could pause time for one full weekend with no phones, what would we do?",
-    "What's a quirk of mine you secretly find charming?",
-    "What is one question you have been wanting to ask me today?",
-    "What is something I wore recently that you secretly couldn't take your eyes off of?",
-    "If we could write our own private vow to each other right now, what would it say?",
-    "What is a fear you have about us that you want to put to rest right now?",
-    "What is your favorite sound that I make—laugh, sigh, hum, or voice in the morning?",
-    "If you could whisper one reminder into my ear every morning, what would it be?",
-    "What is a fantasy or adventure you want us to live out before this year ends?",
-    "What is something I did that made you fall in love with me all over again?",
-    "If our love had a secret hand sign or code word, what would it be?",
-    "What is an insecurity of yours that you wish I could kiss away forever?",
-    "What is a quiet moment of ours that felt like a movie scene?",
-    "What is one thing you promise to always cherish about our connection?"
+    "What small thing do I do that always makes you feel loved?",
+    "What dream for us haven't you said out loud yet?",
+    "What do you see in me that I sometimes forget about myself?",
+    "When did you feel closest to me recently?",
+    "If we had one whole weekend with no phones, what would we do?",
+    "What little habit of mine makes you smile?",
+    "What is one question you've been wanting to ask me today?",
+    "What made you feel really cared for by me lately?",
+    "What gentle promise would feel good for us to keep right now?",
+    "What worry about us can I help put to rest today?",
+    "What is your favorite memory of us laughing together?",
+    "What sweet reminder would you love to hear every morning?",
+    "What simple date or adventure do you want us to do soon?",
+    "What did I do that made you fall for me all over again?",
+    "If we had a secret hand sign for 'I love you', what would it look like?",
+    "What worry about yourself do you wish I could ease today?",
+    "What quiet moment between us felt unforgettable to you?",
+    "What is one thing you never want us to lose?"
   ],
   FRIEND: [
-    "What's a memory of us that always makes you laugh when you think about it?",
-    "What's something you're dealing with right now that you haven't told many people?",
-    "What's a quality in our friendship that you value most?",
-    "What is a belief you've completely changed your mind about recently?",
-    "If you could pick one adventure for us to do before the year ends, what is it?",
-    "What's something you admire about how I handle life?",
-    "What is one question you have been hesitant to ask me?",
-    "What is a time I made you feel genuinely proud to be my friend?",
-    "If we were dropped into a zombie apocalypse right now, what are our respective survival roles?",
-    "What is an honest critique of mine that you appreciated hearing?",
-    "What's a talent or side of you that nobody at your workplace or school knows about?",
-    "What is the most chaotic thing we have ever witnessed together?",
-    "What is an album or artist that you associate with our best memories?",
-    "If you had to describe our friendship to an alien using only food metaphors, what are we?",
-    "What is a goal of yours for the next six months where you want me to hold you accountable?",
-    "What is a piece of advice you need right now that you haven't asked for?",
-    "What is something you wish we did together more often?",
-    "If you could gift me one superpower for tomorrow, what would you give me and why?"
+    "What memory of us always makes you laugh?",
+    "What is something on your mind that you haven't shared with many people?",
+    "What do you love most about our friendship?",
+    "What is something you changed your mind about lately?",
+    "What fun plan should we put on our calendar before the year ends?",
+    "What do you admire about how I handle tough days?",
+    "What is one question you've been curious to ask me?",
+    "When did I make you feel really glad to have me as a friend?",
+    "If we were team partners on a cooking show, who leads and who tastes?",
+    "What honest advice of mine helped you when you needed it?",
+    "What fun hobby or side of you do most people not know about?",
+    "What was the funniest unexpected thing we saw together?",
+    "What song always reminds you of good times we shared?",
+    "How would you describe our friendship using your favorite meal?",
+    "What goal are you working toward where you want me to cheer you on?",
+    "What kind of encouragement do you need most right now?",
+    "What simple thing do you wish we did together more often?",
+    "If you could take one stress off my plate tomorrow, what would it be?"
   ],
   JUST_MET: [
-    "What's a passion of yours that most people don't find out about right away?",
-    "What's the best piece of unexpected advice someone ever gave you?",
-    "What is something you're looking forward to this season?",
-    "What's a topic you could talk about for hours without getting tired?",
-    "What's a habit or routine that brings you peace every day?",
-    "What's something that instantly earns your respect in a person?",
-    "What is an unpopular opinion you hold that you will defend to the death?",
-    "If you had to move to another country tomorrow for one year, where are you landing?",
-    "What is the most interesting documentary or podcast you consumed recently?",
-    "What is something you bought for under $50 that dramatically improved your quality of life?",
-    "What is a weird coincidence that happened to you that you still can't explain?",
-    "What was your dream job when you were seven years old, and what was your backup plan?",
-    "What is something about your hometown or culture that outsiders always misunderstand?",
-    "If your personality was a weather forecast right now, what's the report?",
-    "What is a book, film, or album that you consider a 10/10 masterpiece?",
-    "What's an adventure or challenge you took on that completely pushed you outside your comfort zone?",
-    "What is a rule you live by that helps you keep drama out of your life?",
-    "What is the best meal you've ever eaten in your entire life?"
+    "What do you enjoy doing that surprises people when they learn it?",
+    "What is the best piece of simple advice someone ever gave you?",
+    "What are you looking forward to most right now?",
+    "What topic can you happily talk about for hours?",
+    "What little daily habit brings you peace?",
+    "What small kindness from someone makes you respect them right away?",
+    "What harmless everyday opinion will you always stand by?",
+    "If you could spend one slow month living anywhere warm or cozy, where would you go?",
+    "What movie, show, or story really stayed with you lately?",
+    "What small thing you bought recently made your everyday life nicer?",
+    "What happy coincidence happened to you that you still smile about?",
+    "What did you want to be when you were a kid?",
+    "What is your favorite thing about where you grew up?",
+    "If your mood today were a kind of weather, what would it be?",
+    "What comfort movie or song never gets old for you?",
+    "What proud step took you outside what felt easy, and how did it turn out?",
+    "What simple rule keeps your life peaceful?",
+    "What is the best homemade or favorite meal you've ever tasted?"
   ]
 };
 
@@ -478,23 +478,23 @@ export const ANSWER_HINTS_CATALOG = {
   MEMORIES: [
     {
       id: 'hint_mem_scene',
-      title: 'Anchor in a Scene',
-      clue: 'Picture where you were standing, what time of day it was, or what was playing in the background. Let a small physical detail unlock the memory.',
-      starter: '“I still remember the exact moment when...”',
+      title: 'Picture the Place First',
+      clue: 'Think about where you were sitting, what time of day it was, or who was there. One clear picture makes the whole story easy to tell.',
+      starter: '“I remember where I was when...”',
       tag: 'CLUE · SCENE HOOK'
     },
     {
       id: 'hint_mem_contrast',
-      title: 'Then vs. Now',
-      clue: 'Compare what surprised you most in that moment with how you look back on it today. Talk about what changed in between.',
-      starter: '“At the time I thought..., looking back now I realize...”',
+      title: 'How You Saw It Then',
+      clue: 'Compare how you felt back then with how it feels when you look back on it today.',
+      starter: '“At the time I felt..., now I see...”',
       tag: 'CLUE · PERSPECTIVE'
     },
     {
       id: 'hint_mem_sensory',
       title: 'Pick One Small Detail',
-      clue: 'If big milestones feel blurry, start with one tiny detail—a phrase, a laugh, a look, or a first impression—that still sticks with you.',
-      starter: '“One small detail I never forgot was...”',
+      clue: 'You do not need the whole story. Start with one small thing you still remember—a laugh, a smell, or a kind look.',
+      starter: '“One small thing I never forgot was...”',
       tag: 'CLUE · DETAIL'
     }
   ],
@@ -503,24 +503,24 @@ export const ANSWER_HINTS_CATALOG = {
   VULNERABILITY: [
     {
       id: 'hint_vuln_feeling',
-      title: 'Name the Core Emotion First',
-      clue: 'You do not need a polished speech. Simply name the first honest feeling that comes up—nervous, guarded, hopeful, tired—and explain why.',
-      starter: '“Honestly, the emotion that comes up first is...”',
+      title: 'Start With How It Felt',
+      clue: 'You do not need big words. Just name one simple feeling—worried, hopeful, shy, tired, proud—and say why.',
+      starter: '“Honestly, it made me feel...”',
       tag: 'CLUE · HONESTY'
     },
     {
       id: 'hint_vuln_filter',
-      title: 'Notice Your Deflection',
-      clue: 'Pay attention to the polite joke or safe summary you were about to give—then share the quieter truth sitting right underneath it.',
-      starter: '“My quick answer would be..., but the real truth is...”',
-      tag: 'CLUE · UNEDITED'
+      title: 'Share What Is Underneath',
+      clue: 'Skip the quick polite answer if you feel safe here, and share the honest thought sitting right under it.',
+      starter: '“What I really mean is...”',
+      tag: 'CLUE · REAL TALK'
     },
     {
       id: 'hint_vuln_context',
-      title: 'Speak to What Helped',
-      clue: 'Think about what reassured you—or what you wish someone had understood or said—during a moment like this.',
-      starter: '“What usually helps me feel safer here is...”',
-      tag: 'CLUE · CONTEXT'
+      title: 'Say What Helps You Most',
+      clue: 'Think about what helps you feel heard, comforted, or safe in moments like this.',
+      starter: '“What helps me feel understood is...”',
+      tag: 'CLUE · CARE'
     }
   ],
 
@@ -528,24 +528,24 @@ export const ANSWER_HINTS_CATALOG = {
   INTIMACY: [
     {
       id: 'hint_int_gesture',
-      title: 'Zoom In on One Moment',
-      clue: 'Think of one ordinary everyday moment—a glance, a message, a quiet habit—that secretly meant more to you than it looked.',
-      starter: '“Something small you do that stays with me is...”',
+      title: 'Think of One Little Thing',
+      clue: 'Pick one ordinary moment—a look, a text, a warm hug, a quick check-in—that meant a lot to you.',
+      starter: '“A small thing you do that stays with me is...”',
       tag: 'CLUE · CLOSENESS'
     },
     {
       id: 'hint_int_unsaid',
-      title: 'Say What Went Unsaid',
-      clue: 'Recall a recent moment together where you felt something strongly, even if you never quite put it into words at the time.',
-      starter: '“I don’t think I ever told you how much...”',
-      tag: 'CLUE · UNSPOKEN'
+      title: 'Say What You Meant to Say',
+      clue: 'Think of a recent moment when you felt warm or grateful inside, even if you never said it out loud.',
+      starter: '“I meant to tell you how much...”',
+      tag: 'CLUE · WARMTH'
     },
     {
       id: 'hint_int_effect',
-      title: 'Describe How It Feels',
-      clue: 'Instead of searching for poetic words, describe how being around your partner actually makes you feel in your chest or day-to-day mood.',
-      starter: '“Around you, I notice I feel most...”',
-      tag: 'CLUE · WARMTH'
+      title: 'Say How They Make You Feel',
+      clue: 'Describe how being with this person changes your mood or helps you breathe easier.',
+      starter: '“With you, I feel...”',
+      tag: 'CLUE · SAFE SPACE'
     }
   ],
 
@@ -553,24 +553,24 @@ export const ANSWER_HINTS_CATALOG = {
   FUTURE: [
     {
       id: 'hint_fut_horizon',
-      title: 'Think Six Months Ahead',
-      clue: 'If five years feels too abstract, zoom in on one ordinary weekend, trip, or ritual you would love to share within the next six months.',
-      starter: '“Six months from now, I’d love for us to...”',
-      tag: 'CLUE · NEAR HORIZON'
+      title: 'Picture a Cozy Day Soon',
+      clue: 'Instead of guessing years ahead, picture one nice weekend or peaceful morning a few months from now.',
+      starter: '“Soon, I would love for us to...”',
+      tag: 'CLUE · NEAR FUTURE'
     },
     {
       id: 'hint_fut_curiosity',
-      title: 'Follow a Quiet Curiosity',
-      clue: 'Name something you have been curious to try, learn, or protect together—even if you do not have the whole plan figured out yet.',
-      starter: '“Something I’ve quietly wanted to explore is...”',
-      tag: 'CLUE · DIRECTION'
+      title: 'Pick Something You Want to Try',
+      clue: 'Name one simple thing you have been wanting to do, learn, or enjoy together.',
+      starter: '“One thing I really want to try is...”',
+      tag: 'CLUE · DREAM'
     },
     {
       id: 'hint_fut_feeling',
-      title: 'Choose the Feeling Over Logistics',
-      clue: 'Focus on the emotional tone you want that chapter to carry—calm, adventure, steadiness, humor, or freedom—rather than exact steps.',
-      starter: '“More than anything, I want that season to feel...”',
-      tag: 'CLUE · ESSENCE'
+      title: 'Focus on the Feeling',
+      clue: 'If plans feel foggy, just name how you want life to feel—peaceful, playful, steady, or full of laughs.',
+      starter: '“More than anything, I want us to feel...”',
+      tag: 'CLUE · HEART'
     }
   ],
 
@@ -578,24 +578,24 @@ export const ANSWER_HINTS_CATALOG = {
   PLAYFUL: [
     {
       id: 'hint_play_gut',
-      title: 'Trust Your First Instinct',
-      clue: 'Skip over-analyzing for the cleverest reply—go straight with the very first funny, weird, or surprising thought that came to mind.',
-      starter: '“My unfiltered first thought was literally...”',
+      title: 'Say Your First Thought',
+      clue: 'There is no right or wrong answer here. Just share the very first true or funny thought that popped up!',
+      starter: '“My very first thought was...”',
       tag: 'CLUE · FIRST SPARK'
     },
     {
       id: 'hint_play_habit',
-      title: 'Pick a Specific Quirk',
-      clue: 'Think about one tiny daily habit, inside joke, or predictable pattern that makes both of you laugh whenever it happens.',
-      starter: '“You can always spot it whenever I...”',
-      tag: 'CLUE · QUIRK'
+      title: 'Pick One Funny Habit',
+      clue: 'Think about one little thing you always do without thinking that makes people smile.',
+      starter: '“You can always spot me doing...”',
+      tag: 'CLUE · HABIT'
     },
     {
       id: 'hint_play_story',
-      title: 'Give One Real Example',
-      clue: 'Instead of giving a one-word label, share a quick 10-second example or mini story that proves your answer right.',
-      starter: '“A classic example of this was when...”',
-      tag: 'CLUE · EXAMPLE'
+      title: 'Tell a Short Story',
+      clue: 'Share one quick moment from real life that shows what you mean.',
+      starter: '“One funny time that happened was...”',
+      tag: 'CLUE · STORY'
     }
   ],
 
@@ -603,16 +603,16 @@ export const ANSWER_HINTS_CATALOG = {
   VOTE: [
     {
       id: 'hint_vote_receipt',
-      title: 'Think of the Last Proof',
-      clue: 'Base your vote on the most recent real-life moment that settles the debate—who did it most recently wins the tie.',
-      starter: '“I voted that way because remember when...”',
-      tag: 'CLUE · EVIDENCE'
+      title: 'Remember the Last Time',
+      clue: 'Think about the most recent time this happened in real life—that settles the vote fast!',
+      starter: '“I picked that because remember when...”',
+      tag: 'CLUE · REAL LIFE'
     },
     {
       id: 'hint_vote_instinct',
-      title: 'Go With Pattern Recognition',
-      clue: 'Ask yourself who is more likely to do this on a tired Tuesday night—not just on a special occasion.',
-      starter: '“Nine times out of ten, you’re definitely the one who...”',
+      title: 'Picture an Everyday Tuesday',
+      clue: 'Ask yourself who is more likely to do this on a normal, tired weekday.',
+      starter: '“Almost every time, it is definitely...”',
       tag: 'CLUE · HABIT'
     }
   ]
@@ -620,22 +620,22 @@ export const ANSWER_HINTS_CATALOG = {
 
 export const DIG_DEEPER_PROMPTS = {
   DEPTH_1_2: [
-    "What memory or image immediately flashed in your mind when you heard this?",
-    "If you had to answer in just one sentence without overthinking, what is it?",
-    "What is a small detail about your answer that you rarely tell anyone?",
-    "How has your answer to this question changed compared to who you were two years ago?"
+    "What picture or memory popped into your head first?",
+    "If you had to answer in one short sentence, what would it be?",
+    "What small detail about your answer makes you smile?",
+    "Has your answer changed since you were younger?"
   ],
   DEPTH_3: [
-    "If you answered with 100% honesty, what part of your answer did you hesitate to say?",
-    "When was the last time you felt that exact emotion with me?",
-    "What do you hope I understand about you after hearing that answer?",
-    "If you had to ask me the same question right now, what do you hope to hear from me?"
+    "What part of your answer meant the most to say out loud?",
+    "When was the last time you felt like that with me?",
+    "What do you hope I understand about you after hearing that?",
+    "How would you want me to answer that same question?"
   ],
   DEPTH_4_5: [
-    "What fear or vulnerability surfaced in your chest as you formed that answer?",
-    "If tonight was our only chance to speak without fear of judgment, what else belongs in that answer?",
-    "What part of your past taught you to feel or protect this part of yourself?",
-    "What do you need from me right now after sharing that vulnerability?"
+    "What honest feeling was behind that answer?",
+    "What makes it feel safe to share that here?",
+    "How can someone love or support you best with this?",
+    "What do you need most right now after saying that?"
   ]
 };
 
